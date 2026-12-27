@@ -1,0 +1,146 @@
+{
+  "timestamp_utc": "2026-12-25T13:09:11.080649+00:00",
+  "system_component": "Tier-0 Complexity & Intent Router (`SGRouter`)",
+  "encoder_model_id": "BAAI/bge-small-en-v1.5",
+  "encoder_license": "MIT",
+  "encoder_parameters": 33360000,
+  "head_architecture": "StandardScaler(train-only) + 2-Layer LayerNorm-SiLU MLP (780->192->64->3) + Val Temperature Scaling",
+  "git_tracked_artifacts": [
+    "router/artifacts/sg_router_head.npz",
+    "router/artifacts/sg_router_config.json"
+  ],
+  "dataset_and_decontamination_audit": {
+    "train_total_rows": 750,
+    "val_total_rows": 150,
+    "train_tier_counts": {
+      "TIER_1_DIRECT": 250,
+      "TIER_2_TOOL": 250,
+      "TIER_3_AGENTIC": 250
+    },
+    "val_tier_counts": {
+      "TIER_1_DIRECT": 50,
+      "TIER_2_TOOL": 50,
+      "TIER_3_AGENTIC": 50
+    },
+    "null_or_empty_prompts": 0,
+    "vendor_trademark_violations": 0,
+    "train_val_exact_overlap": 0,
+    "eval_vault_exact_matches": 0,
+    "eval_vault_shared_13grams": 0,
+    "eval_vault_max_8gram_jaccard": 0.038462,
+    "eval_vault_closest_pair": [
+      "rtr_train_t3_0174",
+      "multi_doc_050"
+    ],
+    "decontamination_passed": true
+  },
+  "validation_split_comparison": {
+    "logistic_regression_baseline": {
+      "val_accuracy": 0.993333,
+      "val_macro_f1": 0.993333,
+      "val_log_loss": 0.014591,
+      "val_ece_10bin": 0.004842
+    },
+    "mlp_uncalibrated": {
+      "val_accuracy": 0.993333,
+      "val_macro_f1": 0.993333,
+      "val_log_loss": 0.033921,
+      "val_ece_10bin": 0.026524
+    },
+    "mlp_temperature_calibrated": {
+      "optimal_temperature": 0.850006,
+      "val_accuracy": 0.993333,
+      "val_macro_f1": 0.993333,
+      "val_log_loss": 0.025206,
+      "val_ece_10bin": 0.014269
+    }
+  },
+  "locked_eval_vault_300_results": {
+    "eval_file": "data/eval_vault_300.jsonl",
+    "total_items": 300,
+    "overall_accuracy": 0.856667,
+    "accuracy_95pct_bootstrap_ci": [
+      0.82,
+      0.893333
+    ],
+    "bootstrap_resamples": 2000,
+    "macro_f1": 0.851444,
+    "weighted_f1": 0.851444,
+    "per_tier_metrics": {
+      "TIER_1_DIRECT": {
+        "precision": 0.990099,
+        "recall": 1.0,
+        "f1": 0.995025,
+        "support": 100
+      },
+      "TIER_2_TOOL": {
+        "precision": 0.708029,
+        "recall": 0.97,
+        "f1": 0.818565,
+        "support": 100
+      },
+      "TIER_3_AGENTIC": {
+        "precision": 0.967742,
+        "recall": 0.6,
+        "f1": 0.740741,
+        "support": 100
+      }
+    },
+    "confusion_matrix_3x3": {
+      "labels": [
+        "TIER_1_DIRECT",
+        "TIER_2_TOOL",
+        "TIER_3_AGENTIC"
+      ],
+      "rows_are_expected_cols_are_predicted": [
+        [
+          100,
+          0,
+          0
+        ],
+        [
+          1,
+          97,
+          2
+        ],
+        [
+          0,
+          40,
+          60
+        ]
+      ]
+    },
+    "per_eval_category_tier_accuracy": {
+      "MAS_CRM_COMPLIANCE": 1.0,
+      "MULTI_DOC_SYNTHESIS": 0.6,
+      "TABLE_QA_ABSTENTION_TRAP": 0.933333,
+      "TABLE_QA_ANSWERABLE": 0.985714
+    },
+    "calibration": {
+      "ece_10bin": 0.107091,
+      "multiclass_brier_score": 0.245101,
+      "mean_confidence_overall": 0.963758,
+      "mean_confidence_correct": 0.975604,
+      "mean_confidence_incorrect": 0.892956
+    }
+  },
+  "single_query_latency_and_vram_benchmark": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "precision": "fp16",
+    "num_warm_single_item_passes": 300,
+    "mean_ms": 3.096,
+    "std_ms": 0.224,
+    "min_ms": 2.797,
+    "p50_ms": 3.043,
+    "p95_ms": 3.433,
+    "p99_ms": 3.888,
+    "max_ms": 4.072,
+    "sub_5ms_sla_passed": true,
+    "vram_allocated_tensors_mb": 83.44,
+    "vram_peak_allocated_mb": 85.34,
+    "vram_peak_reserved_mb": 102.0,
+    "vram_nvidia_smi_delta_mb": 56.0,
+    "vram_nvidia_smi_total_process_gb": 0.0996
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "version": "1.0.0",
+  "forbidden_eval_doc_ids_in_train": [
+    "cict_3q_2026_update",
+    "plife_reit_ar_2024",
+    "afterquery_financeqa_eval",
+    "databricks_officeqa_eval",
+    "bizfinbench_v2_offline_eval"
+  ],
+  "documents": [
+    {
+      "doc_id": "abs_pb_code_2020",
+      "title": "ABS Singapore Private Banking Code of Conduct (14 Feb 2020)",
+      "url": "https://www.abs.org.sg/docs/library/pb-code-of-conduct-14-feb-2020.pdf",
+      "partition": "PUBLIC_REGULATORY_RULEBOOK",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/abs-pb-code-of-conduct-2020.pdf",
+      "license": "Public Regulatory Code",
+      "sha256": "9f5ab797f5ec34f42c17cde222df53a80a4b7d85517d3d07566da4e942bb039a",
+      "notes": "Focus on Sections 6.2-6.4 (suitability, risk disclosure, non-promissory communications)."
+    },
+    {
+      "doc_id": "mas_fair_dealing_2024",
+      "title": "MAS Guidelines on Fair Dealing - Board and Senior Management Responsibilities (30 May 2024)",
+      "url": "https://www.mas.gov.sg/-/media/mas-media-library/fair-dealing-guidelines-30-may-2024.pdf",
+      "partition": "PUBLIC_REGULATORY_RULEBOOK",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/mas-fair-dealing-guidelines-2024.pdf",
+      "license": "Public Regulatory Guideline",
+      "sha256": "ecae018a1c6c1a1892c9accc8eff8ae7e01a3433d2466a81e3e7b26c9f99767f",
+      "notes": "Focus on Section 3.3 (clear, relevant, and non-misleading product disclosures)."
+    },
+    {
+      "doc_id": "mas_faa_n16",
+      "title": "MAS Notice FAA-N16 Notice on Recommendations on Investment Products",
+      "url": "https://www.mas.gov.sg/regulation/notices/notice-faa-n16",
+      "partition": "PUBLIC_REGULATORY_RULEBOOK",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/mas-notice-faa-n16.html",
+      "license": "Public Regulatory Notice",
+      "sha256": "848deb4d03d9532e24641f579e5e11aac73bfb7fffddcad4a5ad520a6615fe6f",
+      "notes": "Reasonable basis for recommendations and customer profile matching."
+    },
+    {
+      "doc_id": "abs_genai_guardrails",
+      "title": "ABS Handbook on Generative AI Guardrails in Banking",
+      "url": "https://www.abs.org.sg/docs/library/handbook-on-generative-ai-guardrails-in-banking.pdf",
+      "partition": "PUBLIC_REGULATORY_RULEBOOK",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/abs-genai-guardrails-handbook.pdf",
+      "license": "Public Industry Handbook",
+      "sha256": "52faacbf3cc82387693d6f2bdcfbb5706e91fabfae52205de9288ffc5bab4f48",
+      "notes": "Governance context for human-in-the-loop RM approval and hallucination abstention."
+    },
+    {
+      "doc_id": "cict_ar_2025",
+      "title": "CapitaLand Integrated Commercial Trust Annual Report 2025",
+      "url": "https://investor.cict.com.sg/misc/ar2025.pdf",
+      "partition": "TRAIN_ALLOWED",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/cict-ar-2025.pdf",
+      "license": "Public SGX Issuer Disclosure",
+      "sha256": "ca0dae5a826d1e39ecc9034757486917eaf4f5a79cc5efab9cfb92b289b721da",
+      "notes": "Allowed for SFT/DPO table QA and compliance synthesis."
+    },
+    {
+      "doc_id": "cict_1h_2026_slides",
+      "title": "CapitaLand Integrated Commercial Trust 1H 2026 Financial Results Presentation Slides",
+      "url": "https://www.capitaland.com/content/dam/capitaland-newsroom/International/2026/august/cict-1h-2026/CICT%201H%202026%20Presentation%20Slides.pdf",
+      "partition": "TRAIN_ALLOWED",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/cict-1h-2026-slides.pdf",
+      "license": "Public SGX Issuer Disclosure",
+      "sha256": "64dfe502245dbefaa446e0bce84c263109ac924fbc7a6eff9a212bf7f119b55a",
+      "notes": "Allowed for SFT/DPO context synthesis."
+    },
+    {
+      "doc_id": "cict_3q_2026_update",
+      "title": "CapitaLand Integrated Commercial Trust 3Q 2026 Business Updates (29 Oct 2026)",
+      "url": "https://investor.cict.com.sg/newsroom/20261029_070044_C38U_3PQVW1J3DJO49A76.1.pdf",
+      "partition": "EVAL_ONLY",
+      "local_rel_path": "data/raw_pdfs/eval_holdout_pdfs/cict-3q-2026-business-update.pdf",
+      "license": "Public SGX Issuer Disclosure",
+      "sha256": "6d83856e40026d5b91fc2cf570514c7b9f965e0d27fcebe69ee7a492a522bdb1",
+      "notes": "STRICT EVAL HOLDOUT: Training dataset synthesis must never read or use this document."
+    },
+    {
+      "doc_id": "plife_reit_ar_2024",
+      "title": "Parkway Life REIT Annual Report",
+      "url": "https://plifereit.listedcompany.com/newsroom/20250328_054153_C2PU_DMFYQ8R46HM8X7F7.1.pdf",
+      "partition": "EVAL_ONLY",
+      "local_rel_path": "data/raw_pdfs/eval_holdout_pdfs/parkway-life-reit-ar.pdf",
+      "license": "Public SGX Issuer Disclosure",
+      "sha256": "08f802038fc4f9cfa185e350b83f62d074bb1f492ced52644eb004c58c939d6d",
+      "notes": "STRICT EVAL HOLDOUT: Completely unseen REIT issuer during training."
+    },
+    {
+      "doc_id": "afterquery_financeqa_eval",
+      "title": "AfterQuery/FinanceQA Hugging Face Benchmark Slice",
+      "url": "https://huggingface.co/datasets/AfterQuery/FinanceQA",
+      "partition": "EVAL_ONLY",
+      "local_rel_path": "data/parsed_docling/eval_holdout/afterquery_financeqa.jsonl",
+      "license": "Apache-2.0",
+      "sha256": "3894ae2c8f053d0c96195cf07809bc809ea04fbc903b69c4ae4000693c538bf1",
+      "notes": "STRICT EVAL HOLDOUT: Public financial QA slice."
+    },
+    {
+      "doc_id": "databricks_officeqa_eval",
+      "title": "databricks/officeqa Multi-Doc Evaluation Slice",
+      "url": "https://huggingface.co/datasets/databricks/officeqa",
+      "partition": "EVAL_ONLY",
+      "local_rel_path": "data/parsed_docling/eval_holdout/databricks_officeqa.jsonl",
+      "license": "CC-BY-SA-4.0",
+      "sha256": "ff29205de72407d40e4cf8ffda3d36d8c786ef7a0b65d3d1a24510977cc2e4a5",
+      "notes": "STRICT EVAL HOLDOUT: Multi-document reasoning tasks."
+    },
+    {
+      "doc_id": "bizfinbench_v2_offline_eval",
+      "title": "HiThink-Research/BizFinBench.v2 Financial Reasoning Benchmark Slice",
+      "url": "https://huggingface.co/datasets/HiThink-Research/BizFinBench.v2",
+      "partition": "EVAL_ONLY",
+      "local_rel_path": "data/external_cache/bizfinbench_v2_offline_eval.jsonl",
+      "license": "CC-BY-NC-4.0 (Isolated Offline Research Eval Only)",
+      "sha256": "fd5656605e99658c99af6a9e24766df25dd81d23d6b20f314d990a0513188ffc",
+      "notes": "STRICT EVAL HOLDOUT & LICENSE ISOLATION: Stored in gitignored data/external_cache/; used strictly in offline research eval scripts, never in SFT/DPO synthesis or runtime weights."
+    }
+  ]
+}

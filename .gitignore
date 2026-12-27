@@ -1,0 +1,39 @@
+# Python environments & caches
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Training & model checkpoints
+checkpoints/
+adapters/
+outputs/
+wandb/
+runs/
+unsloth_compiled_cache/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+
+# Raw PDFs, parsed full-document caches & large external downloads
+data/raw_pdfs/train_pdfs/*
+data/raw_pdfs/eval_holdout_pdfs/*
+!data/raw_pdfs/**/.gitkeep
+data/parsed_docling/
+data/external_cache/
+
+# Secrets & OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

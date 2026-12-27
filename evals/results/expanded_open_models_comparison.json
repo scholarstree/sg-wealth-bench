@@ -1,0 +1,199 @@
+{
+  "benchmark": "sg-wealth-bench",
+  "total_external_models_evaluated": 6,
+  "our_tuned_qwen35_4b_guided_overall": 0.776667,
+  "models": [
+    {
+      "model_id": "SUFE-AIFLM-Lab/Fin-R1",
+      "category": "Published Finance Fine-Tune (SUFE R1 7B)",
+      "license": "External Research",
+      "best_strategy": "FEW_SHOT_GUIDED_JSON",
+      "zero_shot_overall": 0.456667,
+      "guided_json_overall": 0.643333,
+      "guided_plus_tools_overall": 0.636667,
+      "best_overall": 0.643333,
+      "best_ci95": [
+        0.59,
+        0.7
+      ],
+      "mas_crm_accuracy": 0.54,
+      "json_schema_valid_rate": 1.0,
+      "table_qa_exact_0pct": 0.757143,
+      "table_qa_tol_1pct": 0.914286,
+      "abstention_trap_accuracy": 0.266667,
+      "multi_doc_accuracy": 0.67,
+      "p50_ttft_ms": 147.014,
+      "mean_tok_per_s": 32.743,
+      "peak_vram_mb": 21141.0,
+      "bizfinbench_v2_overall": 0.516667,
+      "bizfinbench_v2_numeric_1pct": 0.563636,
+      "mcnemar_vs_our_tuned_qwen35_4b": {
+        "external_fail_tuned4b_pass": 66,
+        "external_pass_tuned4b_fail": 26,
+        "net_gain_items_for_tuned4b": 40,
+        "net_gain_pct_for_tuned4b": 0.133333,
+        "exact_p_value": 3.6700459237994134e-05
+      }
+    },
+    {
+      "model_id": "DianJin/DianJin-R1-7B",
+      "category": "Published Finance Fine-Tune (Tongyi R1 7B)",
+      "license": "MIT",
+      "best_strategy": "GUIDED_PLUS_TOOLS",
+      "zero_shot_overall": 0.47,
+      "guided_json_overall": 0.67,
+      "guided_plus_tools_overall": 0.676667,
+      "best_overall": 0.676667,
+      "best_ci95": [
+        0.62325,
+        0.726667
+      ],
+      "mas_crm_accuracy": 0.62,
+      "json_schema_valid_rate": 1.0,
+      "table_qa_exact_0pct": 0.785714,
+      "table_qa_tol_1pct": 0.914286,
+      "abstention_trap_accuracy": 0.8,
+      "multi_doc_accuracy": 0.53,
+      "p50_ttft_ms": 121.99,
+      "mean_tok_per_s": 39.264,
+      "peak_vram_mb": 21143.0,
+      "bizfinbench_v2_overall": 0.466667,
+      "bizfinbench_v2_numeric_1pct": 0.509091,
+      "mcnemar_vs_our_tuned_qwen35_4b": {
+        "external_fail_tuned4b_pass": 55,
+        "external_pass_tuned4b_fail": 25,
+        "net_gain_items_for_tuned4b": 30,
+        "net_gain_pct_for_tuned4b": 0.1,
+        "exact_p_value": 0.0010527348573533446
+      }
+    },
+    {
+      "model_id": "TheFinAI/plutus-8B-instruct",
+      "category": "Published Finance Fine-Tune (Open-FinLLM Llama-3.1 8B)",
+      "license": "Llama-3.1",
+      "best_strategy": "FEW_SHOT_GUIDED_JSON",
+      "zero_shot_overall": 0.256667,
+      "guided_json_overall": 0.26,
+      "guided_plus_tools_overall": 0.013333,
+      "best_overall": 0.26,
+      "best_ci95": [
+        0.21,
+        0.313333
+      ],
+      "mas_crm_accuracy": 0.0,
+      "json_schema_valid_rate": 0.0,
+      "table_qa_exact_0pct": 0.6,
+      "table_qa_tol_1pct": 0.757143,
+      "abstention_trap_accuracy": 0.733333,
+      "multi_doc_accuracy": 0.03,
+      "p50_ttft_ms": 395.285,
+      "mean_tok_per_s": 27.467,
+      "peak_vram_mb": 22069.0,
+      "bizfinbench_v2_overall": 0.0,
+      "bizfinbench_v2_numeric_1pct": 0.0,
+      "mcnemar_vs_our_tuned_qwen35_4b": {
+        "external_fail_tuned4b_pass": 155,
+        "external_pass_tuned4b_fail": 0,
+        "net_gain_items_for_tuned4b": 155,
+        "net_gain_pct_for_tuned4b": 0.516667,
+        "exact_p_value": 4.3790577010150533e-47
+      }
+    },
+    {
+      "model_id": "google/gemma-4-E4B-it",
+      "category": "Recent Popular 4B General Model (Google Gemma 4 E4B)",
+      "license": "Apache-2.0",
+      "best_strategy": "FEW_SHOT_GUIDED_JSON",
+      "zero_shot_overall": 0.553333,
+      "guided_json_overall": 0.74,
+      "guided_plus_tools_overall": 0.623333,
+      "best_overall": 0.74,
+      "best_ci95": [
+        0.69,
+        0.786667
+      ],
+      "mas_crm_accuracy": 0.59,
+      "json_schema_valid_rate": 1.0,
+      "table_qa_exact_0pct": 0.842857,
+      "table_qa_tol_1pct": 0.971429,
+      "abstention_trap_accuracy": 0.9,
+      "multi_doc_accuracy": 0.68,
+      "p50_ttft_ms": 127.775,
+      "mean_tok_per_s": 46.33,
+      "peak_vram_mb": 21287.0,
+      "bizfinbench_v2_overall": 0.691667,
+      "bizfinbench_v2_numeric_1pct": 0.754545,
+      "mcnemar_vs_our_tuned_qwen35_4b": {
+        "external_fail_tuned4b_pass": 45,
+        "external_pass_tuned4b_fail": 34,
+        "net_gain_items_for_tuned4b": 11,
+        "net_gain_pct_for_tuned4b": 0.036667,
+        "exact_p_value": 0.2604255258972435
+      }
+    },
+    {
+      "model_id": "cyankiwi/Qwen3.5-9B-AWQ-4bit",
+      "category": "Recent Popular 9B General Model (2x-Larger Qwen 3.5 9B)",
+      "license": "Apache-2.0",
+      "best_strategy": "FEW_SHOT_GUIDED_JSON",
+      "zero_shot_overall": 0.553333,
+      "guided_json_overall": 0.713333,
+      "guided_plus_tools_overall": 0.7,
+      "best_overall": 0.713333,
+      "best_ci95": [
+        0.663333,
+        0.763333
+      ],
+      "mas_crm_accuracy": 0.52,
+      "json_schema_valid_rate": 1.0,
+      "table_qa_exact_0pct": 0.957143,
+      "table_qa_tol_1pct": 1.0,
+      "abstention_trap_accuracy": 0.833333,
+      "multi_doc_accuracy": 0.67,
+      "p50_ttft_ms": 382.082,
+      "mean_tok_per_s": 35.423,
+      "peak_vram_mb": 20673.0,
+      "bizfinbench_v2_overall": 0.658333,
+      "bizfinbench_v2_numeric_1pct": 0.718182,
+      "mcnemar_vs_our_tuned_qwen35_4b": {
+        "external_fail_tuned4b_pass": 44,
+        "external_pass_tuned4b_fail": 25,
+        "net_gain_items_for_tuned4b": 19,
+        "net_gain_pct_for_tuned4b": 0.063333,
+        "exact_p_value": 0.029493493531317295
+      }
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "category": "Recent Popular Reasoning Model (DeepSeek-R1 Distill 7B)",
+      "license": "MIT",
+      "best_strategy": "FEW_SHOT_GUIDED_JSON",
+      "zero_shot_overall": 0.493333,
+      "guided_json_overall": 0.586667,
+      "guided_plus_tools_overall": null,
+      "best_overall": 0.586667,
+      "best_ci95": [
+        0.533333,
+        0.636667
+      ],
+      "mas_crm_accuracy": 0.29,
+      "json_schema_valid_rate": 1.0,
+      "table_qa_exact_0pct": 0.728571,
+      "table_qa_tol_1pct": 0.842857,
+      "abstention_trap_accuracy": 0.566667,
+      "multi_doc_accuracy": 0.71,
+      "p50_ttft_ms": 144.109,
+      "mean_tok_per_s": 32.459,
+      "peak_vram_mb": 21915.0,
+      "bizfinbench_v2_overall": 0.575,
+      "bizfinbench_v2_numeric_1pct": 0.627273,
+      "mcnemar_vs_our_tuned_qwen35_4b": {
+        "external_fail_tuned4b_pass": 77,
+        "external_pass_tuned4b_fail": 20,
+        "net_gain_items_for_tuned4b": 57,
+        "net_gain_pct_for_tuned4b": 0.19,
+        "exact_p_value": 4.590760083258195e-09
+      }
+    }
+  ]
+}
