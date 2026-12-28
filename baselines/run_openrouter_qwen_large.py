@@ -83,19 +83,20 @@ def load_allowed_key_pool() -> KeyPool:
         val = os.environ.get(env_var, "").strip().strip("\"'")
         if val and val not in keys:
             keys.append(val)
-    if DOTENV_PATH.exists():
-        for ln in DOTENV_PATH.read_text(encoding="utf-8").splitlines():
-            ln = ln.strip()
-            if not ln or ln.startswith("#"):
-                continue
-            if ln.startswith("export "):
-                ln = ln[len("export "):].strip()
-            if "=" in ln:
-                k, v = ln.split("=", 1)
-                k_clean = k.strip().upper()
-                v_clean = v.strip().strip("\"'")
-                if ("OPENROUTER" in k_clean or v_clean.startswith("sk-or-")) and v_clean and v_clean not in keys:
-                    keys.append(v_clean)
+    for env_path in (DOTENV_PATH, Path.home() / ".env"):
+        if env_path.exists():
+            for ln in env_path.read_text(encoding="utf-8").splitlines():
+                ln = ln.strip()
+                if not ln or ln.startswith("#"):
+                    continue
+                if ln.startswith("export "):
+                    ln = ln[len("export "):].strip()
+                if "=" in ln:
+                    k, v = ln.split("=", 1)
+                    k_clean = k.strip().upper()
+                    v_clean = v.strip().strip("\"'")
+                    if ("OPENROUTER" in k_clean or v_clean.startswith("sk-or-")) and v_clean and v_clean not in keys:
+                        keys.append(v_clean)
     if not keys:
         raise RuntimeError("Set OPENROUTER_API_KEY in environment or repo-local .env (see .env.example)")
     print(f"[KeyPool] Loaded {len(keys)} OpenRouter key(s) in memory (key values strictly hidden).")

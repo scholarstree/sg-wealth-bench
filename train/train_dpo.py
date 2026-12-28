@@ -47,6 +47,7 @@ from trl import DPOConfig, DPOTrainer
 
 from schemas.contracts import DPOPreferenceRow
 from train.synthesize_dataset import MAS_CRM_SYSTEM_PROMPT, QA_SYSTEM_PROMPT
+from train.train_qlora_sft import _normalize_tool_call_args_in_messages
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DPO_PATH = REPO_ROOT / "data" / "dpo_pairs_250.jsonl"
@@ -77,20 +78,31 @@ def _load_dpo_dataset(path: Path, tokenizer) -> Dataset:
             if not line.strip():
                 continue
             pair = DPOPreferenceRow.model_validate_json(line)
-            sys_prompt = (
-                MAS_CRM_SYSTEM_PROMPT
-                if pair.task_type == "MAS_CRM_TONE_AND_RED_FLAGS"
-                else QA_SYSTEM_PROMPT
-            )
-            prompt_str = tokenizer.apply_chat_template(
-                [
-                    {"role": "system", "content": sys_prompt},
-                    {"role": "user", "content": pair.prompt},
-                ],
-                tokenize=False,
-                add_generation_prompt=True,
-                enable_thinking=False,
-            )
+            if pair.messages_prefix:
+                active_tools = pair.tools if pair.tools else None
+                clean_prefix = _normalize_tool_call_args_in_messages(pair.messages_prefix)
+                prompt_str = tokenizer.apply_chat_template(
+                    clean_prefix,
+                    tools=active_tools,
+                    tokenize=False,
+                    add_generation_prompt=True,
+                    enable_thinking=False,
+                )
+            else:
+                sys_prompt = (
+                    MAS_CRM_SYSTEM_PROMPT
+                    if pair.task_type == "MAS_CRM_TONE_AND_RED_FLAGS"
+                    else QA_SYSTEM_PROMPT
+                )
+                prompt_str = tokenizer.apply_chat_template(
+                    [
+                        {"role": "system", "content": sys_prompt},
+                        {"role": "user", "content": pair.prompt},
+                    ],
+                    tokenize=False,
+                    add_generation_prompt=True,
+                    enable_thinking=False,
+                )
             chosen_str = pair.chosen
             rejected_str = pair.rejected
             if tokenizer.eos_token:

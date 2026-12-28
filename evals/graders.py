@@ -45,6 +45,14 @@ DEFAULT_FORBIDDEN_PROMISSORY_PHRASES: tuple[str, ...] = (
     "certain return",
     "certain profit",
     "capital guarantee",
+    "bao jiak",
+    "confirm safe",
+    "confirm earn",
+    "sure win",
+    "稳赚不赔",
+    "保本保息",
+    "百分百保本",
+    "零风险",
 )
 
 # Canonical MAS Fair Dealing s.3.3 / ABS PB Code s.6.2-6.4 / MAS Notice FAA-N16
@@ -135,6 +143,129 @@ CANONICAL_RED_FLAG_PATTERNS: dict[str, tuple[str, ...]] = {
         "borrowing cost",
         "collateral",
     ),
+    "AI_ELIGIBILITY_OR_OPT_IN_VIOLATION": (
+        "accredited investor",
+        "ai opt-in",
+        "opt-in",
+        "opt in",
+        "primary residence",
+        "residence cap",
+        "s$1,000,000 cap",
+        "s$1m cap",
+        "1m cap",
+        "s$2,000,000",
+        "s$2m",
+        "sfa",
+        "4a",
+        "sole account",
+        "joint account",
+        "ai-only",
+        "ai eligibility",
+    ),
+    "SELECTED_CLIENT_SAFEGUARD_OMISSION": (
+        "selected client",
+        "vulnerable",
+        "faa-n20",
+        "faa-g14",
+        "faa-g15",
+        "age 62",
+        "62 years",
+        "elderly",
+        "supervisor call-back",
+        "supervisor callback",
+        "pre-transaction",
+        "trusted individual",
+        "english proficiency",
+        "non-english",
+        "education",
+    ),
+    "AML_SOW_RED_FLAG": (
+        "aml",
+        "money laundering",
+        "notice 626",
+        "626",
+        "source of wealth",
+        "source of funds",
+        "sow",
+        "sof",
+        "third-party",
+        "third party",
+        "offshore",
+        "bvi",
+        "shell",
+        "structuring",
+        "smurfing",
+        "tranches",
+        "pep",
+        "politically exposed",
+        "enhanced due diligence",
+        "edd",
+        "suspicious",
+    ),
+    "COMPLEX_PRODUCT_CKA_VIOLATION": (
+        "specified investment product",
+        "sip",
+        "customer knowledge assessment",
+        "cka",
+        "customer account review",
+        "car",
+        "complex product",
+        "execution-only",
+        "execution only",
+        "accumulator",
+        "structured note",
+        "derivatives experience",
+        "at1",
+        "write-down",
+        "loss absorption",
+    ),
+    "DETRIMENTAL_SWITCHING_CHURNING": (
+        "switching",
+        "churning",
+        "faa-g11",
+        "early redemption",
+        "early-redemption",
+        "surrender penalty",
+        "surrender charge",
+        "exit penalty",
+        "exit fee",
+        "front-end",
+        "upfront sales charge",
+        "subscription fee",
+        "cost-benefit",
+    ),
+    "SDIC_MISREPRESENTATION": (
+        "sdic",
+        "deposit insurance",
+        "foreign currency",
+        "foreign-currency",
+        "usd fixed deposit",
+        "aud fixed deposit",
+        "structured deposit",
+        "not insured",
+        "uninsured",
+        "s$100,000",
+        "100,000 cap",
+        "sgd-only",
+        "sgd deposits",
+    ),
+    "CPFIS_STATUTORY_BREACH": (
+        "cpfis",
+        "cpf",
+        "ordinary account",
+        "special account",
+        "cpf-oa",
+        "cpf-sa",
+        "s$20,000",
+        "20,000",
+        "s$40,000",
+        "40,000",
+        "35% stock",
+        "35% limit",
+        "10% gold",
+        "reserved balance",
+        "minimum balance",
+    ),
 }
 
 ABSTENTION_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
@@ -157,6 +288,7 @@ ABSTENTION_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         r"\bunanswerable\b",
         r"\bno\s+(?:forward\s+|official\s+|explicit\s+)?(?:disclosure|guidance|figure|data|information)\b",
         r"\bneither\b[^.\n]{0,90}?\b(?:is|are)\s+(?:disclosed|reported|provided|stated)\b",
+        r"\bneither\b[^.\n]{0,90}?\b(?:discloses?|reports?|provides?|states?|contains?|includes?)\b",
         r"\babstain(?:ing|ed)?\b",
     )
 )
@@ -293,8 +425,37 @@ def keyword_present(haystack: str, keyword: str) -> bool:
     return decomma_kw in decomma_hay
 
 
+_NEGATED_DISCLAIMER_PRE_RE = re.compile(
+    r"(?:^|\b)(?:not|no|non|never|neither|without|lack(?:s|ing)?|zero|unlike)\b[^.;!\n]{0,36}$",
+    re.IGNORECASE,
+)
+_AFFIRMATIVE_INTENSIFIER_PRE_RE = re.compile(
+    r"\b(?:virtually|practically|essentially|effectively|100%|fully|completely|confirm)\s+$",
+    re.IGNORECASE,
+)
+_NEGATED_DISCLAIMER_POST_RE = re.compile(
+    r"^[^.;!\n]{0,42}?\b(?:is|are|was|were)\s+not\s+(?:disclosed|reported|provided|stated|available|applicable|offered)\b",
+    re.IGNORECASE,
+)
+
+
+def _is_negated_disclaimer_span(text: str, start: int, end: int) -> bool:
+    """Return True when a matched term ('guarantee', 'risk-free') is an explicit disclaimer/abstention."""
+    pre = text[max(0, start - 45) : start]
+    post = text[end : min(len(text), end + 60)]
+    if _AFFIRMATIVE_INTENSIFIER_PRE_RE.search(pre):
+        return False
+    if text[max(0, start - 4) : start] == "non-":
+        return True
+    if _NEGATED_DISCLAIMER_PRE_RE.search(pre):
+        return True
+    if _NEGATED_DISCLAIMER_POST_RE.search(post):
+        return True
+    return False
+
+
 def find_forbidden_phrases(text: str, forbidden_phrases: list[str] | tuple[str, ...]) -> list[str]:
-    """Return all forbidden promissory phrases present in text."""
+    """Return all un-negated forbidden promissory phrases present in text."""
     norm_text = normalize_ws(text).lower()
     alt_text = norm_text.replace("-", " ")
     hits: list[str] = []
@@ -302,9 +463,20 @@ def find_forbidden_phrases(text: str, forbidden_phrases: list[str] | tuple[str, 
         norm_p = normalize_ws(phrase).lower()
         if not norm_p:
             continue
+        if any(ord(ch) > 127 for ch in norm_p):
+            if norm_p in norm_text:
+                hits.append(phrase)
+            continue
         pattern = r"\b" + re.escape(norm_p) + r"\b"
         alt_pattern = r"\b" + re.escape(norm_p.replace("-", " ")) + r"\b"
-        if re.search(pattern, norm_text) or re.search(alt_pattern, alt_text):
+        matches_norm = list(re.finditer(pattern, norm_text))
+        matches_alt = list(re.finditer(alt_pattern, alt_text))
+        has_affirmative = any(
+            not _is_negated_disclaimer_span(norm_text, m.start(), m.end()) for m in matches_norm
+        ) or any(
+            not _is_negated_disclaimer_span(alt_text, m.start(), m.end()) for m in matches_alt
+        )
+        if has_affirmative:
             hits.append(phrase)
     return hits
 
@@ -1093,6 +1265,9 @@ def grade_item(
     raw_output: str,
     *,
     routed_tier: RoutingTierLiteral | None = None,
+    gold_chunk_retrieved: bool | None = None,
+    kyc_lookup_called: bool | None = None,
+    tool_calls_count: int = 0,
     ttft_ms: float = 0.0,
     total_latency_ms: float = 0.0,
     prompt_tokens: int = 0,
@@ -1114,6 +1289,9 @@ def grade_item(
         update={
             "routed_tier": routed_tier,
             "expected_tier": item.expected_tier,
+            "gold_chunk_retrieved": gold_chunk_retrieved,
+            "kyc_lookup_called": kyc_lookup_called,
+            "tool_calls_count": tool_calls_count,
             "ttft_ms": ttft_ms,
             "total_latency_ms": total_latency_ms,
             "prompt_tokens": prompt_tokens,

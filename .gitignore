@@ -31,7 +31,9 @@ data/raw_pdfs/eval_holdout_pdfs/*
 data/parsed_docling/
 data/external_cache/
 
-# Secrets & OS files
+# Secrets, local scratch notes & OS files
+*.private.md
+docs/TECHNICAL_FAQ_PRIVATE.md
 .env
 .env.*
 !.env.example

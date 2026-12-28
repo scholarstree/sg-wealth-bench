@@ -1,8 +1,12 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "forbidden_eval_doc_ids_in_train": [
     "cict_3q_2026_update",
     "plife_reit_ar_2024",
+    "astrea_8_phs",
+    "lion_phillip_sreit_etf_phs",
+    "spdr_sti_etf_phs",
+    "keppel_dc_reit_2025",
     "afterquery_financeqa_eval",
     "databricks_officeqa_eval",
     "bizfinbench_v2_offline_eval"
@@ -26,7 +30,7 @@
       "local_rel_path": "data/raw_pdfs/train_pdfs/mas-fair-dealing-guidelines-2024.pdf",
       "license": "Public Regulatory Guideline",
       "sha256": "ecae018a1c6c1a1892c9accc8eff8ae7e01a3433d2466a81e3e7b26c9f99767f",
-      "notes": "Focus on Section 3.3 (clear, relevant, and non-misleading product disclosures)."
+      "notes": "Focus on Section 3.3 (clear, relevant, and non-misleading product disclosures) and switching controls."
     },
     {
       "doc_id": "mas_faa_n16",
@@ -36,7 +40,7 @@
       "local_rel_path": "data/raw_pdfs/train_pdfs/mas-notice-faa-n16.html",
       "license": "Public Regulatory Notice",
       "sha256": "848deb4d03d9532e24641f579e5e11aac73bfb7fffddcad4a5ad520a6615fe6f",
-      "notes": "Reasonable basis for recommendations and customer profile matching."
+      "notes": "Reasonable basis for recommendations, SIP CKA/CAR complex product safeguards, and switching."
     },
     {
       "doc_id": "abs_genai_guardrails",
@@ -47,6 +51,56 @@
       "license": "Public Industry Handbook",
       "sha256": "52faacbf3cc82387693d6f2bdcfbb5706e91fabfae52205de9288ffc5bab4f48",
       "notes": "Governance context for human-in-the-loop RM approval and hallucination abstention."
+    },
+    {
+      "doc_id": "mas_notice_626",
+      "title": "MAS Notice 626 Prevention of Money Laundering and Countering the Financing of Terrorism - Banks",
+      "url": "https://www.mas.gov.sg/regulation/notices/notice-626",
+      "partition": "PUBLIC_REGULATORY_RULEBOOK",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/mas-notice-626.html",
+      "license": "Public Regulatory Notice",
+      "sha256": "d9c2983714ee4f772fca1e72f27398437733171eea2c1c0ab184fc5b0e94dc1f",
+      "notes": "AML/CFT Customer Due Diligence, Source of Wealth (SoW), third-party wires, and PEP EDD."
+    },
+    {
+      "doc_id": "mas_faa_n20_bsc",
+      "title": "MAS Notice FAA-N20 & Guidelines FAA-G14 Balanced Scorecard Framework and Selected Client Safeguards",
+      "url": "https://www.mas.gov.sg/regulation/notices/notice-faa-n20",
+      "partition": "PUBLIC_REGULATORY_RULEBOOK",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/mas-faa-n20-bsc.html",
+      "license": "Public Regulatory Notice",
+      "sha256": "edf1ae5e02f3386b0e0fcd0b99a99aa65278cd00c147957f400acb083568c8f5",
+      "notes": "Balanced Scorecard infractions, Independent Sales Audit, and Selected Client (age>=62, language, education) checks."
+    },
+    {
+      "doc_id": "mas_sfa_ai_regs",
+      "title": "MAS FAQs on the Definition of Accredited Investor and Opt-In Process (SFA s.4A)",
+      "url": "https://www.mas.gov.sg/regulation/faqs/faqs-on-the-definition-of-accredited-investor-and-opt-in-process",
+      "partition": "PUBLIC_REGULATORY_RULEBOOK",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/mas-accredited-investor-opt-in.html",
+      "license": "Public Regulatory Guidance",
+      "sha256": "7f0b85499eb1afd1b98abc815c46b79244d0460e6590df35d31edf8dbac3e6f0",
+      "notes": "S$2M net personal assets (S$1M primary residence cap), S$1M financial assets, S$300k income, and mandatory written opt-in."
+    },
+    {
+      "doc_id": "sdic_di_act",
+      "title": "Singapore Deposit Insurance Corporation (SDIC) Deposit Insurance Scheme Coverage Guide",
+      "url": "https://www.sdic.org.sg/di_guide",
+      "partition": "PUBLIC_REGULATORY_RULEBOOK",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/sdic-deposit-insurance-guide.html",
+      "license": "Public Statutory Scheme Guide",
+      "sha256": "650a4aa96266e3decb3be4259059f5f6ee096d3379a1393cf3c9857e7228e7e4",
+      "notes": "S$100,000 per depositor SGD-only coverage and strict exclusion of foreign-currency deposits, structured deposits, and investments."
+    },
+    {
+      "doc_id": "cpf_cpfis_rules",
+      "title": "CPF Board - CPF Investment Scheme (CPFIS-OA & CPFIS-SA) Rules and Limits",
+      "url": "https://www.cpf.gov.sg/member/growing-your-savings/earning-higher-returns/investing-your-cpf-savings",
+      "partition": "PUBLIC_REGULATORY_RULEBOOK",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/cpf-cpfis-investing-rules.html",
+      "license": "Public Statutory Board Guidance",
+      "sha256": "42aede7c1ed6d3cdeee2ac3bd5dac867dbcb0d95c5024c57c9160acd9b4d5bbd",
+      "notes": "S$20,000 OA and S$40,000 SA reserved minimum balances and 35% stock/REIT / 10% gold investible limits."
     },
     {
       "doc_id": "cict_ar_2025",
@@ -69,6 +123,36 @@
       "notes": "Allowed for SFT/DPO context synthesis."
     },
     {
+      "doc_id": "sgs_ssb_tech_specs",
+      "title": "MAS Singapore Savings Bonds (SSB) Official Product Guide & Specifications",
+      "url": "https://www.mas.gov.sg/bonds-and-bills/singapore-savings-bonds",
+      "partition": "TRAIN_ALLOWED",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/mas-singapore-savings-bonds.html",
+      "license": "Public MAS/SGS Product Specification",
+      "sha256": "7743e00c75e3adab1bb6f87ce72a3707dfbc492af6c99c7a3fd0dd3c8447d762",
+      "notes": "S$500 minimum, S$200,000 individual holding cap, 10-year step-up coupon math, and early redemption rules."
+    },
+    {
+      "doc_id": "astrea_vii_phs",
+      "title": "Azalea Astrea 7 PE Bonds - Official Product Highlights Sheet / Prospectus",
+      "url": "https://assets.azalea.com.sg/prd/s3fs-public/2022-05/Astrea%207%20Pte.%20Ltd.%20-%20Product%20Highlights%20Sheet%20dated%2019%20May%202022.pdf",
+      "partition": "TRAIN_ALLOWED",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/astrea-vii-phs.pdf",
+      "license": "Public SGX Retail Bond Disclosure",
+      "sha256": "aa4e3d5aff03ae7b40190eac57047b2352995984495f2439d585b81504c3ac55",
+      "notes": "Allowed for training retail PE bond tranche, LTV, step-up interest, and non-Temasek-guarantee compliance."
+    },
+    {
+      "doc_id": "clar_2025_results",
+      "title": "CapitaLand Ascendas REIT Financial Results & Portfolio Presentation",
+      "url": "https://investor.capitaland-ascendasreit.com/presentations.html",
+      "partition": "TRAIN_ALLOWED",
+      "local_rel_path": "data/raw_pdfs/train_pdfs/clar-financial-presentation.pdf",
+      "license": "Public SGX Issuer Disclosure",
+      "sha256": "ce8a2d768a39ca61fbbe218ec1c1f071204fc601c1ac53b4e8e17449d1bd2eb6",
+      "notes": "Allowed for training multi-currency (SGD/AUD/GBP/USD) industrial/logistics REIT debt & occupancy table synthesis."
+    },
+    {
       "doc_id": "cict_3q_2026_update",
       "title": "CapitaLand Integrated Commercial Trust 3Q 2026 Business Updates (29 Oct 2026)",
       "url": "https://investor.cict.com.sg/newsroom/20261029_070044_C38U_3PQVW1J3DJO49A76.1.pdf",
@@ -87,6 +171,36 @@
       "license": "Public SGX Issuer Disclosure",
       "sha256": "08f802038fc4f9cfa185e350b83f62d074bb1f492ced52644eb004c58c939d6d",
       "notes": "STRICT EVAL HOLDOUT: Completely unseen REIT issuer during training."
+    },
+    {
+      "doc_id": "astrea_8_phs",
+      "title": "Azalea Astrea 8 PE Bonds - Official Product Highlights Sheet (Class A-1 SGD & Class A-2 USD)",
+      "url": "https://assets.azalea.com.sg/prd/s3fs-public/2024-07/Astrea%208%20Pte.%20Ltd.%20-%20Product%20Highlights%20Sheet%20dated%2010%20July%202024.pdf",
+      "partition": "EVAL_ONLY",
+      "local_rel_path": "data/raw_pdfs/eval_holdout_pdfs/astrea-8-phs.pdf",
+      "license": "Public SGX Retail Bond Disclosure",
+      "sha256": "728df5260687629f1078d6e6d1718679db9f3ff817d5ef7153880ce4a1ea8322",
+      "notes": "STRICT EVAL HOLDOUT: Unseen retail PE bond series (Class A-1 SGD vs Class A-2 USD, call dates, non-guaranteed principal)."
+    },
+    {
+      "doc_id": "spdr_sti_etf_phs",
+      "title": "SPDR Straits Times Index ETF (SGX: ES3) - MAS Product Highlights Sheet (PHS)",
+      "url": "https://www.ssga.com/sg/en/individual/etfs/spdr-straits-times-index-etf-es3",
+      "partition": "EVAL_ONLY",
+      "local_rel_path": "data/raw_pdfs/eval_holdout_pdfs/spdr-sti-etf-phs.pdf",
+      "license": "Public MAS/SGX ETF Product Highlights Sheet",
+      "sha256": "43212be9dc279332f9c091284dfe3e2d1b0386951485392fc99d6f8c843a03bb",
+      "notes": "STRICT EVAL HOLDOUT: Unseen SGX ETF PHS testing management fees, CPFIS eligibility, tracking error, and market risk."
+    },
+    {
+      "doc_id": "keppel_dc_reit_2025",
+      "title": "Keppel DC REIT Operational & Financial Updates Presentation",
+      "url": "https://www.keppeldcreit.com/en/investor-relations/presentations/",
+      "partition": "EVAL_ONLY",
+      "local_rel_path": "data/raw_pdfs/eval_holdout_pdfs/keppel-dc-reit-presentation.pdf",
+      "license": "Public SGX Issuer Disclosure",
+      "sha256": "38cf762548d8fb011db35d5ae6d2a0bed65b6eafcd31150eef6168094dbe4ab4",
+      "notes": "STRICT EVAL HOLDOUT: Completely unseen Data Centre REIT issuer (WALE, colocation leases, multi-currency debt & ICR)."
     },
     {
       "doc_id": "afterquery_financeqa_eval",

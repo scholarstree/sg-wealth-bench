@@ -4,9 +4,9 @@
   "encoder_license": "MIT",
   "encoder_parameters": 33360000,
   "max_length": 256,
-  "input_dim": 780,
+  "input_dim": 781,
   "bge_dim": 768,
-  "structural_dim": 12,
+  "structural_dim": 13,
   "hidden_dims": [
     192,
     64
@@ -17,5 +17,5 @@
     "TIER_3_AGENTIC"
   ],
   "temperature": 0.850006,
-  "trained_timestamp_utc": "2026-12-25T13:09:09.977832+00:00"
+  "trained_timestamp_utc": "2026-12-27T17:50:11.415469+00:00"
 }

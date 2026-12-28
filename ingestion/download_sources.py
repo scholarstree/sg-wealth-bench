@@ -117,6 +117,89 @@ OFFICIAL_PORTAL_INDEXES: dict[str, dict[str, Any]] = {
         ],
         "keywords": ["annual report 2024", "ar2024", "annual%20report%202024", "annual report"],
     },
+    "mas_notice_626": {
+        "direct_mirrors": [
+            "https://www.mas.gov.sg/regulation/notices/notice-626",
+            "https://www.mas.gov.sg/regulation/guidelines/guidelines-to-mas-notice-626",
+        ],
+    },
+    "mas_faa_n20_bsc": {
+        "direct_mirrors": [
+            "https://www.mas.gov.sg/regulation/notices/notice-faa-n20",
+            "https://www.mas.gov.sg/regulation/guidelines/guidelines-faa-g14",
+            "https://www.mas.gov.sg/regulation/guidelines/guidelines-faa-g15-online-distribution-of-life-policies-with-no-advice",
+        ],
+    },
+    "mas_sfa_ai_regs": {
+        "direct_mirrors": [
+            "https://www.mas.gov.sg/regulation/faqs/faqs-on-the-definition-of-accredited-investor-and-opt-in-process",
+        ],
+    },
+    "sdic_di_act": {
+        "direct_mirrors": [
+            "https://www.sdic.org.sg/di_guide",
+            "https://www.sdic.org.sg/faq",
+            "https://www.sdic.org.sg/",
+        ],
+    },
+    "cpf_cpfis_rules": {
+        "direct_mirrors": [
+            "https://www.cpf.gov.sg/member/growing-your-savings/earning-higher-returns/investing-your-cpf-savings",
+            "https://www.cpf.gov.sg/member/faq/growing-your-savings/cpf-investment-scheme",
+        ],
+    },
+    "sgs_ssb_tech_specs": {
+        "direct_mirrors": [
+            "https://www.mas.gov.sg/bonds-and-bills/singapore-savings-bonds",
+            "https://www.mas.gov.sg/bonds/singapore-savings-bonds/investing-in-savings-bonds",
+        ],
+    },
+    "astrea_vii_phs": {
+        "direct_mirrors": [
+            "https://assets.azalea.com.sg/prd/s3fs-public/2022-05/Astrea%207%20Pte.%20Ltd.%20-%20Product%20Highlights%20Sheet%20dated%2019%20May%202022.pdf",
+            "https://assets.azalea.com.sg/prd/s3fs-public/2022-05/Astrea%207%20Pte.%20Ltd.%20-%20Prospectus%20dated%2019%20May%202022.pdf",
+        ],
+        "index_urls": [
+            "https://www.azalea.com.sg/prospectus",
+            "https://www.azalea.com.sg/investment-products/astrea-7",
+            "https://www.azalea.com.sg/",
+        ],
+        "keywords": ["astrea 7", "astrea%207", "astrea-7", "product highlights", "prospectus"],
+    },
+    "astrea_8_phs": {
+        "index_urls": [
+            "https://www.azalea.com.sg/a8",
+            "https://www.azalea.com.sg/a9",
+        ],
+        "keywords": ["phs", "product", "highlights", "prospectus", "distribution", "report", "astrea"],
+    },
+    "clar_2025_results": {
+        "index_urls": [
+            "https://investor.capitaland-ascendasreit.com/presentations.html",
+            "https://investor.capitaland-ascendasreit.com/ar.html",
+            "https://investor.capitaland-ascendasreit.com/newsroom.html",
+        ],
+        "keywords": ["presentation", "business updates", "financial results", "2026", "2025"],
+    },
+    "spdr_sti_etf_phs": {
+        "direct_mirrors": [
+            "https://www.ssga.com/library-content/products/fund-docs/etfs/apac/sg/en/phs-sg-en-es3.pdf",
+            "https://www.ssga.com/library-content/products/factsheets/etfs/apac/factsheet-sg-en-es3.pdf",
+        ],
+        "index_urls": [
+            "https://www.ssga.com/sg/en/individual/etfs/spdr-straits-times-index-etf-es3",
+            "https://www.lionglobalinvestors.com/en/fund-centre/etfs/lion-phillip-s-reit-etf.html",
+        ],
+        "keywords": ["product highlights", "phs", "es3", "factsheet", "s-reit"],
+    },
+    "keppel_dc_reit_2025": {
+        "index_urls": [
+            "https://www.keppeldcreit.com/en/investor-relations/presentations/",
+            "https://www.keppeldcreit.com/en/investor-relations/financial-results/",
+            "https://www.keppeldcreit.com/en/investor-relations/annual-reports/",
+        ],
+        "keywords": ["operational updates", "presentation", "financial results", "2026", "2025"],
+    },
 }
 
 HF_BENCHMARK_SPECS: dict[str, dict[str, Any]] = {
@@ -198,13 +281,24 @@ def discover_pdf_links_from_portal(
             full_url = urljoin(str(resp.url), href)
             parsed = urlparse(full_url)
             haystack = f"{href} {tag.get_text(' ', strip=True)}".lower()
-            is_pdf_like = ".pdf" in parsed.path.lower() or "/-/media/" in parsed.path.lower()
+            is_pdf_like = any(
+                seg in parsed.path.lower()
+                for seg in (
+                    ".pdf",
+                    "/-/media/",
+                    "/content/dam/",
+                    "/library-content/",
+                    "/sites/default/files/",
+                    "/s3fs-public/",
+                )
+            )
             if not is_pdf_like:
                 continue
-            score = sum(2 for kw in keywords if kw.lower() in haystack)
-            if ".pdf" in parsed.path.lower():
-                score += 1
-            if score > 0:
+            kw_score = sum(2 for kw in keywords if kw.lower() in haystack)
+            if keywords and kw_score == 0:
+                continue
+            score = kw_score + (1 if ".pdf" in parsed.path.lower() else 0)
+            if score > 0 and "astrea-7" not in full_url.lower():
                 candidates.append((score, full_url))
     except Exception as exc:
         logger.warning("Portal scrape warning for %s: %s", index_url, exc)

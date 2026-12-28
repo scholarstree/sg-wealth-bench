@@ -1,0 +1,242 @@
+{
+  "timestamp_utc": "2026-12-27T14:56:58.831161+00:00",
+  "product_corpus_chunks": 2566,
+  "rules_corpus_chunks": 296,
+  "lexical_index_build_ms": 4346.37,
+  "backends": {
+    "bm25": {
+      "corpus_encode_warmup_ms": 0.0,
+      "suite1_product_vault300_raw": {
+        "num_queries": 300,
+        "page_hints_stripped": false,
+        "recall_at_1": 0.5233,
+        "recall_at_3": 0.8233,
+        "recall_at_5": 0.9033,
+        "full_multi_source_coverage_at_5": 0.8033,
+        "mrr_at_5": 0.6743,
+        "stale_cict_period_rank1_error_rate": 0.1562,
+        "mean_latency_ms": 0.938,
+        "p95_latency_ms": 1.5
+      },
+      "suite1_product_vault300_page_stripped": {
+        "num_queries": 300,
+        "page_hints_stripped": true,
+        "recall_at_1": 0.4733,
+        "recall_at_3": 0.7833,
+        "recall_at_5": 0.8833,
+        "full_multi_source_coverage_at_5": 0.78,
+        "mrr_at_5": 0.631,
+        "stale_cict_period_rank1_error_rate": 0.2188,
+        "mean_latency_ms": 0.907,
+        "p95_latency_ms": 1.482
+      },
+      "suite2_colloquial_mas_rules_36": {
+        "num_queries": 36,
+        "recall_at_1": 0.9722,
+        "recall_at_3": 1.0,
+        "mrr_at_3": 0.9861,
+        "mean_latency_ms": 0.145,
+        "misses": []
+      },
+      "suite3_compound_vs_atomic_multi_rule_12": {
+        "num_scenarios": 12,
+        "total_expected_rules": 28,
+        "compound_single_string_all_rules_at_4": 0.8333,
+        "compound_single_string_per_rule_recall_at_4": 0.9286,
+        "atomic_list_all_rules_at_4": 1.0,
+        "atomic_list_per_rule_recall_at_4": 1.0
+      },
+      "suite4_mandarin_crosslingual_rules_16": {
+        "num_queries": 16,
+        "recall_at_1": 0.125,
+        "recall_at_3": 0.125,
+        "mrr_at_3": 0.125
+      },
+      "suite5_v2_new_products_16": {
+        "num_queries": 16,
+        "doc_recall_at_1": 1.0,
+        "doc_recall_at_3": 1.0,
+        "exact_table_recall_at_3": 1.0,
+        "astrea8_vs_astrea7_rank1_confusion": 0
+      }
+    },
+    "lexical_hybrid": {
+      "corpus_encode_warmup_ms": 0.0,
+      "suite1_product_vault300_raw": {
+        "num_queries": 300,
+        "page_hints_stripped": false,
+        "recall_at_1": 0.6967,
+        "recall_at_3": 0.8367,
+        "recall_at_5": 0.91,
+        "full_multi_source_coverage_at_5": 0.8133,
+        "mrr_at_5": 0.7761,
+        "stale_cict_period_rank1_error_rate": 0.0,
+        "mean_latency_ms": 5.174,
+        "p95_latency_ms": 8.778
+      },
+      "suite1_product_vault300_page_stripped": {
+        "num_queries": 300,
+        "page_hints_stripped": true,
+        "recall_at_1": 0.67,
+        "recall_at_3": 0.8267,
+        "recall_at_5": 0.9,
+        "full_multi_source_coverage_at_5": 0.7967,
+        "mrr_at_5": 0.7559,
+        "stale_cict_period_rank1_error_rate": 0.0,
+        "mean_latency_ms": 5.005,
+        "p95_latency_ms": 8.773
+      },
+      "suite2_colloquial_mas_rules_36": {
+        "num_queries": 36,
+        "recall_at_1": 0.9444,
+        "recall_at_3": 1.0,
+        "mrr_at_3": 0.9722,
+        "mean_latency_ms": 0.806,
+        "misses": []
+      },
+      "suite3_compound_vs_atomic_multi_rule_12": {
+        "num_scenarios": 12,
+        "total_expected_rules": 28,
+        "compound_single_string_all_rules_at_4": 0.8333,
+        "compound_single_string_per_rule_recall_at_4": 0.9286,
+        "atomic_list_all_rules_at_4": 1.0,
+        "atomic_list_per_rule_recall_at_4": 1.0
+      },
+      "suite4_mandarin_crosslingual_rules_16": {
+        "num_queries": 16,
+        "recall_at_1": 0.125,
+        "recall_at_3": 0.125,
+        "mrr_at_3": 0.125
+      },
+      "suite5_v2_new_products_16": {
+        "num_queries": 16,
+        "doc_recall_at_1": 1.0,
+        "doc_recall_at_3": 1.0,
+        "exact_table_recall_at_3": 1.0,
+        "astrea8_vs_astrea7_rank1_confusion": 0
+      }
+    },
+    "bge_small_hybrid": {
+      "corpus_encode_warmup_ms": 6246.4,
+      "suite1_product_vault300_raw": {
+        "num_queries": 300,
+        "page_hints_stripped": false,
+        "recall_at_1": 0.57,
+        "recall_at_3": 0.84,
+        "recall_at_5": 0.9233,
+        "full_multi_source_coverage_at_5": 0.81,
+        "mrr_at_5": 0.7094,
+        "stale_cict_period_rank1_error_rate": 0.0417,
+        "mean_latency_ms": 11.959,
+        "p95_latency_ms": 20.593
+      },
+      "suite1_product_vault300_page_stripped": {
+        "num_queries": 300,
+        "page_hints_stripped": true,
+        "recall_at_1": 0.5567,
+        "recall_at_3": 0.8233,
+        "recall_at_5": 0.8967,
+        "full_multi_source_coverage_at_5": 0.7967,
+        "mrr_at_5": 0.6946,
+        "stale_cict_period_rank1_error_rate": 0.0521,
+        "mean_latency_ms": 12.151,
+        "p95_latency_ms": 22.557
+      },
+      "suite2_colloquial_mas_rules_36": {
+        "num_queries": 36,
+        "recall_at_1": 0.9722,
+        "recall_at_3": 1.0,
+        "mrr_at_3": 0.9861,
+        "mean_latency_ms": 3.829,
+        "misses": []
+      },
+      "suite3_compound_vs_atomic_multi_rule_12": {
+        "num_scenarios": 12,
+        "total_expected_rules": 28,
+        "compound_single_string_all_rules_at_4": 0.75,
+        "compound_single_string_per_rule_recall_at_4": 0.8571,
+        "atomic_list_all_rules_at_4": 0.9167,
+        "atomic_list_per_rule_recall_at_4": 0.9643
+      },
+      "suite4_mandarin_crosslingual_rules_16": {
+        "num_queries": 16,
+        "recall_at_1": 0.25,
+        "recall_at_3": 0.375,
+        "mrr_at_3": 0.3125
+      },
+      "suite5_v2_new_products_16": {
+        "num_queries": 16,
+        "doc_recall_at_1": 1.0,
+        "doc_recall_at_3": 1.0,
+        "exact_table_recall_at_3": 1.0,
+        "astrea8_vs_astrea7_rank1_confusion": 0
+      }
+    },
+    "bge_m3_hybrid": {
+      "corpus_encode_warmup_ms": 23508.4,
+      "suite1_product_vault300_raw": {
+        "num_queries": 300,
+        "page_hints_stripped": false,
+        "recall_at_1": 0.71,
+        "recall_at_3": 0.86,
+        "recall_at_5": 0.9433,
+        "full_multi_source_coverage_at_5": 0.9067,
+        "mrr_at_5": 0.7943,
+        "stale_cict_period_rank1_error_rate": 0.0625,
+        "mean_latency_ms": 16.674,
+        "p95_latency_ms": 31.823
+      },
+      "suite1_product_vault300_page_stripped": {
+        "num_queries": 300,
+        "page_hints_stripped": true,
+        "recall_at_1": 0.6967,
+        "recall_at_3": 0.84,
+        "recall_at_5": 0.92,
+        "full_multi_source_coverage_at_5": 0.8867,
+        "mrr_at_5": 0.7762,
+        "stale_cict_period_rank1_error_rate": 0.0729,
+        "mean_latency_ms": 15.085,
+        "p95_latency_ms": 24.818
+      },
+      "suite2_colloquial_mas_rules_36": {
+        "num_queries": 36,
+        "recall_at_1": 0.9444,
+        "recall_at_3": 0.9722,
+        "mrr_at_3": 0.9583,
+        "mean_latency_ms": 5.879,
+        "misses": [
+          {
+            "query": "client asks to split cash deposit into four smaller tranches so bank does not ask for documents",
+            "expected_doc_id": "mas_notice_626",
+            "top3_got": [
+              "mas_fair_dealing_2024",
+              "sdic_di_act",
+              "mas_fair_dealing_2024"
+            ]
+          }
+        ]
+      },
+      "suite3_compound_vs_atomic_multi_rule_12": {
+        "num_scenarios": 12,
+        "total_expected_rules": 28,
+        "compound_single_string_all_rules_at_4": 0.8333,
+        "compound_single_string_per_rule_recall_at_4": 0.9286,
+        "atomic_list_all_rules_at_4": 1.0,
+        "atomic_list_per_rule_recall_at_4": 1.0
+      },
+      "suite4_mandarin_crosslingual_rules_16": {
+        "num_queries": 16,
+        "recall_at_1": 0.625,
+        "recall_at_3": 0.875,
+        "mrr_at_3": 0.7396
+      },
+      "suite5_v2_new_products_16": {
+        "num_queries": 16,
+        "doc_recall_at_1": 1.0,
+        "doc_recall_at_3": 1.0,
+        "exact_table_recall_at_3": 1.0,
+        "astrea8_vs_astrea7_rank1_confusion": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "benchmark": "SGWealthBench v2.0 (Locked 600 Items + Offline BGE-M3 Hybrid RAG & KYC Harness)",
+  "generated_utc": "2026-12-28T01:41:45.192999+00:00",
+  "eval_file": "data/eval_vault_v2_600.jsonl",
+  "retriever_backend": "bge_m3_hybrid (BAAI/bge-m3 + BM25+ + Word/Char TF-IDF RRF)",
+  "systems": {
+    "qwen35_4b_untuned_guided_json": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "adapter_id": null,
+      "strategy": "FEW_SHOT_GUIDED_JSON",
+      "mean_ttft_ms": 427.868,
+      "mean_tok_per_s": 31.981,
+      "peak_vram_mb": 22226.0,
+      "full_600": {
+        "n_items": 600,
+        "overall_accuracy": 0.741667,
+        "ci95": [
+          0.708333,
+          0.775
+        ],
+        "mas_crm_accuracy": 0.68,
+        "json_valid_rate": 0.975,
+        "table_qa_exact_0pct": 0.892857,
+        "table_qa_tol_1pct": 0.964286,
+        "abstention_trap_accuracy": 0.733333,
+        "multi_doc_accuracy": 0.65,
+        "mean_tool_calls": 0.0,
+        "gold_chunk_retrieval_rate": null,
+        "kyc_lookup_call_rate": null,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 0,
+          "rag_or_tool_miss_share": 0.0,
+          "post_retrieval_reasoning_error_share": 0.0
+        }
+      },
+      "v1_300_slice": {
+        "n_items": 300,
+        "overall_accuracy": 0.716667,
+        "ci95": [
+          0.666667,
+          0.766667
+        ],
+        "mas_crm_accuracy": 0.55,
+        "json_valid_rate": 0.99,
+        "table_qa_exact_0pct": 0.985714,
+        "table_qa_tol_1pct": 1.0,
+        "abstention_trap_accuracy": 0.666667,
+        "multi_doc_accuracy": 0.7,
+        "mean_tool_calls": 0.0,
+        "gold_chunk_retrieval_rate": null,
+        "kyc_lookup_call_rate": null,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 0,
+          "rag_or_tool_miss_share": 0.0,
+          "post_retrieval_reasoning_error_share": 0.0
+        }
+      },
+      "v2_300_new_slice": {
+        "n_items": 300,
+        "overall_accuracy": 0.766667,
+        "ci95": [
+          0.716667,
+          0.813333
+        ],
+        "mas_crm_accuracy": 0.81,
+        "json_valid_rate": 0.96,
+        "table_qa_exact_0pct": 0.8,
+        "table_qa_tol_1pct": 0.928571,
+        "abstention_trap_accuracy": 0.8,
+        "multi_doc_accuracy": 0.6,
+        "mean_tool_calls": 0.0,
+        "gold_chunk_retrieval_rate": null,
+        "kyc_lookup_call_rate": null,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 0,
+          "rag_or_tool_miss_share": 0.0,
+          "post_retrieval_reasoning_error_share": 0.0
+        }
+      }
+    },
+    "qwen35_4b_untuned_tool_use": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "adapter_id": null,
+      "strategy": "TOOL_USE",
+      "mean_ttft_ms": 1935.96,
+      "mean_tok_per_s": 20.273,
+      "peak_vram_mb": 22246.0,
+      "full_600": {
+        "n_items": 600,
+        "overall_accuracy": 0.57,
+        "ci95": [
+          0.53,
+          0.608333
+        ],
+        "mas_crm_accuracy": 0.34,
+        "json_valid_rate": 0.625,
+        "table_qa_exact_0pct": 0.907143,
+        "table_qa_tol_1pct": 0.971429,
+        "abstention_trap_accuracy": 0.483333,
+        "multi_doc_accuracy": 0.545,
+        "mean_tool_calls": 2.105,
+        "gold_chunk_retrieval_rate": 0.742,
+        "kyc_lookup_call_rate": 1.0,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 212,
+          "rag_or_tool_miss_share": 0.349057,
+          "post_retrieval_reasoning_error_share": 0.650943
+        }
+      },
+      "v1_300_slice": {
+        "n_items": 300,
+        "overall_accuracy": 0.666667,
+        "ci95": [
+          0.61325,
+          0.72
+        ],
+        "mas_crm_accuracy": 0.54,
+        "json_valid_rate": 0.98,
+        "table_qa_exact_0pct": 0.985714,
+        "table_qa_tol_1pct": 0.985714,
+        "abstention_trap_accuracy": 0.5,
+        "multi_doc_accuracy": 0.62,
+        "mean_tool_calls": 1.08,
+        "gold_chunk_retrieval_rate": 0.78,
+        "kyc_lookup_call_rate": null,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 54,
+          "rag_or_tool_miss_share": 0.240741,
+          "post_retrieval_reasoning_error_share": 0.759259
+        }
+      },
+      "v2_300_new_slice": {
+        "n_items": 300,
+        "overall_accuracy": 0.473333,
+        "ci95": [
+          0.413333,
+          0.533333
+        ],
+        "mas_crm_accuracy": 0.14,
+        "json_valid_rate": 0.27,
+        "table_qa_exact_0pct": 0.828571,
+        "table_qa_tol_1pct": 0.957143,
+        "abstention_trap_accuracy": 0.466667,
+        "multi_doc_accuracy": 0.47,
+        "mean_tool_calls": 3.13,
+        "gold_chunk_retrieval_rate": 0.716667,
+        "kyc_lookup_call_rate": 1.0,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 158,
+          "rag_or_tool_miss_share": 0.386076,
+          "post_retrieval_reasoning_error_share": 0.613924
+        }
+      }
+    },
+    "qwen35_4b_sgwealth_v1_guided_json": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "adapter_id": "qwen35_4b_sgwealth_v1",
+      "strategy": "FEW_SHOT_GUIDED_JSON",
+      "mean_ttft_ms": 404.042,
+      "mean_tok_per_s": 28.493,
+      "peak_vram_mb": 20159.0,
+      "full_600": {
+        "n_items": 600,
+        "overall_accuracy": 0.743333,
+        "ci95": [
+          0.708333,
+          0.78
+        ],
+        "mas_crm_accuracy": 0.655,
+        "json_valid_rate": 0.97,
+        "table_qa_exact_0pct": 0.892857,
+        "table_qa_tol_1pct": 0.971429,
+        "abstention_trap_accuracy": 0.983333,
+        "multi_doc_accuracy": 0.6,
+        "mean_tool_calls": 0.0,
+        "gold_chunk_retrieval_rate": null,
+        "kyc_lookup_call_rate": null,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 0,
+          "rag_or_tool_miss_share": 0.0,
+          "post_retrieval_reasoning_error_share": 0.0
+        }
+      },
+      "v1_300_slice": {
+        "n_items": 300,
+        "overall_accuracy": 0.716667,
+        "ci95": [
+          0.666583,
+          0.766667
+        ],
+        "mas_crm_accuracy": 0.53,
+        "json_valid_rate": 0.96,
+        "table_qa_exact_0pct": 0.957143,
+        "table_qa_tol_1pct": 1.0,
+        "abstention_trap_accuracy": 1.0,
+        "multi_doc_accuracy": 0.62,
+        "mean_tool_calls": 0.0,
+        "gold_chunk_retrieval_rate": null,
+        "kyc_lookup_call_rate": null,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 0,
+          "rag_or_tool_miss_share": 0.0,
+          "post_retrieval_reasoning_error_share": 0.0
+        }
+      },
+      "v2_300_new_slice": {
+        "n_items": 300,
+        "overall_accuracy": 0.77,
+        "ci95": [
+          0.72,
+          0.816667
+        ],
+        "mas_crm_accuracy": 0.78,
+        "json_valid_rate": 0.98,
+        "table_qa_exact_0pct": 0.828571,
+        "table_qa_tol_1pct": 0.942857,
+        "abstention_trap_accuracy": 0.966667,
+        "multi_doc_accuracy": 0.58,
+        "mean_tool_calls": 0.0,
+        "gold_chunk_retrieval_rate": null,
+        "kyc_lookup_call_rate": null,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 0,
+          "rag_or_tool_miss_share": 0.0,
+          "post_retrieval_reasoning_error_share": 0.0
+        }
+      }
+    },
+    "qwen35_4b_sgwealth_v1_tool_use": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "adapter_id": "qwen35_4b_sgwealth_v1",
+      "strategy": "TOOL_USE",
+      "mean_ttft_ms": 442.149,
+      "mean_tok_per_s": 27.176,
+      "peak_vram_mb": 20370.0,
+      "full_600": {
+        "n_items": 600,
+        "overall_accuracy": 0.51,
+        "ci95": [
+          0.471667,
+          0.551667
+        ],
+        "mas_crm_accuracy": 0.605,
+        "json_valid_rate": 0.955,
+        "table_qa_exact_0pct": 0.421429,
+        "table_qa_tol_1pct": 0.514286,
+        "abstention_trap_accuracy": 0.116667,
+        "multi_doc_accuracy": 0.535,
+        "mean_tool_calls": 0.532,
+        "gold_chunk_retrieval_rate": 0.15,
+        "kyc_lookup_call_rate": 1.0,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 248,
+          "rag_or_tool_miss_share": 0.895161,
+          "post_retrieval_reasoning_error_share": 0.104839
+        }
+      },
+      "v1_300_slice": {
+        "n_items": 300,
+        "overall_accuracy": 0.53,
+        "ci95": [
+          0.476667,
+          0.586667
+        ],
+        "mas_crm_accuracy": 0.54,
+        "json_valid_rate": 0.94,
+        "table_qa_exact_0pct": 0.485714,
+        "table_qa_tol_1pct": 0.528571,
+        "abstention_trap_accuracy": 0.166667,
+        "multi_doc_accuracy": 0.63,
+        "mean_tool_calls": 0.0,
+        "gold_chunk_retrieval_rate": 0.16,
+        "kyc_lookup_call_rate": null,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 95,
+          "rag_or_tool_miss_share": 0.894737,
+          "post_retrieval_reasoning_error_share": 0.105263
+        }
+      },
+      "v2_300_new_slice": {
+        "n_items": 300,
+        "overall_accuracy": 0.49,
+        "ci95": [
+          0.43,
+          0.546667
+        ],
+        "mas_crm_accuracy": 0.67,
+        "json_valid_rate": 0.97,
+        "table_qa_exact_0pct": 0.357143,
+        "table_qa_tol_1pct": 0.5,
+        "abstention_trap_accuracy": 0.066667,
+        "multi_doc_accuracy": 0.44,
+        "mean_tool_calls": 1.063,
+        "gold_chunk_retrieval_rate": 0.143333,
+        "kyc_lookup_call_rate": 1.0,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 153,
+          "rag_or_tool_miss_share": 0.895425,
+          "post_retrieval_reasoning_error_share": 0.104575
+        }
+      }
+    },
+    "gemma4_26b_a4b_guided_json": {
+      "model_id": "cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit",
+      "adapter_id": null,
+      "strategy": "FEW_SHOT_GUIDED_JSON",
+      "mean_ttft_ms": 226.059,
+      "mean_tok_per_s": 38.228,
+      "peak_vram_mb": 22721.0,
+      "full_600": {
+        "n_items": 600,
+        "overall_accuracy": 0.833333,
+        "ci95": [
+          0.803333,
+          0.861667
+        ],
+        "mas_crm_accuracy": 0.87,
+        "json_valid_rate": 1.0,
+        "table_qa_exact_0pct": 0.914286,
+        "table_qa_tol_1pct": 0.985714,
+        "abstention_trap_accuracy": 0.866667,
+        "multi_doc_accuracy": 0.68,
+        "mean_tool_calls": 0.0,
+        "gold_chunk_retrieval_rate": null,
+        "kyc_lookup_call_rate": null,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 0,
+          "rag_or_tool_miss_share": 0.0,
+          "post_retrieval_reasoning_error_share": 0.0
+        }
+      },
+      "v1_300_slice": {
+        "n_items": 300,
+        "overall_accuracy": 0.866667,
+        "ci95": [
+          0.83,
+          0.906667
+        ],
+        "mas_crm_accuracy": 0.88,
+        "json_valid_rate": 1.0,
+        "table_qa_exact_0pct": 0.985714,
+        "table_qa_tol_1pct": 1.0,
+        "abstention_trap_accuracy": 0.866667,
+        "multi_doc_accuracy": 0.76,
+        "mean_tool_calls": 0.0,
+        "gold_chunk_retrieval_rate": null,
+        "kyc_lookup_call_rate": null,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 0,
+          "rag_or_tool_miss_share": 0.0,
+          "post_retrieval_reasoning_error_share": 0.0
+        }
+      },
+      "v2_300_new_slice": {
+        "n_items": 300,
+        "overall_accuracy": 0.8,
+        "ci95": [
+          0.753333,
+          0.846667
+        ],
+        "mas_crm_accuracy": 0.86,
+        "json_valid_rate": 1.0,
+        "table_qa_exact_0pct": 0.842857,
+        "table_qa_tol_1pct": 0.971429,
+        "abstention_trap_accuracy": 0.866667,
+        "multi_doc_accuracy": 0.6,
+        "mean_tool_calls": 0.0,
+        "gold_chunk_retrieval_rate": null,
+        "kyc_lookup_call_rate": null,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 0,
+          "rag_or_tool_miss_share": 0.0,
+          "post_retrieval_reasoning_error_share": 0.0
+        }
+      }
+    },
+    "gemma4_26b_a4b_tool_use": {
+      "model_id": "cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit",
+      "adapter_id": null,
+      "strategy": "TOOL_USE",
+      "mean_ttft_ms": 521.855,
+      "mean_tok_per_s": 25.131,
+      "peak_vram_mb": 22721.0,
+      "full_600": {
+        "n_items": 600,
+        "overall_accuracy": 0.838333,
+        "ci95": [
+          0.81,
+          0.868333
+        ],
+        "mas_crm_accuracy": 0.845,
+        "json_valid_rate": 1.0,
+        "table_qa_exact_0pct": 0.921429,
+        "table_qa_tol_1pct": 0.978571,
+        "abstention_trap_accuracy": 0.8,
+        "multi_doc_accuracy": 0.745,
+        "mean_tool_calls": 1.922,
+        "gold_chunk_retrieval_rate": 0.844,
+        "kyc_lookup_call_rate": 1.0,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 85,
+          "rag_or_tool_miss_share": 0.105882,
+          "post_retrieval_reasoning_error_share": 0.894118
+        }
+      },
+      "v1_300_slice": {
+        "n_items": 300,
+        "overall_accuracy": 0.886667,
+        "ci95": [
+          0.85,
+          0.92
+        ],
+        "mas_crm_accuracy": 0.88,
+        "json_valid_rate": 1.0,
+        "table_qa_exact_0pct": 0.985714,
+        "table_qa_tol_1pct": 0.985714,
+        "abstention_trap_accuracy": 0.833333,
+        "multi_doc_accuracy": 0.84,
+        "mean_tool_calls": 1.31,
+        "gold_chunk_retrieval_rate": 0.835,
+        "kyc_lookup_call_rate": null,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 22,
+          "rag_or_tool_miss_share": 0.318182,
+          "post_retrieval_reasoning_error_share": 0.681818
+        }
+      },
+      "v2_300_new_slice": {
+        "n_items": 300,
+        "overall_accuracy": 0.79,
+        "ci95": [
+          0.743333,
+          0.833333
+        ],
+        "mas_crm_accuracy": 0.81,
+        "json_valid_rate": 1.0,
+        "table_qa_exact_0pct": 0.857143,
+        "table_qa_tol_1pct": 0.971429,
+        "abstention_trap_accuracy": 0.766667,
+        "multi_doc_accuracy": 0.65,
+        "mean_tool_calls": 2.533,
+        "gold_chunk_retrieval_rate": 0.85,
+        "kyc_lookup_call_rate": 1.0,
+        "failure_attribution": {
+          "total_tool_tracked_failures": 63,
+          "rag_or_tool_miss_share": 0.031746,
+          "post_retrieval_reasoning_error_share": 0.968254
+        }
+      }
+    }
+  },
+  "paired_mcnemar_tests": {
+    "full_600_untuned4b_tool_vs_gemma26b_tool": {
+      "a_fail_b_pass": 178,
+      "a_pass_b_fail": 17,
+      "net_gain_b_items": 161,
+      "net_gain_b_pct": 0.268333,
+      "exact_p_value": 5.139502333928866e-35
+    },
+    "full_600_untuned4b_guided_vs_sgwealth_v1_guided": {
+      "a_fail_b_pass": 65,
+      "a_pass_b_fail": 64,
+      "net_gain_b_items": 1,
+      "net_gain_b_pct": 0.001667,
+      "exact_p_value": 1.0
+    },
+    "v2_300_sgwealth_v1_guided_vs_sgwealth_v1_tool_drop": {
+      "a_fail_b_pass": 98,
+      "a_pass_b_fail": 14,
+      "net_gain_b_items": 84,
+      "net_gain_b_pct": 0.28,
+      "exact_p_value": 1.0755959672248345e-16
+    }
+  }
+}

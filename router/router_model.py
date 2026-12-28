@@ -130,6 +130,11 @@ _MULTI_DOC_COMPARISON_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         r"\bwhich\s+(?:of\s+the\s+two|issuer|trust|reit|company|report)\b",
         r"\boutperformed\b",
         r"\bcombined\s+(?:across|total\s+across)\b",
+        r"\blook[-\s]?through\b",
+        r"\bcontrasted?\b",
+        r"\bboth\s+instruments?\b",
+        r"\balongside\b",
+        r"\ballocates?\s+s?\$[\d,]+\s+to\b",
     )
 )
 
@@ -161,9 +166,13 @@ _JSON_SCHEMA_REGEX = re.compile(
     r"\b(?:json|schema|crm\s+card|structured\s+extraction|postcallcrmextraction|rewritten_compliant_note)\b",
     re.IGNORECASE,
 )
+_KYC_CLIENT_ID_REGEX = re.compile(
+    r"\bclient\s*id\s*[:=-]\s*[a-z]{2,5}[-_][a-z]{2,5}[-_]\d+\b",
+    re.IGNORECASE,
+)
 _NUMBER_REGEX = re.compile(r"\b\d+(?:\.\d+)?%?\b")
 
-NUM_STRUCTURAL_FEATURES = 12
+NUM_STRUCTURAL_FEATURES = 13
 
 
 def extract_structural_features(prompt: str) -> np.ndarray:
@@ -182,6 +191,7 @@ def extract_structural_features(prompt: str) -> np.ndarray:
     distinct_periods = len({m.lower().replace(" ", "") for m in _PERIOD_REGEX.findall(text)})
     distinct_report_kinds = len({m.lower() for m in _REPORT_KIND_REGEX.findall(text)})
     json_flag = 1.0 if _JSON_SCHEMA_REGEX.search(text) else 0.0
+    kyc_lookup_flag = 1.0 if _KYC_CLIENT_ID_REGEX.search(text) else 0.0
     qmark_count = float(min(text.count("?"), 5))
     num_tokens = len(_NUMBER_REGEX.findall(text))
 
@@ -205,6 +215,7 @@ def extract_structural_features(prompt: str) -> np.ndarray:
             json_flag,
             multi_suitability_interaction,
             float(num_tokens) / float(word_count),
+            kyc_lookup_flag,
         ],
         dtype=np.float32,
     )

@@ -1,0 +1,44 @@
+{
+  "track": "A",
+  "slug": "trackA_selfplay",
+  "completed_utc": "2026-12-28T06:55:19.321144+00:00",
+  "adapter_dir": "/workspace/fins/adapters/qwen35_4b_v3_trackA_selfplay",
+  "sft_metrics": {
+    "stage": "v3_sft",
+    "timestamp_utc": "2026-12-28T06:21:08.269799+00:00",
+    "native_bf16_base": true,
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "train_rows": 2421,
+    "epochs": 1.25,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "train_loss": 0.09458,
+    "final_val_loss": 0.00379,
+    "duration_sec": 1560.04,
+    "peak_vram_mb": 22214.26
+  },
+  "rlvr_rollout_stats": {
+    "track": "A",
+    "total_rollouts": 1800,
+    "mean_verifiable_reward": 0.9722,
+    "groups_all_pass": 360,
+    "groups_with_variance_pure_onpolicy": 0,
+    "groups_all_fail_repaired": 0,
+    "extracted_rlvr_pairs": 0,
+    "rollout_elapsed_sec": 536.28
+  },
+  "dpo_metrics": {
+    "stage": "v3_onpolicy_rlvr_dpo",
+    "timestamp_utc": "2026-12-28T06:48:31.163016+00:00",
+    "native_bf16_base": true,
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "dpo_pairs": 160,
+    "epochs": 1.0,
+    "beta": 0.12,
+    "train_loss": 0.23143,
+    "duration_sec": 173.06,
+    "peak_vram_mb": 20836.81
+  },
+  "eval_600_tool_use_accuracy": 0.786667,
+  "eval_600_guided_json_accuracy": 0.795
+}

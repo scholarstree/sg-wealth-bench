@@ -1,34 +1,34 @@
 <div align="center">
 
-# 🏦 SGWealthBench
+# 🏦 SGWealthBench v2.0
 
-**An open Singapore banking benchmark (`300` test questions + `850` alignment rows), a fine-tuned `4B` model, and a 3-lane local PDF Advisor Co-Pilot that runs on one `24 GB` GPU—with zero client data sent to the cloud.**
+**An open 600-question Singapore private-wealth compliance & multi-turn financial RAG benchmark (`600` test questions + `50` synthetic KYC profiles + `3,182` alignment rows), a fine-tuned `4B` agent that beats `Qwen 4 35B-A3B`, and a `3 ms` 3-lane local router—with zero client data sent to the cloud.**
 
 <p align="center" style="line-height: 1.85;">
-  <a href="https://huggingface.co/datasets/mundasuto/SGWealthBench"><img alt="HF Dataset" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-SGWealthBench-059669?style=flat-square"></a>
-  <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth"><img alt="Main Model BF16" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model%20(BF16)-Qwen3.5--4B--SGWealth-1A73E8?style=flat-square"></a>
-  <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-AWQ-4bit"><img alt="4-Bit AWQ" src="https://img.shields.io/badge/%E2%9A%A1%204--Bit%20GPU-AWQ-00A896?style=flat-square"></a>
-  <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-GGUF"><img alt="GGUF Ollama" src="https://img.shields.io/badge/%F0%9F%92%BB%20Ollama%20%2F%20Mac-GGUF-0F172A?style=flat-square"></a>
-  <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-LoRA"><img alt="LoRA Adapter" src="https://img.shields.io/badge/%F0%9F%A7%A9%20Adapter-LoRA%20(41%20MB)-6366F1?style=flat-square"></a>
-  <a href="TECHNICAL_REPORT.md"><img alt="Technical Walkthrough" src="https://img.shields.io/badge/%F0%9F%93%96%20Walkthrough-How%20We%20Built%20It-334155?style=flat-square"></a>
+  <a href="https://huggingface.co/datasets/mundasuto/SGWealthBench"><img alt="HF Dataset" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset%20v2.0-SGWealthBench%20(600%20Qs)-059669?style=flat-square"></a>
+  <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2"><img alt="Main Model BF16" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model%20v2%20(BF16)-Qwen3.5--4B--SGWealth--v2-1A73E8?style=flat-square"></a>
+  <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-AWQ-4bit"><img alt="4-Bit AWQ" src="https://img.shields.io/badge/%E2%9A%A1%204--Bit%20GPU-AWQ-00A896?style=flat-square"></a>
+  <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-GGUF"><img alt="GGUF Ollama" src="https://img.shields.io/badge/%F0%9F%92%BB%20Ollama%20%2F%20Mac-GGUF-0F172A?style=flat-square"></a>
+  <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-LoRA"><img alt="LoRA Adapter" src="https://img.shields.io/badge/%F0%9F%A7%A9%20Adapter-LoRA%20(163%20MB)-6366F1?style=flat-square"></a>
+  <a href="TECHNICAL_REPORT.md"><img alt="Technical Report" src="https://img.shields.io/badge/%F0%9F%93%96%20Technical%20Report-How%20We%20Built%20v2.0-334155?style=flat-square"></a>
 </p>
 
 <p align="center" style="line-height: 1.85;">
-  <img alt="8 Benchmarks" src="https://img.shields.io/badge/%F0%9F%8F%86%208%20Benchmarks-1%2C403%20Questions%20(%231%20Overall)-00A896?style=flat-square&labelColor=1E293B">
-  <img alt="3-Lane Router" src="https://img.shields.io/badge/%E2%9A%A1%203--Lane%20Router-3%20ms%20(--31%25%20GPU%20Cost)-1A73E8?style=flat-square&labelColor=1E293B">
+  <img alt="4B Beats 35B" src="https://img.shields.io/badge/%F0%9F%8F%86%204B%20v2%20Agent-82.17%25%20Tools%20%C2%B7%2087.00%25%20Guided%20(Beats%20Qwen4--35B)-00A896?style=flat-square&labelColor=1E293B">
+  <img alt="3-Lane Router" src="https://img.shields.io/badge/%E2%9A%A1%203--Lane%20System-86.67%25%20Full%20600%20%C2%B7%2091.33%25%20v2%20Slice-1A73E8?style=flat-square&labelColor=1E293B">
   <img alt="Deterministic Grader" src="https://img.shields.io/badge/%E2%9A%96%EF%B8%8F%20Grader-100%25%20Rule%20%26%20Math%20(Deterministic%20Python)-059669?style=flat-square&labelColor=1E293B">
   <a href="LICENSE"><img alt="Code License" src="https://img.shields.io/badge/%F0%9F%93%9C%20Code%20%26%20Models-Apache--2.0-64748B?style=flat-square"></a>
   <a href="DATA_LICENSE.md"><img alt="Data License" src="https://img.shields.io/badge/%F0%9F%93%9A%20Dataset-CC--BY--SA--4.0-64748B?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="#-key-highlights">🔥 Highlights</a> ·
+  <a href="#-key-highlights-in-v20">🔥 v2.0 Highlights</a> ·
   <a href="#-download-models--dataset-hugging-face">📦 Models &amp; Dataset</a> ·
-  <a href="#️-how-the-3-lane-local-co-pilot-works">🏗️ How It Works</a> ·
-  <a href="#-results-across-8-financial-benchmarks-1403-questions">🏆 8-Benchmark Leaderboard</a> ·
+  <a href="#️-how-the-5-turn-rag--3-lane-router-works">🏗️ Architecture &amp; RAG</a> ·
+  <a href="#-sgwealthbench-v20-600-question-leaderboard">🏆 v2.0 Leaderboard (`600` Qs)</a> ·
+  <a href="#-8-benchmark-generalization-suite-1403-questions">🌍 8-Benchmark Suite</a> ·
   <a href="#-quickstart">🚀 Quickstart</a> ·
-  <a href="#-current-limitations-v10--whats-planned-for-v20">🚧 Limitations &amp; v2.0</a> ·
-  <a href="TECHNICAL_REPORT.md">📖 How We Built It</a>
+  <a href="TECHNICAL_REPORT.md">📖 Technical Report</a>
 </p>
 
 <img src="docs/figures/sgwealthbench_hero_infographic.png" alt="SGWealthBench Overview Infographic" width="100%">
@@ -37,175 +37,171 @@
 
 ---
 
-## 🔥 Key Highlights
+## 🔥 Key Highlights in `v2.0`
 
-- 🥇 **#1 Overall Across 8 Financial Benchmarks (`1,403` Questions · `15` Systems ≤ `35B`):** Our local single-GPU **3-Lane Smart-Routed System (`68.1%`)** outperforms standalone `Google Gemma 4 26B` (`68.0%`), December 2026's **`Qwen 4 35B-A3B` (`67.0%`)**, `Qwen 3.5 9B` (`63.5%`), `SUFE Fin-R1 7B` (`61.3%`), `Mistral Ministral 3 14B` (`52.8%`), `NVIDIA Nemotron 3.5 30B` (`48.2%`), and `Meta Muse Glimmer 1.5 30B` (`43.1%`).
-- 🧠 **#1 Open Model Under `26B` ([`Qwen3.5-4B-SGWealth`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth)):** Fine-tuning `Qwen/Qwen3.5-4B` on just **`800` Singapore banking & SGX REIT examples** (`550` SFT + `250` DPO preference pairs) beats **`9×`-larger `Qwen 4 35B-A3B` by `+19.0` points on `SGWealthBench` (`77.7%` vs. `58.7%`)** and catches **`96.7%–100.0%` of missing-number traps**.
-- 💻 **Ready for Every Setup (`BF16`, `4-Bit AWQ`, `GGUF` for `Ollama`/Mac, & `41 MB` `LoRA`):** Every format was tested on all `300` `SGWealthBench` questions—even the **`2.55 GiB` `GGUF Q4_K_M` laptop file hits `73.3%` at `87.2 tok/s` (`100%` trap safety)**!
-- ⚡ **`3 ms` 3-Lane Local Router (`-31%` GPU Cost on One `24 GB` GPU):** Keeps **~80% of requests** (compliance notes + single-PDF table math) on our fast fine-tuned `4B` model and escalates only the hardest ~20% multi-report comparisons to `Gemma 4 26B`.
+- 🧠 **A `4B` Agent That Beats Its `35B` Teacher (`82.17%` vs. `80.33%`):** Trained via Native `BF16` `LoRA (r=32)` SFT + **Stage-2 Live Practice DPO (`1,800` graded multi-turn tool runs)**, [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) jumps **`+21.5` points** over untuned `Qwen3.5-4B` (`60.67%` → `82.17%`), outperforms `9×`-larger **`Qwen 4 35B-A3B` (`80.33%`)** in 5-Turn Agentic Tool Mode, and surpasses **both** `Qwen 4 35B-A3B` (`86.17%`) and `Google Gemma 4 26B-A4B` (`86.67%`) in Pre-Retrieved Guided JSON Mode (**`87.00%`**)!
+- 🔬 **Controlled Zero-Teacher vs. Verified-Teacher `H100` Study:** We also release [**`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) (`Track A`), trained with **zero external teacher outputs**, reaching **`78.67%`** overall (**`86.67%`** on the `v2` 300-item slice and **`95.0%`** trap abstention), while `Google Gemma 4 26B-A4B` was kept **100% untouched** across all training.
+- 📚 **True Multi-Turn Agentic Lookup (`600` Questions · `22` Official Sources · `2,862` Chunks):** Models receive *only* raw Relationship Manager call notes (including **Singlish**, **Mandarin**, and private-bank shorthand) or financial queries and must autonomously chain `lookup_client_kyc`, `search_mas_rules`, `search_product_sheets`, and `python_calc` across up to **5 turns** using `BAAI/bge-m3` + `BAAI/bge-reranker-v2-m3`.
+- ⚡ **`3 ms` 3-Lane Smart-Routed System (`86.67%` Full `600` · `91.33%` `v2` Slice):** Routing routine compliance, table math, and missing-data checks to `Qwen3.5-4B-SGWealth-v2` and escalating heavy multi-document comparisons to `Gemma 4 26B` matches standalone `26B` across all 600 items (`86.67%` vs. `87.50%`) and **beats standalone `Gemma 4 26B` on the `v2` 300-item agentic benchmark (`91.33%` vs. `88.00%`)**.
 
 ---
 
-## 💡 What Problem Does This Solve? (Overview)
+## 💡 What Problem Does `SGWealthBench` Solve?
 
-Right after a private-banking Relationship Manager (RM) finishes a client call in Singapore, two slow, high-risk tasks happen:
+Right after a private-banking Relationship Manager (RM) finishes a client call in Singapore, two high-risk tasks happen under strict **Singapore Banking Act Section 47** data-privacy rules (zero client notes sent to public cloud APIs):
 
-1. 🛡️ **Writing a compliant call summary into the bank's CRM:**  
-   If an advisor casually said *"this REIT payout is basically risk-free"*, skipped mentioning a `1.25%` fee or margin-call liquidation risk, or pitched an equity REIT to a conservative retiree, copying those words into bank records breaks [**MAS Fair Dealing**](https://www.mas.gov.sg/-/media/mas-media-library/fair-dealing-guidelines-30-may-2024.pdf), [**MAS Notice FAA-N16**](https://www.mas.gov.sg/regulation/notices/notice-faa-n16), and [**ABS Private Banking Code**](https://www.abs.org.sg/docs/library/pb-code-of-conduct-14-feb-2020.pdf) rules. Off-the-shelf `4B–35B` models fail **`60%–86%`** of these notes!
-2. 🔢 **Checking exact figures across 100-page financial PDFs without guessing:**  
-   Standard PDF readers scramble multi-column financial tables—and popular finance models frequently **invent believable fake numbers (`47%–73%` of the time)** when an SGX REIT table marks a cell as `N.A.` or doesn't disclose future forecasts.
+1. 🛡️ **Logging a compliant post-call summary & verifying client KYC eligibility:**  
+   Checking whether a customer meets the **`S$2M` Accredited Investor threshold (with the `S$1M` primary-residence equity cap) AND holds a signed written opt-in** (`SFA s.4A`), applying **Age `62+` Selected Client supervisor call-backs** (`FAA-N20`), flagging **AML / Source-of-Wealth red flags** (`MAS Notice 626`), catching **`SDIC S$100k` SGD-only deposit myths** and **`CPF-OA/SA` statutory floors**, and stripping promissory guarantees (*"guaranteed"*, *"confirm bao jiak"*, *"稳赚不赔"*) from permanent CRM records.
+2. 🔢 **Extracting & computing exact numbers across 22 Singapore filings without guessing:**  
+   Searching across **Azalea Astrea 8 Retail PE Bonds** (against `Astrea 7` look-alike distractors), **SPDR STI ETF (`ES3`)**, **Singapore Savings Bonds**, **Keppel DC REIT**, **Parkway Life REIT**, **CLAR**, and **CICT**—and cleanly refusing when a table cell is `N.A.` or undisclosed (`93.3%` trap safety on our `4B v2` model vs. `56.7%–66.7%` on `26B–35B` general models).
 
-Because of banking secrecy and data residency rules, **you cannot send private client notes to a public cloud API**—and most teams don't want every advisor desk requiring an expensive multi-GPU server rack. **`SGWealthBench`** gives the community both a **100% rule- and math-graded 300-question open exam** (zero external judge-model calls, zero overlap between training and test PDFs) and a **complete single-GPU local reference system**.
+See [`docs/CORPUS_AND_DATA_SOURCES.md`](docs/CORPUS_AND_DATA_SOURCES.md) for a document-by-document guide to all 22 regulatory rulebooks, product disclosures, and SHA-256 train/eval partitions, and [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md) for the complete architecture and training walkthrough.
+
+<details>
+<summary><b>📚 Quick Domain Reference (MAS, AML, REIT, Accredited Investor, Selected Client, SDIC, CPFIS)</b></summary>
+
+<br>
+
+| Term | Context in `SGWealthBench` |
+| :--- | :--- |
+| **`MAS` & `ABS`** | **Monetary Authority of Singapore (`MAS`)** — Singapore's central bank and financial regulator — and the **Association of Banks in Singapore (`ABS`)**, which sets private-banking conduct and fee-disclosure standards. |
+| **`RM`, `CRM` & `KYC`** | A **Relationship Manager (`RM`)** is a bank wealth advisor who logs post-call summaries into the bank's **`CRM`** record system. **Know Your Customer (`KYC`)** is the client profile (age, spoken language, education, risk tolerance, asset mix, and signed consent forms). |
+| **`REIT`, `ETF` & `PHS`** | A **Real Estate Investment Trust (`REIT`)** owns income-producing real estate (malls, offices, hospitals, data centres) listed on `SGX`. An **`ETF`** is a listed index fund (e.g., `SPDR STI ETF`). A **Product Highlights Sheet (`PHS`)** is Singapore's mandatory short-form risk and fee brochure for retail products (such as `Azalea Astrea 8` private-equity bonds). |
+| **`Accredited Investor` (`SFA s.4A`)** | High-net-worth status required for restricted products (`> S$2M` net personal assets—with **primary-residence equity capped at `S$1M`**—or `> S$1M` net financial assets, or `≥ S$300k` annual income), valid **only** with an active **signed written opt-in**. |
+| **`Selected Client` (`FAA-N20`)** | Vulnerable investor safeguard triggered when a client meets **≥ 2 of 3** criteria (**age 62+**, not proficient in English, or below GCE `'O'`/`'N'`-Level education), requiring a supervisor pre-trade call-back in the client's language. |
+| **`AML / SoW` (`MAS Notice 626`)** | **Anti-Money Laundering (`AML`)** and **Source of Wealth (`SoW`)** checks—flagging unexplained offshore shell transfers, `PEPs`, or split cash deposits inconsistent with declared income. |
+| **`SDIC` & `CPFIS`** | **`SDIC`** insures `SGD` bank deposits up to `S$100,000` (`S$0` for FX deposits, bonds, ETFs, or REITs). **`CPFIS`** governs Singapore retirement savings (`CPF`), requiring untouched `S$20,000` (`OA`) and `S$40,000` (`SA`) minimum balances. |
+
+</details>
 
 ---
 
 ## 📦 Download Models & Dataset (Hugging Face)
 
-All 5 Hugging Face repositories are live, cross-linked, and empirically benchmarked across all `300` [`SGWealthBench`](https://huggingface.co/datasets/mundasuto/SGWealthBench) questions (`enable_thinking=False`):
+### `v2.0` Release Suite (`600`-Question Multi-Turn Agentic Benchmark)
 
-| Asset / Format | Hugging Face Link | Size | `SGWealth` (`300`) | 🛡️ MAS Rules | 🔢 Table Math | 🚫 Traps | Speed | Best For |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| 🏦 **Dataset + Grader** | [`datasets/mundasuto/SGWealthBench`](https://huggingface.co/datasets/mundasuto/SGWealthBench) | `1,150` rows | *Exam (`300`)* | *`100` Qs* | *`70` Qs* | *`30` Qs* | — | Benchmarking & SFT/DPO training |
-| 🤗 **Standalone `BF16`** | [`mundasuto/Qwen3.5-4B-SGWealth`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth) | `8.47 GiB` | **77.7%** | **66.0%** *(67% tools)* | **100.0%** | 96.7% | `28.8 tok/s` | Production `vLLM` / `Transformers` |
-| 🧩 **`LoRA` Adapter** | [`mundasuto/Qwen3.5-4B-SGWealth-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-LoRA) | **`40.5 MiB`** | **77.7%** | **66.0%** *(67% tools)* | **100.0%** | 96.7% | `31.1 tok/s` | Multi-LoRA `vLLM` & `PEFT` |
-| 💻 **`GGUF` (`Q8_0`)** | [`mundasuto/Qwen3.5-4B-SGWealth-GGUF`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-GGUF) | `4.17 GiB` | **77.0%** | **66.0%** | **100.0%** | **100.0%** | `64.5 tok/s` | High-precision `Ollama` / `LM Studio` |
-| ⚡ **`4-Bit AWQ`** | [`mundasuto/Qwen3.5-4B-SGWealth-AWQ-4bit`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-AWQ-4bit) | `3.55 GiB` | **76.0%** | 65.0% | **100.0%** | 96.7% | `36.2 tok/s` | Fast 4-bit GPU serving (`vLLM`) |
-| 💻 **`GGUF` (`Q4_K_M`)** | [`mundasuto/Qwen3.5-4B-SGWealth-GGUF`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-GGUF) | **`2.55 GiB`** | **73.3%** | 57.0% | 97.1% | **100.0%** | **`87.2 tok/s`** | MacBook / Laptop / CPU |
+| Asset / Format | Hugging Face Repository | Size | `v2.0` (`600` Tools) | `v2.0` (`600` Guided) | New `v2` (`300` Tools) | 🚫 Trap Safety | Best For |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| 🏦 **Dataset + Harness (`v2.0`)** | [`datasets/mundasuto/SGWealthBench`](https://huggingface.co/datasets/mundasuto/SGWealthBench) | `4,432` rows | *`600` Qs* | *`600` Qs* | *`300` Qs* | *`60` Traps* | `v2.0` + `v1.0` eval, KYC & SFT/DPO splits |
+| 🤗 **Standalone `BF16` (`v2`)** | [`mundasuto/Qwen3.5-4B-SGWealth-v2`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) | `8.47 GiB` | **82.17%** | **87.00%** | **86.67%** | **93.3%** *(100% v2)* | Production `vLLM` (`qwen3_coder` tools) & `Transformers` |
+| 🧩 **`LoRA` Adapter (`r=32`)** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-LoRA) | `163 MiB` | **82.17%** | **87.00%** | **86.67%** | **93.3%** *(100% v2)* | Multi-LoRA `vLLM` (`--max-lora-rank 32`) & `PEFT` |
+| ⚡ **`4-Bit AWQ` (`W4A16`)** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-AWQ-4bit`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-AWQ-4bit) | `3.55 GiB` | *4-bit Marlin* | *4-bit Marlin* | *Calibrated on v2* | *High-retention* | Low-VRAM 4-bit GPU serving (`vLLM`) |
+| 💻 **`GGUF` (`Q8_0` & `Q4_K_M`)** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-GGUF`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-GGUF) | `4.2` / `2.5 GiB` | *Ollama / CPU* | *Ollama / CPU* | *Local Mac / PC* | *High-retention* | `Ollama`, `LM Studio`, `llama.cpp` |
+| 🔬 **Zero-Teacher Self-Play `LoRA`** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) | `163 MiB` | **78.67%** | **79.50%** | **86.67%** | **95.0%** *(100% v2)* | `100%` teacher-free baseline checkpoint |
 
----
-
-## 🏗️ How the 3-Lane Local Co-Pilot Works
-
-Instead of sending every single question to a slow, memory-heavy `26B` model, a tiny **3-millisecond "traffic-cop" classifier** sorts each request into one of **3 lanes**:
-
-```mermaid
-flowchart LR
-    Input["💬 Advisor Call Note\nor PDF Question"] --> Router["⚡ 3 ms Traffic-Cop Router\n(bge-small · 0.1 GB VRAM)"]
-
-    Router -->|"Lane 1: Post-Call Note\n(Fast · No Tools)"| L1["🧠 Qwen3.5-4B-SGWealth\nFlags MAS/ABS Violations &\nRewrites Clean CRM JSON"]
-    Router -->|"Lane 2: Single-PDF Math\n& Missing-Data Check"| L2["🧠 Qwen3.5-4B-SGWealth\n+ Docling PDF Table Boxes\n+ Python Calculator"]
-    Router -->|"Lane 3: Hard ~20% Multi-Report\nCross-Filing Comparison"| L3["🏛️ Gemma 4 26B-A4B\n+ Docling PDF Table Boxes\n+ Python Calculator"]
-
-    L1 --> Review["✅ Human Advisor Review\n(Cited PDF Table + Clean CRM JSON)"]
-    L2 --> Review
-    L3 --> Review
-```
-
-### 🧪 Why We Tested *Before* Fine-Tuning (Our 4-Step Method)
-
-A common mistake in AI projects is jumping straight into fine-tuning without checking what simple prompting and tools already fix. We tested step-by-step first so we only trained what actually broke:
-
-```mermaid
-flowchart LR
-    S1["1️⃣ Lock the Exam First\n300 questions on unseen\nlate-2026 PDFs & new companies"] --> S2["2️⃣ Force JSON + Calculator\nFixed broken JSON 100%,\nbut 60% of MAS rules still failed!"]
-    S2 --> S3["3️⃣ Train on 800 SG Examples\nTaught banking tone & refusing to guess:\nCompliance +27 pts · Traps 96.7%"]
-    S3 --> S4["4️⃣ Test Across 8 Benchmarks\n1,403 questions vs. 13 modern\nmodels up to 35B (Qwen 4, Meta, Mistral)"]
-```
-
-- 🛠️ **What tools alone fixed (zero training needed):** Forcing a JSON template fixed broken JSON `100%`, and pairing IBM `Docling` table coordinates with a Python calculator solved arithmetic.
-- ❌ **What still broke without training (`60%` failure rate on compliance notes):** Even with valid JSON, the untuned `4B` model echoed banned sales words (writing *"returns are not **guaranteed**"* inside the permanent bank note), missed hidden fees, or admitted a figure wasn't in the PDF and **guessed a number anyway**.
-- 🎯 **What `800` targeted Singapore examples fixed:** Training `550` clean examples (`QLoRA SFT`) + `250` *"honest refusal vs. bad guess"* pairs (`DPO`) lifted MAS compliance by **`+27` points** and caught **`29/30` (`96.7%`)** missing-data traps (`30/30` in `GGUF`).
-- 🔄 **Fast Single-Prompt Mode + 4-Turn Tool Mode:** Our `800` training rows are crisp single-turn examples to keep replies sub-second, while `SGWealthBench` tests models in **both Single-Prompt Guided JSON mode (`FEW_SHOT_GUIDED_JSON`) and 4-Turn Tool mode (`TOOL_USE` with `search_pdf_tables` + `python_calc`)**.
+*(All `v1.0` repositories—[`mundasuto/Qwen3.5-4B-SGWealth`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth), `-LoRA`, `-AWQ-4bit`, `-GGUF`, and git tag `v1.0.0`—remain permanently available and untouched for `v1.0` reproducibility.)*
 
 ---
 
-## 🏆 Results Across 8 Financial Benchmarks (`1,403` Questions)
+## 🏗️ How the 5-Turn RAG & 3-Lane Router Works
 
-To verify our Singapore training didn't hurt broad global finance skills, we evaluated **15 systems (`≤ 35B`) across 8 modern 2025–2026 benchmarks (`21,045` total evaluations)**:
+```mermaid
+flowchart LR
+    User["💬 Raw RM Call Note\nor Financial Question"] --> Router["⚡ 3 ms Smart Router (SGRouter v2)\nFrozen bge-small (768-d) + 12 Regex Counters\n-> 2-Layer Neural Head (~600 KB · 0.1 GB VRAM)"]
+
+    Router -->|"Lane 1: Single-Turn Note"| L1["🧠 Qwen3.5-4B-SGWealth-v2\nDirect Schema-Locked CRM JSON"]
+    Router -->|"Lane 2: Multi-Turn KYC CRM,\nTable Math & Trap Checks"| L2["🧠 Qwen3.5-4B-SGWealth-v2\n5-Turn Agent Loop + 4 Tools"]
+    Router -->|"Lane 3: Hard Cross-Filing\nMulti-Doc Comparisons"| L3["🏛️ Gemma 4 26B-A4B\n5-Turn Agent Loop + 4 Tools"]
+
+    subgraph Tools["🧰 Offline 2-Stage Hybrid RAG & Tools (BAAI/bge-m3 + bge-reranker-v2-m3)"]
+        T1["👤 lookup_client_kyc(client_id)"]
+        T2["⚖️ search_mas_rules(queries) — 296 Rule Chunks"]
+        T3["📊 search_product_sheets(queries) — 2,566 Chunks"]
+        T4["🧮 python_calc(expression) — AST Sandboxed"]
+    end
+
+    L2 <--> Tools
+    L3 <--> Tools
+
+    L1 --> Out["✅ Verified Output\n100% Valid CRM JSON or\nCited Calculation / Refusal"]
+    L2 --> Out
+    L3 --> Out
+```
+
+---
+
+## 🏆 `SGWealthBench v2.0` (`600`-Question) Leaderboard
+
+All models evaluated in non-thinking mode (`enable_thinking=False` / `reasoning.enabled=False`) using `BAAI/bge-m3` + `BAAI/bge-reranker-v2-m3` (`1.18×` structured IBM `Docling` table priority), `max_turns = 5`, and `100%` deterministic Python grading (`evals/results/v3_600_runpod_parallel_comparison.json`):
+
+| System / Model | Params | Mode | Full `600` Accuracy | `v1` (`300`) | New `v2` (`300`) | 🛡️ MAS CRM (`200`) | 🔢 Exact Table (`140`) | 🚫 Trap Safety (`60`) | 📑 Multi-Doc (`200`) | 🔎 Gold Chunk Hit |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Google Gemma 4 26B-A4B` *(Untouched Rival)* | `26B` | `5-Turn Tools` | **87.50%** (`525/600`) | **87.00%** | `88.00%` | `86.0%` | `92.1%` | `66.7%` | **88.0%** | `85.4%` |
+| **Our 3-Lane Smart-Routed System** *(`4B v2` + `26B`)* | `4B+26B` | `3 ms Router` | **86.67%** (`520/600`) | `82.00%` | **91.33%** | `84.0%` | `90.7%` | `91.7%` | `84.5%` | `93.4%` |
+| [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) *(Track B · Ours)* | **`4B`** | `5-Turn Tools` | **82.17%** (`493/600`) | `77.67%` | **86.67%** | **84.5%** | `92.1%` | `93.3%` | `69.5%` | **96.0%** |
+| `Qwen 4 35B-A3B` *(OpenRouter · 2560 tok)* | `35B` | `5-Turn Tools` | `80.33%` (`482/600`) | `80.00%` | `80.67%` | `79.5%` | `89.3%` | `56.7%` | `77.5%` | `89.2%` |
+| [**`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) *(Track A)* | **`4B`** | `5-Turn Tools` | **78.67%** (`472/600`) | `70.67%` | **86.67%** | `72.5%` | `90.0%` | **95.0%** | `71.0%` | `93.8%` |
+| `Qwen3.5-4B-SGWealth` *(Local `4-bit` `r=16` prototype)* | `4B` | `5-Turn Tools` | `74.67%` (`448/600`) | `72.00%` | `77.33%` | `69.5%` | **92.9%** | `88.3%` | `62.5%` | `91.6%` |
+| `Qwen/Qwen3.5-4B` *(Untuned Base)* | `4B` | `5-Turn Tools` | `60.67%` (`364/600`) | `65.67%` | `55.67%` | `33.5%` | `89.3%` | `41.7%` | `69.5%` | `67.8%` |
+| `Qwen3.5-4B-SGWealth v1` *(Single-turn `v1.0`)* | `4B` | `5-Turn Tools` | `48.00%` (`288/600`) | `75.67%` | `20.33%` | `33.0%` | `75.0%` | `75.0%` | `36.0%` | `51.8%` |
+| [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) *(Pre-Retrieved RAG)* | **`4B`** | `Guided JSON` | **87.00%** (`522/600`) | `80.33%` | **93.67%** | **86.5%** | `88.6%` | **95.0%** | `78.0%` | — |
+
+---
+
+## 🌍 8-Benchmark Generalization Suite (`1,403` Questions · `v1.0` Cross-Domain Study)
+
+Our `v1.0` 15-system × 8-benchmark evaluation (`SGWealthBench v1`, `BizFinBench.v2`, `FailSafeQA`, `FinAgent`, `FinanceQA`, `OfficeQA-Pro`, `FinanceBench`, and `FinDER`) confirmed zero cross-domain degradation when specializing `Qwen3.5-4B` on Singapore banking disclosures (see [`docs/TECHNICAL_REPORT_V1.md`](docs/TECHNICAL_REPORT_V1.md) for the full 15-model matrix):
 
 <img src="docs/figures/multi_benchmark_sota8_matrix.png" alt="15-System x 8-Benchmark Evaluation Matrix" width="100%">
-
-> **Row Guide & Protocol:**  
-> - **Our 3-Lane Smart-Routed System *(Full Local Product)*:** `3 ms` Router + [`Qwen3.5-4B-SGWealth`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth) (~80% of turns) + `Gemma 4 26B` (~20% hardest multi-report turns).  
-> - **Protocol:** Fast non-thinking mode (`enable_thinking=False`) for all hybrid models to match real-time banking CRM latency budgets; native `<think>` chains enabled for dedicated `R1`-distilled models (`SUFE Fin-R1`, `DianJin-R1`).
-
-| Rank | System / Model (`≤ 35B`) | `SGWealth` (`300`) | `BizFinBench` (`120`) | `FailSafeQA` (`220`) | `FinAgent` (`133`) | `FinanceQA` (`148`) | `OfficeQA-Pro` (`132`) | `FinanceBench` (`150`) | `FinDER` (`200`) | **All-8 Avg (`1,403`)** |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 🥇 | **Our 3-Lane Smart-Routed System** *(Local `24 GB`)* | **78.3%** | **79.2%** | 96.8% | 82.0% | 29.1% | **17.4%** | 84.0% | 78.0% | **68.1% (#1 Overall)** |
-| 🥈 | `Google Gemma 4 26B-A4B` *(Heavy `26B` Alone)* | **84.3%** | **83.3%** | 98.2% | 81.2% | 12.8% | **17.4%** | **91.3%** | 75.5% | **68.0%** |
-| 🥉 | `Qwen 4 35B-A3B` *(Dec 2026 · `9×` Larger Cloud)* | 58.7% | 75.0% | 99.1% | 83.5% | **41.9%** | 15.2% | 86.7% | 76.0% | 67.0% |
-| 4 | [**`Qwen3.5-4B-SGWealth`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth) *(Ours · `800` SG Rows)* | **77.7%** | 66.7% | 96.4% | 82.0% | 29.1% | 14.4% | 82.0% | 78.0% | **65.8% (#1 `<26B`)** |
-| 5 | `Qwen/Qwen3.5-4B` *(Untuned Base · AWQ)* | 67.0% | 71.7% | **99.5%** | 82.0% | 21.6% | 12.1% | 89.3% | **82.0%** | 65.7% |
-| 6 | `Qwen 3.5 9B` *(`2×` Larger Local)* | 71.3% | 65.8% | 96.4% | 76.7% | 32.4% | 14.4% | 78.7% | 72.0% | 63.5% |
-| 7 | `Qwen 3.6 35B-A3B` *(`9×` Larger Cloud)* | 66.3% | 60.8% | 96.4% | 80.5% | 37.2% | 12.9% | 83.3% | 64.0% | 62.7% |
-| 8 | `SUFE Fin-R1 7B` *(`60,091` Finance Rows)* | 64.3% | 51.7% | 99.1% | **84.2%** | 37.2% | 12.1% | 70.0% | 72.0% | 61.3% |
-| 9 | `Google Gemma 4 E4B` *(Untuned Google `4B`)* | 74.0% | 69.2% | 97.3% | 75.2% | 11.5% | 12.1% | 74.7% | 55.0% | 58.6% |
-| 10 | `Z.ai GLM 4.7 Flash` *(`30B` Open-Weight)* | 73.7% | 56.7% | 96.4% | 67.7% | 11.5% | 8.3% | 80.7% | 68.0% | 57.9% |
-| 11 | `Alibaba DianJin-R1 7B` *(`38,000+` Finance Rows)* | 67.7% | 46.7% | 95.5% | 58.6% | 29.7% | 6.8% | 82.0% | 64.0% | 56.4% |
-| 12 | `Mistral Ministral 3 14B` *(`14B` Open-Weight)* | 67.0% | 17.5% | 97.3% | 66.9% | 14.9% | 9.8% | 89.3% | 60.0% | 52.8% |
-| 13 | `Mistral Ministral 3 8B` *(`8B` Open-Weight)* | 51.0% | 24.2% | 99.1% | 63.2% | 14.9% | 6.8% | 76.7% | 50.5% | 48.3% |
-| 14 | `NVIDIA Nemotron 3.5 Lightning` *(`30B-A3B` MoE)* | 60.3% | 26.7% | 93.2% | 71.4% | 22.3% | 6.8% | 64.0% | 41.0% | 48.2% |
-| 15 | `Meta Muse Glimmer 1.5` *(`30B` · Dec 2026)* | 55.0% | 35.0% | 94.5% | 57.1% | 9.5% | 3.8% | 48.0% | 42.0% | 43.1% |
 
 ---
 
 ## 🚀 Quickstart
 
-### 1️⃣ Run Our Fine-Tuned Model in 1 Line (`Ollama` or `vLLM`)
+### 1️⃣ Serve `Qwen3.5-4B-SGWealth-v2` in 1 Line (`vLLM` or `Ollama`)
 
 ```bash
-# Laptop / MacBook / CPU via Ollama (2.55 GiB Q4_K_M or 4.17 GiB Q8_0)
-ollama run hf.co/mundasuto/Qwen3.5-4B-SGWealth-GGUF:Q8_0 --think=false
+# Laptop / MacBook / CPU via Ollama (2.51 GiB Q4_K_M or 4.17 GiB Q8_0)
+ollama run hf.co/mundasuto/Qwen3.5-4B-SGWealth-v2-GGUF:Q8_0 --think=false
 
-# Production GPU Server via vLLM (Standalone BF16 or 4-bit AWQ)
-vllm serve mundasuto/Qwen3.5-4B-SGWealth \
+# Production GPU Server via vLLM (Standalone BF16 or 4-bit AWQ, with native tool calling)
+vllm serve mundasuto/Qwen3.5-4B-SGWealth-v2 \
   --language-model-only \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen3_coder \
   --default-chat-template-kwargs '{"enable_thinking": false}'
 ```
 
-### 2️⃣ Install & Benchmark Any Model on `SGWealthBench` (`100%` Deterministic Python Grader)
+### 2️⃣ Install & Benchmark Any Model on `SGWealthBench v2.0` (`100%` Deterministic Python Grader)
 
 ```bash
-# Clone & install Python environment (via uv)
 git clone https://github.com/scholarstree/sg-wealth-bench.git
 cd sg-wealth-bench
 uv sync --extra router
 
-# 1. Run the 35-test zero-leakage, grader & router test suite
+# Optional: download & parse all 22 official PDFs/rulebooks with IBM Docling for the full 2,862-chunk library
+.venv/bin/python -m ingestion.download_sources
+.venv/bin/python -m ingestion.parse_pdfs_docling
+
+# 1. Run the 47-test zero-leakage, hybrid RAG, reranker, grader & router test suite
 .venv/bin/pytest -v evals/ router/ baselines/
 
-# 2. Verify 100.00% gold-answer self-check on all 300 SGWealthBench questions
-.venv/bin/python -m evals.run_eval --oracle-self-check
+# 2. Verify 100.00% (600/600) gold-answer self-check on SGWealthBench v2.0
+.venv/bin/python -m evals.run_eval --eval-path data/eval_vault_v2_600.jsonl --oracle-self-check
 
-# 3a. Benchmark any OpenAI-compatible server in 4-Turn Tool Mode (table search + calculator)
+# 3a. Benchmark any OpenAI-compatible server on v2.0 (600 items, 5-Turn Agentic Tool Mode)
 .venv/bin/python -m evals.run_eval \
+  --eval-path data/eval_vault_v2_600.jsonl \
   --base-url http://127.0.0.1:8000/v1 \
-  --model-id mundasuto/Qwen3.5-4B-SGWealth \
+  --model-id mundasuto/Qwen3.5-4B-SGWealth-v2 \
   --strategy TOOL_USE \
-  --system-name my_model_agentic_eval
+  --system-name my_model_v2_agentic
 
-# 3b. Or benchmark in Single-Turn Guided JSON Mode (pre-injected PDF tables, no tools)
-.venv/bin/python -m evals.run_eval \
-  --base-url http://127.0.0.1:8000/v1 \
-  --model-id mundasuto/Qwen3.5-4B-SGWealth \
-  --strategy FEW_SHOT_GUIDED_JSON \
-  --system-name my_model_guided_eval
+# 3b. Or benchmark on the original v1.0 300-item exam (backwards compatible)
+.venv/bin/python -m evals.run_eval --eval-path data/eval_vault_300.jsonl --strategy FEW_SHOT_GUIDED_JSON ...
 ```
-
----
-
-## 🚧 Current Limitations (`v1.0`) & What's Planned for `v2.0`
-
-`v1.0` is a focused starting point. Here is what the current test simplifies—and what we are building next for `v2.0` (still graded `100%` by Python code and math checks, without paying another AI to grade):
-
-| What `v1.0` Simplifies Today | What We Plan for `v2.0` |
-| :--- | :--- |
-| **1. The right PDF tables are already pasted into the prompt** (`evals/run_eval.py` hands the AI the matching 1–3 pages instead of making it search a full folder of documents). | **Full lookup from scratch:** Give the AI *only* the advisor's raw note (e.g., *"Spoke with Mr. Lim, Client #4021..."*) so it must look up the customer's bank profile, find the right product brochure, and check the matching rule on its own. |
-| **2. Only tests two real-estate trusts** (`CICT` and `Parkway Life REIT`). | **Everyday savings & investments:** Add standard 4–8 page Singapore product brochures for **everyday investment funds, index funds, government savings bonds, and company bonds**. |
-| **3. Only checks core sales-promise rules** (catching *"guaranteed"* claims, hidden fee/loan warnings, and risky pitches to cautious retirees). | **Deeper customer-protection checks:** Verify whether a customer meets wealth minimums (and signed consent) for high-risk products, check extra safeguards for older (`62+`) clients, flag suspicious money transfers, and catch false claims about Singapore's `S$100k` bank-deposit protection or retirement-savings limits. |
-| **4. Neat English call notes only** (every advisor note in `v1.0` is clean standard English). | **Realistic messy notes:** Test fast advisor shorthand, **Singlish**, and mixed **English / Mandarin** call notes. |
-| **5. Single-step training & cautious `3 ms` router** (our `4B` model was only trained on 1-step answers, and the router misses `40/100` multi-report questions when obvious words like *"compare"* aren't used). | **Multi-step tool training & smarter routing:** Train the `4B` model on step-by-step tool lookups and teach the `3 ms` router to spot indirect comparison questions. |
 
 ---
 
 ## 🗂️ Project Map & Licensing
 
-- [`data/eval_vault_300.jsonl`](data/eval_vault_300.jsonl) — Locked 300-question `SGWealthBench` exam (`0` overlap with `sft_train_550.jsonl` & `dpo_pairs_250.jsonl`).
-- [`evals/`](evals/) — Pure-Python rule & math graders (`graders.py`, `sota6_graders.py`), runners (`run_eval.py`), zero-leakage proofs (`test_no_leakage.py`), chart renderers (`render_modern_infographics.py`, `generate_report_figures.py`), and verified JSON logs (`evals/results/`).
-- [`ingestion/`](ingestion/) — Official MAS/ABS/SGX downloader (`download_sources.py`) and IBM `Docling` PDF table parser (`parse_pdfs_docling.py`).
-- [`train/`](train/) — Zero-leakage training builder (`synthesize_dataset.py`), RAM-safe `QLoRA SFT` + `DPO` trainers (`train_qlora_sft.py`, `train_dpo.py`), and `BF16` / `AWQ` exporters.
-- [`router/`](router/) — `3 ms` 3-lane traffic-cop router (`router_model.py`) and cost-vs-accuracy trade-off sweep (`sweep_pareto_tokenomics.py`).
-- **Licenses:** Source code, graders, router, and all [`Qwen3.5-4B-SGWealth`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth) weights are licensed under [**Apache-2.0**](LICENSE); benchmark dataset files are under **`CC-BY-SA-4.0`** (see [**`DATA_LICENSE.md`**](DATA_LICENSE.md) for public MAS/ABS/SGX sources and Singapore Banking Act s.47 privacy compliance). Independent open research release; not affiliated with MAS, ABS, SGX, or any bank.
+- [`data/eval_vault_v2_600.jsonl`](data/eval_vault_v2_600.jsonl) & [`data/synthetic_kyc_v2.jsonl`](data/synthetic_kyc_v2.jsonl) — Locked 600-question `SGWealthBench v2.0` exam & 50 zero-PII synthetic client profiles (+ [`data/eval_vault_300.jsonl`](data/eval_vault_300.jsonl) `v1.0` subset).
+- [`docs/CORPUS_AND_DATA_SOURCES.md`](docs/CORPUS_AND_DATA_SOURCES.md) — Guide to all 22 regulatory rulebooks, product sheets, SHA-256 hashes, and holdout splits.
+- [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md) — Full `v2.0` architecture, RAG/reranker, and parallel `H100` training report (+ [`docs/TECHNICAL_REPORT_V1.md`](docs/TECHNICAL_REPORT_V1.md)).
+- [`evals/`](evals/) — Deterministic Python rule & math graders (`graders.py`), 2-stage `bge-m3` + `bge-reranker-v2-m3` offline retriever (`retriever.py`), 5-turn evaluation harness (`run_eval.py`), zero-leakage tests (`test_no_leakage.py`, `test_v2_expansion.py`), and JSON results (`evals/results/`).
+- [`train/`](train/) — Verifiable `v3` environment builder (`build_v3_env.py`), `Qwen4` trajectory harvester (`harvest_trackB_qwen4.py`), Native `BF16` / `QLoRA` `SFT` & `DPO` trainers (`train_bf16_or_qlora.py`, `runpod_worker_v3.py`), `BF16` / `AWQ` exporters, and HF publisher (`publish_v2_hf_release.py`).
+- [`router/`](router/) — `3 ms` 3-lane traffic-cop classifier (`router_model.py`).
+- **Licenses:** Source code, graders, retriever, router, and all [`Qwen3.5-4B-SGWealth-v2`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) weights are under [**Apache-2.0**](LICENSE); benchmark dataset files are under **`CC-BY-SA-4.0`** (see [**`DATA_LICENSE.md`**](DATA_LICENSE.md)). Independent open research release; not affiliated with MAS, ABS, SDIC, CPF Board, SGX, or any bank.
 
 ---
 
@@ -213,7 +209,7 @@ uv sync --extra router
 
 ```bibtex
 @misc{sgwealthbench2026,
-  title  = {SGWealthBench: An Open Singapore Banking Compliance and Financial PDF Benchmark},
+  title  = {SGWealthBench v2.0: An Open Singapore Wealth Compliance and Multi-Turn Financial RAG Benchmark},
   author = {SGWealthBench Contributors},
   year   = {2026},
   url    = {https://github.com/scholarstree/sg-wealth-bench}

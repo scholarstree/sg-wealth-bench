@@ -41,8 +41,25 @@ def load_calib_dataset(path: Path, tokenizer, num_samples: int) -> Dataset:
             if not line.strip():
                 continue
             row = json.loads(line)
+            msgs = []
+            for m in row["messages"]:
+                m_copy = dict(m)
+                if m_copy.get("tool_calls"):
+                    norm_tcs = []
+                    for tc in m_copy["tool_calls"]:
+                        tc_c = dict(tc)
+                        fn = dict(tc_c.get("function") or {})
+                        if isinstance(fn.get("arguments"), str):
+                            try:
+                                fn["arguments"] = json.loads(fn["arguments"])
+                            except Exception:
+                                fn["arguments"] = {}
+                        tc_c["function"] = fn
+                        norm_tcs.append(tc_c)
+                    m_copy["tool_calls"] = norm_tcs
+                msgs.append(m_copy)
             rendered = tokenizer.apply_chat_template(
-                row["messages"],
+                msgs,
                 tokenize=False,
                 add_generation_prompt=False,
                 enable_thinking=False,

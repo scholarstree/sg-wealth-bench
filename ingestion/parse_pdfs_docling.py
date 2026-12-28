@@ -74,6 +74,8 @@ HIGH_VALUE_SECTION_PATTERNS: list[tuple[re.Pattern[str], int]] = [
     (re.compile(r"\bdistribution\s+per\s+unit\b|\bdpu\b|\bnav\s+per\s+unit\b", re.I), 16),
     (re.compile(r"\btop\s+10\s+tenants?\b|\blease\s+expiry\b|\bcommitted\s+occupancy\b|\bwale\b", re.I), 18),
     (re.compile(r"\bborrowings?\b|\bloans?\s+and\s+borrowings?\b", re.I), 14),
+    (re.compile(r"\bproduct\s+highlights\s+sheet\b|\bfees?\s+and\s+charges?\b|\bkey\s+risks?\b", re.I), 26),
+    (re.compile(r"\bclass\s+a-[12]\b|\bstep-up\s+interest\b|\bscheduled\s+call\s+date\b|\bredemption\b", re.I), 24),
 ]
 
 LOW_VALUE_PAGE_PATTERNS: list[re.Pattern[str]] = [
@@ -547,6 +549,11 @@ def main() -> int:
         default=None,
         help="Optional single doc_id to parse.",
     )
+    parser.add_argument(
+        "--only-missing",
+        action="store_true",
+        help="Skip documents whose *_pages.jsonl and *_tables.jsonl already exist.",
+    )
     args = parser.parse_args()
 
     manifest = SplitManifest.model_validate_json(MANIFEST_PATH.read_text(encoding="utf-8"))
@@ -562,6 +569,13 @@ def main() -> int:
             suffix = Path(entry.local_rel_path).suffix.lower()
             if suffix == ".jsonl":
                 continue
+            if args.only_missing:
+                out_dir = _output_dir_for_partition(entry.partition)
+                if (out_dir / f"{entry.doc_id}_pages.jsonl").exists() and (
+                    out_dir / f"{entry.doc_id}_tables.jsonl"
+                ).exists():
+                    logger.info("[SKIP] %s already parsed in %s", entry.doc_id, out_dir)
+                    continue
             try:
                 if suffix == ".pdf":
                     res = parse_pdf_entry(

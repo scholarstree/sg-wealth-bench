@@ -1,0 +1,9 @@
+{
+  "teacher_model": "qwen/qwen4-35b-a3b (Apache-2.0)",
+  "total_env_items": 360,
+  "teacher_verifier_passed": 232,
+  "teacher_verifier_pass_rate": 0.6444,
+  "track_a_total_conversations": 1410,
+  "track_b_total_conversations": 1410,
+  "elapsed_sec": 173.11
+}

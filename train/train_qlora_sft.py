@@ -77,6 +77,35 @@ def _get_system_used_ram_gib() -> float:
     return round((vm.total - vm.available) / (1024.0 ** 3), 2)
 
 
+def _normalize_tool_call_args_in_messages(messages: list[dict]) -> list[dict]:
+    """Ensure `tool_calls[*].function.arguments` is a dict mapping for Qwen3.5 Jinja `| items`."""
+    normed: list[dict] = []
+    for m in messages:
+        tcs = m.get("tool_calls")
+        if not tcs:
+            normed.append(m)
+            continue
+        m_copy = dict(m)
+        new_tcs = []
+        for tc in tcs:
+            tc_copy = dict(tc)
+            fn = dict(tc_copy.get("function") or {})
+            raw_args = fn.get("arguments")
+            if isinstance(raw_args, str):
+                try:
+                    parsed = json.loads(raw_args)
+                    fn["arguments"] = parsed if isinstance(parsed, dict) else {}
+                except Exception:
+                    fn["arguments"] = {}
+            elif not isinstance(raw_args, dict):
+                fn["arguments"] = {}
+            tc_copy["function"] = fn
+            new_tcs.append(tc_copy)
+        m_copy["tool_calls"] = new_tcs
+        normed.append(m_copy)
+    return normed
+
+
 def _load_sft_dataset(path: Path, tokenizer) -> Dataset:
     records: list[dict[str, str]] = []
     with path.open("r", encoding="utf-8") as fh:
@@ -85,16 +114,32 @@ def _load_sft_dataset(path: Path, tokenizer) -> Dataset:
                 continue
             row = SFTTrainingRow.model_validate_json(line)
             assert len(row.messages) >= 2 and row.messages[-1]["role"] == "assistant"
-            prompt_str = tokenizer.apply_chat_template(
-                row.messages[:-1],
-                tokenize=False,
-                add_generation_prompt=True,
-                enable_thinking=False,
-            )
-            completion_str = row.messages[-1]["content"]
-            if tokenizer.eos_token and not completion_str.endswith(tokenizer.eos_token):
-                completion_str = completion_str + tokenizer.eos_token
-            records.append({"prompt": prompt_str, "completion": completion_str})
+            clean_msgs = _normalize_tool_call_args_in_messages(row.messages)
+            active_tools = row.tools if row.tools else None
+            for idx, msg in enumerate(clean_msgs):
+                if msg.get("role") != "assistant":
+                    continue
+                prompt_str = tokenizer.apply_chat_template(
+                    clean_msgs[:idx],
+                    tools=active_tools,
+                    tokenize=False,
+                    add_generation_prompt=True,
+                    enable_thinking=False,
+                )
+                full_str = tokenizer.apply_chat_template(
+                    clean_msgs[: idx + 1],
+                    tools=active_tools,
+                    tokenize=False,
+                    add_generation_prompt=False,
+                    enable_thinking=False,
+                )
+                assert full_str.startswith(prompt_str), (
+                    f"Chat template prefix mismatch on {row.row_id} turn {idx}"
+                )
+                completion_str = full_str[len(prompt_str) :].rstrip("\n")
+                if tokenizer.eos_token and not completion_str.endswith(tokenizer.eos_token):
+                    completion_str = completion_str + tokenizer.eos_token
+                records.append({"prompt": prompt_str, "completion": completion_str})
     return Dataset.from_list(records)
 
 

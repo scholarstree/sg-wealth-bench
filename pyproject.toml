@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sg-wealth-bench"
-version = "0.1.0"
-description = "Open Singapore banking compliance and financial PDF table benchmark, fine-tuned 4B model, and 3-lane local router."
+version = "2.0.0"
+description = "Open 600-question Singapore banking compliance and multi-turn financial RAG benchmark, fine-tuned 4B model, and 3-lane local router."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11,<3.13"

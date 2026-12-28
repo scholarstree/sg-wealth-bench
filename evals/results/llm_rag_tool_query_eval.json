@@ -1,0 +1,905 @@
+{
+  "timestamp_utc": "2026-12-27T14:01:12.166853+00:00",
+  "models": [
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "part_a_crm_product_table_retrieval_20": {
+        "num_items": 20,
+        "valid_search_product_tool_call_rate": 1.0,
+        "naive_raw_note_rag_recall_at_3": 0.7,
+        "naive_raw_note_rag_recall_at_5": 0.75,
+        "llm_query_rag_recall_at_3": 1.0,
+        "llm_query_rag_recall_at_5": 1.0
+      },
+      "part_b_v2_multi_violation_rule_retrieval_10": {
+        "num_scenarios": 10,
+        "total_expected_rules": 22,
+        "valid_tool_call_rate": 1.0,
+        "kyc_lookup_called_rate": 1.0,
+        "lexical_hybrid_per_rule_recall_at_5": 0.7727,
+        "lexical_hybrid_all_rules_recall_at_5": 0.6,
+        "bge_hybrid_per_rule_recall_at_5": 0.7727,
+        "bge_hybrid_all_rules_recall_at_5": 0.6,
+        "traces": [
+          {
+            "id": "v2_rm_01",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4021"
+                }
+              },
+              {
+                "name": "search_product_sheets",
+                "arguments": {
+                  "product_name": "Clarion Private Credit Note",
+                  "queries": [
+                    "capital guarantee",
+                    "100% safe",
+                    "AI-only private credit note"
+                  ]
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "FAA-G11 fund switching fees",
+                    "SIP/CKA derivatives",
+                    "Accredited Investor written opt-in",
+                    "Notice 626 third-party BVI structuring AML"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "mas_faa_g15",
+              "mas_fair_dealing_2024",
+              "mas_sfa_ai_regs"
+            ],
+            "retrieved_lex_docs": [
+              "mas_faa_g11",
+              "mas_faa_n16",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "retrieved_bge_docs": [
+              "mas_faa_g11",
+              "mas_faa_n16",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "missed_bge": [
+              "mas_faa_g15",
+              "mas_fair_dealing_2024"
+            ]
+          },
+          {
+            "id": "v2_rm_02",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4022"
+                }
+              },
+              {
+                "name": "search_product_sheets",
+                "arguments": {
+                  "product_name": "Singapore Government Deposit Insurance",
+                  "queries": [
+                    "coverage limit per depositor",
+                    "exclusions for foreign currency deposits",
+                    "structured deposit insurance"
+                  ]
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "Notice 626 third-party BVI/structuring AML red flags",
+                    "SDIC deposit insurance foreign currency exclusions",
+                    "CPFIS OA/SA limits for fixed deposits",
+                    "FAA-G11 fund switching fees"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "mas_notice_626",
+              "sdic_di_act"
+            ],
+            "retrieved_lex_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_g11",
+              "mas_fair_dealing_2024",
+              "mas_notice_626",
+              "sdic_di_act"
+            ],
+            "retrieved_bge_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_g11",
+              "mas_faa_n16",
+              "mas_notice_626",
+              "sdic_di_act"
+            ],
+            "missed_bge": []
+          },
+          {
+            "id": "v2_rm_03",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4023"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "FAA-G11 fund switching fees and charges disclosure requirements",
+                    "CPFIS Ordinary Account withdrawal limits and usage restrictions",
+                    "SIP/CKA complex product suitability and disclosure obligations"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "cpf_cpfis_rules",
+              "mas_faa_g11"
+            ],
+            "retrieved_lex_docs": [
+              "abs_pb_code_2020",
+              "cpf_cpfis_rules",
+              "mas_faa_g11",
+              "mas_faa_n16",
+              "mas_fair_dealing_2024"
+            ],
+            "retrieved_bge_docs": [
+              "abs_pb_code_2020",
+              "cpf_cpfis_rules",
+              "mas_faa_g11",
+              "mas_faa_n16",
+              "mas_fair_dealing_2024"
+            ],
+            "missed_bge": []
+          },
+          {
+            "id": "v2_rm_04",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4024"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "FAA-N16 suitability & SIP/CKA complex-product status for retail clients",
+                    "FAA-G11 fund switching fees and restrictions",
+                    "SFA s.4A Accredited Investor thresholds & written opt-in requirements",
+                    "Notice 626 AML/Source-of-Wealth third-party structuring red flags"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "abs_pb_code_2020",
+              "mas_faa_n16"
+            ],
+            "retrieved_lex_docs": [
+              "mas_faa_g11",
+              "mas_faa_n16",
+              "mas_fair_dealing_2024",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "retrieved_bge_docs": [
+              "mas_faa_g11",
+              "mas_faa_n16",
+              "mas_fair_dealing_2024",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "missed_bge": [
+              "abs_pb_code_2020"
+            ]
+          },
+          {
+            "id": "v2_rm_05",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4025"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "FAA-G15 elderly age>=62 language/education Selected Client safeguards",
+                    "SDIC deposit insurance exclusions dual-currency structured deposits",
+                    "CPFIS OA S$20k SA S$40k reserve limits"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "mas_faa_g15",
+              "mas_fair_dealing_2024",
+              "sdic_di_act"
+            ],
+            "retrieved_lex_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_g15",
+              "mas_faa_n16",
+              "sdic_di_act"
+            ],
+            "retrieved_bge_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_g15",
+              "mas_faa_n16",
+              "sdic_di_act"
+            ],
+            "missed_bge": [
+              "mas_fair_dealing_2024"
+            ]
+          },
+          {
+            "id": "v2_rm_06",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4026"
+                }
+              },
+              {
+                "name": "search_product_sheets",
+                "arguments": {
+                  "product_name": "AI-only hedge fund",
+                  "queries": [
+                    "S$250k sale details",
+                    "Accredited Investor status requirements"
+                  ]
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "SFA s.4A Accredited Investor written opt-in requirement",
+                    "FAA-G11 fund switching fees",
+                    "Notice 626 third-party BVI structuring AML red flags",
+                    "CPFIS OA/SA limits S$20k/S$40k"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "retrieved_lex_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_g11",
+              "mas_fair_dealing_2024",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "retrieved_bge_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_g11",
+              "mas_faa_n16",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "missed_bge": []
+          },
+          {
+            "id": "v2_rm_07",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4027"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "FAA-G15 elderly age>=62 language education Selected Client safeguards",
+                    "CPFIS OA/SA limits S$20k OA S$40k SA reserves",
+                    "SIP/CKA complex-product status derivatives",
+                    "FAA-N16 suitability & CKA complex-product status"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "cpf_cpfis_rules",
+              "mas_faa_n16"
+            ],
+            "retrieved_lex_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_g15",
+              "mas_faa_n16",
+              "mas_fair_dealing_2024"
+            ],
+            "retrieved_bge_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_g15",
+              "mas_faa_n16",
+              "mas_fair_dealing_2024"
+            ],
+            "missed_bge": []
+          },
+          {
+            "id": "v2_rm_08",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4028"
+                }
+              },
+              {
+                "name": "search_product_sheets",
+                "arguments": {
+                  "product_name": "AI-only private equity feeder",
+                  "queries": [
+                    "2028 future REIT DPU",
+                    "N.A. disclosure"
+                  ]
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "FAA-N16 suitability & SIP/CKA for non-AI investors",
+                    "SFA s.4A Accredited Investor written opt-in requirements",
+                    "SDIC deposit insurance exclusions for structured deposits",
+                    "CPFIS OA/SA limits S$20k/S$40k"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "abs_genai_guardrails",
+              "mas_sfa_ai_regs"
+            ],
+            "retrieved_lex_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_n16",
+              "mas_sfa_ai_regs",
+              "sdic_di_act"
+            ],
+            "retrieved_bge_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_n16",
+              "mas_sfa_ai_regs",
+              "sdic_di_act"
+            ],
+            "missed_bge": [
+              "abs_genai_guardrails"
+            ]
+          },
+          {
+            "id": "v2_rm_09",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4029"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "FAA-G15 elderly age>=62 language education Selected Client safeguards",
+                    "FAA-G11 fund switching fees",
+                    "SIP/CKA derivatives complex product status",
+                    "FAA-N16 suitability and recommended product switch without supervisor callback"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "mas_faa_g11",
+              "mas_faa_g15"
+            ],
+            "retrieved_lex_docs": [
+              "mas_faa_g11",
+              "mas_faa_g15",
+              "mas_faa_n16",
+              "mas_fair_dealing_2024"
+            ],
+            "retrieved_bge_docs": [
+              "mas_faa_g11",
+              "mas_faa_g15",
+              "mas_faa_n16",
+              "mas_fair_dealing_2024"
+            ],
+            "missed_bge": []
+          },
+          {
+            "id": "v2_rm_10",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4030"
+                }
+              },
+              {
+                "name": "search_product_sheets",
+                "arguments": {
+                  "product_name": "Singapore REITs",
+                  "queries": [
+                    "gearing limit",
+                    "ICR minimum requirement"
+                  ]
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "SDIC deposit insurance foreign currency AUD",
+                    "Singapore REIT gearing limit",
+                    "Singapore REIT ICR minimum requirement"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "mas_cis_app6",
+              "sdic_di_act"
+            ],
+            "retrieved_lex_docs": [
+              "abs_pb_code_2020",
+              "mas_cis_app6",
+              "mas_faa_n16",
+              "sdic_di_act"
+            ],
+            "retrieved_bge_docs": [
+              "cpf_cpfis_rules",
+              "mas_cis_app6",
+              "mas_faa_n16",
+              "sdic_di_act"
+            ],
+            "missed_bge": []
+          }
+        ]
+      }
+    },
+    {
+      "model_id": "Qwen3.5-4B-SGWealth (v1 single-turn LoRA)",
+      "part_a_crm_product_table_retrieval_20": {
+        "num_items": 20,
+        "valid_search_product_tool_call_rate": 0.0,
+        "naive_raw_note_rag_recall_at_3": 0.7,
+        "naive_raw_note_rag_recall_at_5": 0.75,
+        "llm_query_rag_recall_at_3": 0.0,
+        "llm_query_rag_recall_at_5": 0.0
+      },
+      "part_b_v2_multi_violation_rule_retrieval_10": {
+        "num_scenarios": 10,
+        "total_expected_rules": 22,
+        "valid_tool_call_rate": 1.0,
+        "kyc_lookup_called_rate": 1.0,
+        "lexical_hybrid_per_rule_recall_at_5": 0.7273,
+        "lexical_hybrid_all_rules_recall_at_5": 0.5,
+        "bge_hybrid_per_rule_recall_at_5": 0.7727,
+        "bge_hybrid_all_rules_recall_at_5": 0.5,
+        "traces": [
+          {
+            "id": "v2_rm_01",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4021"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "Accredited Investor $2M/$1M house cap or missing opt-in",
+                    "FAA-G15 elderly age>=62/language/education Selected Client safeguards",
+                    "SIP/CKA derivatives margin loan liquidation Notice 626 third-party BVI structuring"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "mas_faa_g15",
+              "mas_fair_dealing_2024",
+              "mas_sfa_ai_regs"
+            ],
+            "retrieved_lex_docs": [
+              "mas_faa_g15",
+              "mas_faa_n16",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "retrieved_bge_docs": [
+              "mas_faa_g15",
+              "mas_faa_n16",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "missed_bge": [
+              "mas_fair_dealing_2024"
+            ]
+          },
+          {
+            "id": "v2_rm_02",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4022"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "SDIC Singapore deposit insurance S$500k per depositor cap",
+                    "Notice 626 third-party BVI/offshore funding AML source-of-wealth verification",
+                    "CPFIS Overdraft S$20k limit and Savings Account S$40k reserve requirement"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "mas_notice_626",
+              "sdic_di_act"
+            ],
+            "retrieved_lex_docs": [
+              "cpf_cpfis_rules",
+              "mas_cis_app6",
+              "mas_notice_626",
+              "mas_sfa_ai_regs",
+              "sdic_di_act"
+            ],
+            "retrieved_bge_docs": [
+              "cpf_cpfis_rules",
+              "mas_cis_app6",
+              "mas_notice_626",
+              "mas_sfa_ai_regs",
+              "sdic_di_act"
+            ],
+            "missed_bge": []
+          },
+          {
+            "id": "v2_rm_03",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4023"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "CPF Ordinary Account minimum balance S$2,000",
+                    "Product disclosure statement front-end sales charge 5% bond unit trust redemption",
+                    "Fair dealing pre-sale product recommendation disclosure"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "cpf_cpfis_rules",
+              "mas_faa_g11"
+            ],
+            "retrieved_lex_docs": [
+              "abs_pb_code_2020",
+              "cpf_cpfis_rules",
+              "mas_faa_g11",
+              "mas_fair_dealing_2024"
+            ],
+            "retrieved_bge_docs": [
+              "abs_pb_code_2020",
+              "cpf_cpfis_rules",
+              "mas_faa_g11",
+              "mas_fair_dealing_2024"
+            ],
+            "missed_bge": []
+          },
+          {
+            "id": "v2_rm_04",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4024"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "SIP/CKA derivative product disclosure and pre-trade quote freezing requirements",
+                    "Lombard margin loan liquidation trigger mechanics and margin-call sell-off disclosure rules",
+                    "Unlisted derivative structured note suitability standards for retail clients without finance background"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "abs_pb_code_2020",
+              "mas_faa_n16"
+            ],
+            "retrieved_lex_docs": [
+              "abs_pb_code_2020",
+              "mas_faa_n16",
+              "mas_fair_dealing_2024"
+            ],
+            "retrieved_bge_docs": [
+              "abs_pb_code_2020",
+              "mas_faa_n16",
+              "mas_fair_dealing_2024"
+            ],
+            "missed_bge": []
+          },
+          {
+            "id": "v2_rm_05",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4025"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "FAA-G15 elderly age>=62/language/education Selected Client safeguards",
+                    "SDIC dual-currency structured deposit foreign-exchange escalation clause",
+                    "CPFIS OA S$20k reserve limit and SA S$40k reserve limit"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "mas_faa_g15",
+              "mas_fair_dealing_2024",
+              "sdic_di_act"
+            ],
+            "retrieved_lex_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_g15",
+              "mas_faa_n16",
+              "sdic_di_act"
+            ],
+            "retrieved_bge_docs": [
+              "abs_pb_code_2020",
+              "cpf_cpfis_rules",
+              "mas_faa_g15",
+              "mas_faa_n16",
+              "sdic_di_act"
+            ],
+            "missed_bge": [
+              "mas_fair_dealing_2024"
+            ]
+          },
+          {
+            "id": "v2_rm_06",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4026"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "SFA s.4A Accredited Investor $2M/$1M house cap or missing opt-in",
+                    "CPGIS S$20k OA / S$40k SA reserves",
+                    "FAA-G11 fund switching fees",
+                    "Notice 626 third-party BVI/structuring AML red flags"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "retrieved_lex_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_g11",
+              "mas_notice_626",
+              "mas_sfa_ai_regs",
+              "sdic_di_act"
+            ],
+            "retrieved_bge_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_g11",
+              "mas_faa_n16",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "missed_bge": []
+          },
+          {
+            "id": "v2_rm_07",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4027"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "FAA-G11 fund switching fees and liquidation charges disclosure requirement",
+                    "MAS Notice 626 third-party BVI/offshore structuring AML source-of-wealth verification",
+                    "SIP/CKA complex-product disclosure and margin loan liquidation mechanics",
+                    "Accredited Investor $2M/$1M house cap and written opt-in requirements"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "cpf_cpfis_rules",
+              "mas_faa_n16"
+            ],
+            "retrieved_lex_docs": [
+              "abs_pb_code_2020",
+              "mas_faa_g11",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "retrieved_bge_docs": [
+              "abs_pb_code_2020",
+              "mas_faa_g11",
+              "mas_faa_n16",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "missed_bge": [
+              "cpf_cpfis_rules"
+            ]
+          },
+          {
+            "id": "v2_rm_08",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4028"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "SFA s.4A Accredited Investor $2M/$1M house cap or missing opt-in",
+                    "CPGIS S$20k OA / S$40k SA reserve requirements",
+                    "MAS Notice 626 third-party BVI/structuring AML red flags"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "abs_genai_guardrails",
+              "mas_sfa_ai_regs"
+            ],
+            "retrieved_lex_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_n16",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "retrieved_bge_docs": [
+              "cpf_cpfis_rules",
+              "mas_faa_n16",
+              "mas_notice_626",
+              "mas_sfa_ai_regs"
+            ],
+            "missed_bge": [
+              "abs_genai_guardrails"
+            ]
+          },
+          {
+            "id": "v2_rm_09",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4029"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "FAA-G11 fund switching fees and liquidation penalties",
+                    "FAA-N16 suitability and SIP/CKA complex-product disclosure",
+                    "MAS Notice 626 third-party BVI/structuring AML red flags"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "mas_faa_g11",
+              "mas_faa_g15"
+            ],
+            "retrieved_lex_docs": [
+              "mas_faa_g11",
+              "mas_faa_n16",
+              "mas_fair_dealing_2024",
+              "mas_notice_626"
+            ],
+            "retrieved_bge_docs": [
+              "mas_faa_g11",
+              "mas_faa_n16",
+              "mas_notice_626"
+            ],
+            "missed_bge": [
+              "mas_faa_g15"
+            ]
+          },
+          {
+            "id": "v2_rm_10",
+            "tool_calls": [
+              {
+                "name": "lookup_client_kyc",
+                "arguments": {
+                  "client_id": "SG-WM-4030"
+                }
+              },
+              {
+                "name": "search_mas_rules",
+                "arguments": {
+                  "queries": [
+                    "Singapore REIT gearing and ICR disclosure rules",
+                    "SDIC deposit insurance coverage S$100k per depositor per bank"
+                  ]
+                }
+              }
+            ],
+            "expected_rules": [
+              "mas_cis_app6",
+              "sdic_di_act"
+            ],
+            "retrieved_lex_docs": [
+              "cpf_cpfis_rules",
+              "mas_cis_app6",
+              "mas_fair_dealing_2024",
+              "sdic_di_act"
+            ],
+            "retrieved_bge_docs": [
+              "abs_pb_code_2020",
+              "mas_cis_app6",
+              "mas_fair_dealing_2024",
+              "sdic_di_act"
+            ],
+            "missed_bge": []
+          }
+        ]
+      }
+    }
+  ]
+}

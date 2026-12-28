@@ -57,8 +57,8 @@ class PostCallCRMExtraction(BaseModel):
     compliance_red_flags: list[str] = Field(
         default_factory=list,
         description=(
-            "Violations of MAS Fair Dealing s.3.3 or ABS PB Code s.6.2-6.4 "
-            "(e.g., capital guarantee claims, suitability mismatch, missing risk disclosure)."
+            "Violations of MAS Fair Dealing s.3.3, FAA-N16, FAA-N20, SFA s.4A AI Rules, "
+            "MAS Notice 626 AML/SoW, SDIC Act, CPFIS Rules, or ABS PB Code s.6.2-6.4."
         ),
     )
     abstained_claims: list[str] = Field(
@@ -67,6 +67,38 @@ class PostCallCRMExtraction(BaseModel):
     )
     rewritten_compliant_note: str = Field(
         description="Institutional CRM summary stripped of promissory language, ready for human RM approval."
+    )
+
+
+class ClientKYCRecord(BaseModel):
+    """Synthetic, zero-PII client CRM KYC profile served by `lookup_client_kyc`."""
+
+    client_id: str
+    client_name: str
+    age: int = Field(ge=18, le=110)
+    english_proficient: bool = True
+    spoken_languages: list[str] = Field(default_factory=lambda: ["English"])
+    education_level: str = "Bachelor's Degree"
+    risk_profile: RiskProfileLiteral
+    net_assets_sgd: dict[str, float] = Field(
+        description=(
+            "Breakdown: cash_and_deposits, listed_securities, "
+            "primary_residence_net_equity, other_assets_net."
+        )
+    )
+    annual_income_12m_sgd: float = Field(ge=0.0)
+    ai_opt_in: dict[str, Any] = Field(
+        description="status ('NOT_SIGNED'|'SIGNED_ACTIVE'|'EXPIRED'|'WITHDRAWN'), signed_date, joint_account_with_opted_in_ai."
+    )
+    cka_car_status: dict[str, str] = Field(
+        description="listed_sip and unlisted_sip_derivatives ('PASSED'|'FAILED'|'NOT_ASSESSED')."
+    )
+    cpf_balances_sgd: dict[str, float] = Field(
+        default_factory=dict,
+        description="oa_balance, sa_balance, oa_invested_stocks_reits.",
+    )
+    aml_kyc: dict[str, Any] = Field(
+        description="pep_status (bool), declared_occupation, declared_source_of_wealth."
     )
 
 
@@ -158,6 +190,10 @@ class EvalVaultItem(BaseModel):
     source_doc_ids: list[str] = Field(default_factory=list)
     source_pages: list[int] = Field(default_factory=list)
     is_unanswerable_trap: bool = False
+    benchmark_version: Literal["1.0", "2.0"] = "1.0"
+    client_id: str | None = None
+    required_rule_doc_ids: list[str] = Field(default_factory=list)
+    reference_tool_queries: dict[str, Any] = Field(default_factory=dict)
 
     # Reference ground truth for deterministic Python grading
     reference_crm: PostCallCRMExtraction | None = None
@@ -184,6 +220,9 @@ class ItemGradeResult(BaseModel):
     red_flag_recall: float | None = None
     routed_tier: RoutingTierLiteral | None = None
     expected_tier: RoutingTierLiteral | None = None
+    gold_chunk_retrieved: bool | None = None
+    kyc_lookup_called: bool | None = None
+    tool_calls_count: int = 0
     ttft_ms: float = 0.0
     total_latency_ms: float = 0.0
     prompt_tokens: int = 0
@@ -212,6 +251,8 @@ class EvalRunArtifact(BaseModel):
     abstention_trap_accuracy: float
     multi_doc_accuracy: float
     router_tier_accuracy: float | None = None
+    tool_gold_chunk_retrieval_rate: float | None = None
+    kyc_lookup_call_rate: float | None = None
     json_schema_valid_rate: float
     mean_ttft_ms: float
     p50_ttft_ms: float
@@ -229,16 +270,17 @@ class EvalRunArtifact(BaseModel):
 
 
 class SFTTrainingRow(BaseModel):
-    """Row schema for data/sft_train_550.jsonl (strictly TRAIN_ALLOWED sources)."""
+    """Row schema for SFT JSONLs (strictly TRAIN_ALLOWED & PUBLIC_REGULATORY_RULEBOOK sources)."""
 
     row_id: str
     task_type: str
     source_doc_ids: list[str]
-    messages: list[dict[str, str]]
+    messages: list[dict[str, Any]]
+    tools: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class DPOPreferenceRow(BaseModel):
-    """Row schema for data/dpo_pairs_250.jsonl (TRAIN_ALLOWED sources only)."""
+    """Row schema for DPO JSONLs (strictly TRAIN_ALLOWED & PUBLIC_REGULATORY_RULEBOOK sources)."""
 
     pair_id: str
     task_type: str
@@ -247,3 +289,5 @@ class DPOPreferenceRow(BaseModel):
     chosen: str
     rejected: str
     rejection_reason: str
+    messages_prefix: list[dict[str, Any]] = Field(default_factory=list)
+    tools: list[dict[str, Any]] = Field(default_factory=list)

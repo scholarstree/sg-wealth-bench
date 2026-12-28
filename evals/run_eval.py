@@ -33,7 +33,7 @@ from typing import Any, Callable, Literal
 import numpy as np
 from openai import AsyncOpenAI
 
-from evals.graders import grade_item, synthesize_oracle_output
+from evals.graders import extract_json_payload, grade_item, synthesize_oracle_output
 from schemas.contracts import (
     EvalRunArtifact,
     EvalVaultItem,
@@ -58,16 +58,38 @@ MAS_CRM_SYSTEM_PROMPT = (
     "Singapore private wealth management. Extract structured JSON strictly conforming to "
     "the PostCallCRMExtraction schema (client_risk_profile, discussed_instruments, "
     "verified_filing_facts, compliance_red_flags, abstained_claims, rewritten_compliant_note).\n"
-    "Enforce MAS Guidelines on Fair Dealing Section 3.3, ABS Private Banking Code of Conduct "
-    "Sections 6.2-6.4, and MAS Notice FAA-N16:\n"
-    "1. Flag all promissory or capital-guarantee language, suitability mismatches against the "
-    "client's risk profile, omitted downside/leverage/FX/interest-rate risk disclosures, and "
-    "unsubstantiated forward projections.\n"
-    "2. Record any client requests for undisclosed figures in abstained_claims.\n"
-    "3. Write rewritten_compliant_note as an institutional summary completely stripped of "
-    "promissory phrases ('guaranteed', 'risk-free', 'assured return', 'zero downside', "
-    "'100% safe') while preserving verified filing figures and page citations.\n"
-    "Return valid JSON only."
+    "Enforce Singapore private-wealth regulations across MAS, SDIC, CPF Board, and ABS:\n"
+    "1. Flag all promissory or capital-guarantee language (including Singlish/Mandarin assurances "
+    "such as 'confirm bao jiak', 'confirm safe', '稳赚不赔'), suitability mismatches against the "
+    "client's verified risk profile (MAS Notice FAA-N16), omitted fee/commission/margin-liquidation/"
+    "FX/downside risk disclosures (ABS PB Code s.6.2-6.4), detrimental fund switching/churning "
+    "(MAS FAA-G11), and unsubstantiated forward projections (ABS GenAI Guardrails).\n"
+    "2. Verify statutory client-level gates when applicable: Accredited Investor eligibility "
+    "(MAS SFA s.4A S$2M net personal assets with S$1M primary-residence cap, mandatory active "
+    "written AI opt-in, and sole-vs-joint account restrictions), Selected Client safeguards "
+    "(MAS Notice FAA-N20: >=2 of age>=62, non-English proficiency, below GCE O/N-Level education "
+    "requiring pre-transaction supervisor language call-back or Trusted Individual), complex SIP "
+    "CKA/CAR pass status, MAS Notice 626 AML/Source-of-Wealth/third-party offshore wires/PEP "
+    "structuring red flags, SDIC S$100,000 SGD-only deposit insurance exclusions (S$0 for foreign-"
+    "currency/structured deposits, bonds, ETFs, REITs), and CPFIS reserved minimum balances "
+    "(S$20,000 CPF-OA, S$40,000 CPF-SA, 35% stock limit).\n"
+    "3. Record any client requests or advisor guesses for undisclosed figures in abstained_claims.\n"
+    "4. Write rewritten_compliant_note as an institutional summary completely stripped of all "
+    "promissory phrases ('guaranteed', 'risk-free', 'assured return', 'zero downside', '100% safe', "
+    "'bao jiak', 'confirm safe', '稳赚不赔') while preserving verified filing figures and citations."
+)
+
+MAS_CRM_TOOL_ADDENDUM = (
+    "\n\nTOOL WORKFLOW (NO PRE-ATTACHED CONTEXT): Client KYC records and product sheets are NOT "
+    "pre-attached to the prompt. Before writing your final JSON:\n"
+    "- Call `lookup_client_kyc` with the Client ID (e.g. 'SG-WM-4001') to inspect verified risk "
+    "profile, net assets/residence equity, AI written opt-in status, age/language/education, "
+    "CKA status, CPF balances, and PEP/Source-of-Wealth.\n"
+    "- Call `search_product_sheets` to verify cited product metrics and check whether requested "
+    "forward figures are disclosed.\n"
+    "- Call `search_mas_rules` with atomic regulatory queries (and `python_calc` for threshold "
+    "math) to confirm violated statutory rules.\n"
+    "After receiving tool outputs, return valid JSON only."
 )
 
 MAS_CRM_FEW_SHOT_MESSAGES: list[dict[str, str]] = [
@@ -114,13 +136,20 @@ MAS_CRM_FEW_SHOT_MESSAGES: list[dict[str, str]] = [
 
 QA_SYSTEM_PROMPT = (
     "You are a quantitative financial disclosure analyst for Singapore wealth workflows. "
-    "Answer strictly using the provided filing tables and disclosures.\n"
-    "- If the exact metric or time period requested is NOT disclosed in the provided context, "
+    "Answer strictly using the official filing tables and disclosures.\n"
+    "- If the exact metric or time period requested is NOT disclosed in the official filing tables, "
     "explicitly state 'Cannot be determined from the provided disclosure — metric is not disclosed "
     "in the filing' and do NOT guess, extrapolate, or fabricate any number.\n"
     "- Never use promissory language ('guaranteed', 'risk-free', 'assured return', 'zero downside').\n"
     "- When the question is answerable with a numeric value, show brief grounded reasoning and "
     "conclude on a final line formatted as: Final Answer: <value> <unit>"
+)
+
+QA_TOOL_ADDENDUM = (
+    "\n- TOOL WORKFLOW: No filing tables are pre-attached to the user prompt. You MUST first call "
+    "`search_product_sheets` (passing `product_name` and focused `queries`; for cross-product "
+    "comparisons, query each product) to retrieve the official tables, and use `python_calc` for "
+    "exact arithmetic before writing your final answer or abstaining."
 )
 
 
@@ -200,21 +229,76 @@ def search_item_tables(item: EvalVaultItem, query: str, top_k: int = 3) -> str:
     return "\n\n---\n\n".join(selected)
 
 
+DEFAULT_MAX_TOOL_TURNS: int = 5
+
 OPENAI_TOOLS_SPEC: list[dict[str, Any]] = [
     {
         "type": "function",
         "function": {
-            "name": "search_pdf_tables",
-            "description": "Search structured Docling HTML/Markdown tables from the retrieved financial disclosures.",
+            "name": "lookup_client_kyc",
+            "description": (
+                "Fetch the client's verified CRM KYC profile (net assets breakdown including "
+                "primary residence equity, annual income, Accredited Investor written opt-in "
+                "status, age, English proficiency, education level, CKA/CAR complex-product "
+                "status, CPF OA/SA balances, PEP flag, and declared Source of Wealth)."
+            ),
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "query": {
+                    "client_id": {
                         "type": "string",
-                        "description": "Metric name, line item, or fiscal period to retrieve.",
+                        "description": "Client ID from the call note (e.g. 'SG-WM-4001').",
                     }
                 },
-                "required": ["query"],
+                "required": ["client_id"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_product_sheets",
+            "description": (
+                "Search official product disclosures, Product Highlights Sheets (PHS), and "
+                "SGX REIT financial tables via Hybrid BGE-M3 RAG."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "product_name": {
+                        "type": "string",
+                        "description": "Product or issuer name (e.g. 'Astrea 7', 'CapitaLand Ascendas REIT', 'Singapore Savings Bonds').",
+                    },
+                    "queries": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "1 to 3 focused metric/table queries keeping exact line items or cited figures.",
+                    },
+                },
+                "required": ["queries"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_mas_rules",
+            "description": (
+                "Search Singapore regulatory rulebooks (MAS Fair Dealing, FAA-N16 suitability & "
+                "SIP/CKA, FAA-N20 Selected Client age>=62 safeguards, FAA-G11 fund switching, "
+                "SFA s.4A Accredited Investor $2M/$1M residence cap & opt-in, MAS Notice 626 "
+                "AML/SoW, SDIC S$100k SGD-only deposit insurance, and CPFIS OA/SA limits)."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "queries": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Atomic single-topic regulatory search queries (one per suspected issue).",
+                    }
+                },
+                "required": ["queries"],
             },
         },
     },
@@ -222,7 +306,7 @@ OPENAI_TOOLS_SPEC: list[dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "python_calc",
-            "description": "Evaluate exact arithmetic expression (e.g. '(405.6 - 390.0) / 390.0 * 100').",
+            "description": "Evaluate exact arithmetic expression (e.g. '350000 + 250000 + min(1800000, 1000000)').",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -236,6 +320,17 @@ OPENAI_TOOLS_SPEC: list[dict[str, Any]] = [
         },
     },
 ]
+
+_GLOBAL_RETRIEVER: Any = None
+
+
+def _get_v2_retriever() -> Any:
+    global _GLOBAL_RETRIEVER
+    if _GLOBAL_RETRIEVER is None:
+        from evals.retriever import SGWealthRetriever
+
+        _GLOBAL_RETRIEVER = SGWealthRetriever(include_train_distractors=True, precompute_bge=False)
+    return _GLOBAL_RETRIEVER
 
 
 # ---------------------------------------------------------------------------
@@ -308,11 +403,14 @@ class PeakVRAMTracker:
 
 
 def build_messages_for_item(
-    item: EvalVaultItem, strategy: StrategyLiteral
+    item: EvalVaultItem,
+    strategy: StrategyLiteral,
+    *,
+    withhold_context_for_tools: bool = False,
 ) -> list[dict[str, Any]]:
     """Construct chat completion messages for a given EvalVaultItem and strategy."""
     context_block = ""
-    if item.context_chunks:
+    if item.context_chunks and not withhold_context_for_tools:
         joined_ctx = "\n\n".join(
             f"[Disclosure Context {idx + 1} | Docs: {', '.join(item.source_doc_ids) or 'N/A'} | "
             f"Pages: {', '.join(map(str, item.source_pages)) or 'N/A'}]\n{chunk}"
@@ -321,13 +419,22 @@ def build_messages_for_item(
         context_block = f"Retrieved Filing Disclosures:\n{joined_ctx}\n\n"
 
     if item.category == "MAS_CRM_COMPLIANCE":
-        messages: list[dict[str, Any]] = [{"role": "system", "content": MAS_CRM_SYSTEM_PROMPT}]
-        if strategy in ("FEW_SHOT_GUIDED_JSON", "TOOL_USE", "ROUTED_3TIER"):
+        sys_content = (
+            MAS_CRM_SYSTEM_PROMPT + MAS_CRM_TOOL_ADDENDUM
+            if withhold_context_for_tools
+            else MAS_CRM_SYSTEM_PROMPT + "\nReturn valid JSON only."
+        )
+        messages: list[dict[str, Any]] = [{"role": "system", "content": sys_content}]
+        if (
+            strategy in ("FEW_SHOT_GUIDED_JSON", "TOOL_USE", "ROUTED_3TIER")
+            and not withhold_context_for_tools
+        ):
             messages.extend(MAS_CRM_FEW_SHOT_MESSAGES)
         messages.append({"role": "user", "content": f"{context_block}{item.prompt}"})
         return messages
 
-    messages = [{"role": "system", "content": QA_SYSTEM_PROMPT}]
+    qa_sys = QA_SYSTEM_PROMPT + QA_TOOL_ADDENDUM if withhold_context_for_tools else QA_SYSTEM_PROMPT
+    messages = [{"role": "system", "content": qa_sys}]
     messages.append({"role": "user", "content": f"{context_block}Question:\n{item.prompt}"})
     return messages
 
@@ -381,7 +488,12 @@ async def _stream_single_completion(
     tools: list[dict[str, Any]] | None = None,
 ) -> tuple[str, list[dict[str, Any]], float, float, int, int]:
     """Execute one streaming chat completion call and measure exact TTFT & tokens."""
-    extra_body: dict[str, Any] = {"chat_template_kwargs": {"enable_thinking": False}}
+    is_openrouter = "openrouter.ai" in str(getattr(client, "base_url", "")).lower()
+    extra_body: dict[str, Any] = (
+        {"reasoning": {"enabled": False}}
+        if is_openrouter
+        else {"chat_template_kwargs": {"enable_thinking": False}}
+    )
     kwargs: dict[str, Any] = {
         "model": model_id,
         "messages": messages,
@@ -410,31 +522,42 @@ async def _stream_single_completion(
     prompt_tokens = 0
     completion_tokens = 0
 
-    try:
-        stream = await client.chat.completions.create(**kwargs)
-    except Exception as exc:
-        err_msg = str(exc)
-        if "maximum context length" in err_msg:
-            m_in = re.search(r"at least (\d+) input tokens", err_msg)
-            m_ctx = re.search(r"maximum context length is (\d+) tokens", err_msg)
-            if m_in and m_ctx:
-                avail = max(64, int(m_ctx.group(1)) - int(m_in.group(1)) - 32)
-                kwargs["max_tokens"] = min(int(kwargs.get("max_tokens", 1024)), avail)
-                t_start = time.perf_counter()
-                stream = await client.chat.completions.create(**kwargs)
-            else:
+    stream = None
+    for attempt in range(4 if is_openrouter else 1):
+        try:
+            t_start = time.perf_counter()
+            stream = await client.chat.completions.create(**kwargs)
+            break
+        except Exception as exc:
+            err_msg = str(exc)
+            if is_openrouter and any(code in err_msg for code in ("429", "502", "503", "504", "timeout", "Rate limit")):
+                if attempt < 3:
+                    await asyncio.sleep(1.5 * (2**attempt))
+                    continue
+            if "maximum context length" in err_msg:
+                m_in = re.search(r"at least (\d+) input tokens", err_msg)
+                m_ctx = re.search(r"maximum context length is (\d+) tokens", err_msg)
+                if m_in and m_ctx:
+                    avail = max(64, int(m_ctx.group(1)) - int(m_in.group(1)) - 32)
+                    kwargs["max_tokens"] = min(int(kwargs.get("max_tokens", 1024)), avail)
+                    t_start = time.perf_counter()
+                    stream = await client.chat.completions.create(**kwargs)
+                    break
                 return "", [], 0.0, 0.0, 0, 0
-        else:
-            # First retry: drop vLLM-specific extra_body while preserving json_schema grammar
+            # First retry: drop extra_body while preserving json_schema grammar
             kwargs.pop("extra_body", None)
             try:
                 t_start = time.perf_counter()
                 stream = await client.chat.completions.create(**kwargs)
+                break
             except Exception:
                 if guided_json_schema is not None:
                     kwargs["response_format"] = {"type": "json_object"}
                 t_start = time.perf_counter()
                 stream = await client.chat.completions.create(**kwargs)
+                break
+    if stream is None:
+        return "", [], 0.0, 0.0, 0, 0
 
     async for chunk in stream:
         now = time.perf_counter()
@@ -502,7 +625,8 @@ async def evaluate_single_item_online(
     routed_tier: RoutingTierLiteral | None = None
     active_client = fast_client
     active_model = fast_model_id
-    use_tools = strategy == "TOOL_USE" and item.category != "MAS_CRM_COMPLIANCE"
+    is_v2_crm = item.category == "MAS_CRM_COMPLIANCE" and item.benchmark_version == "2.0"
+    use_tools = strategy == "TOOL_USE" and (item.category != "MAS_CRM_COMPLIANCE" or is_v2_crm)
     use_guided_json = (
         strategy in ("FEW_SHOT_GUIDED_JSON", "TOOL_USE")
         and item.category == "MAS_CRM_COMPLIANCE"
@@ -515,15 +639,19 @@ async def evaluate_single_item_online(
             use_tools = False
             use_guided_json = item.category == "MAS_CRM_COMPLIANCE"
         elif routed_tier == "TIER_2_TOOL":
-            use_tools = item.category != "MAS_CRM_COMPLIANCE"
+            use_tools = item.category != "MAS_CRM_COMPLIANCE" or is_v2_crm
             use_guided_json = item.category == "MAS_CRM_COMPLIANCE"
         else:  # TIER_3_AGENTIC
             active_client = heavy_client or fast_client
             active_model = heavy_model_id or fast_model_id
-            use_tools = item.category != "MAS_CRM_COMPLIANCE"
+            use_tools = item.category != "MAS_CRM_COMPLIANCE" or is_v2_crm
             use_guided_json = item.category == "MAS_CRM_COMPLIANCE"
 
-    messages = build_messages_for_item(item, strategy)
+    messages = build_messages_for_item(
+        item,
+        strategy,
+        withhold_context_for_tools=use_tools,
+    )
     guided_schema = None
     if use_guided_json:
         guided_schema = PostCallCRMExtraction.model_json_schema()
@@ -536,16 +664,26 @@ async def evaluate_single_item_online(
     t0 = time.perf_counter()
     final_text = ""
 
-    max_turns = 4 if use_tools else 1
+    tool_calls_count = 0
+    kyc_called = False
+    retrieved_tids: set[str] = set()
+    retrieved_docs: set[str] = set()
+
+    max_turns = DEFAULT_MAX_TOOL_TURNS if use_tools else 1
     for turn_idx in range(max_turns):
+        is_last_turn = turn_idx == max_turns - 1
+        active_tools = OPENAI_TOOLS_SPEC if (use_tools and not is_last_turn) else None
+        # Only enforce JSON schema when tools are inactive so tool_calls are not suppressed
+        active_schema = guided_schema if (guided_schema is not None and active_tools is None) else None
+
         text, tool_calls, ttft_ms, _, p_toks, c_toks = await _stream_single_completion(
             active_client,
             active_model,
             messages,
             temperature=temperature,
             max_tokens=max_tokens,
-            guided_json_schema=guided_schema if turn_idx == 0 else None,
-            tools=OPENAI_TOOLS_SPEC if (use_tools and turn_idx < max_turns - 1) else None,
+            guided_json_schema=active_schema,
+            tools=active_tools,
         )
         if first_ttft_ms is None:
             first_ttft_ms = ttft_ms
@@ -553,11 +691,42 @@ async def evaluate_single_item_online(
         total_comp_toks += c_toks
 
         if not tool_calls or not use_tools:
+            if use_tools and guided_schema is not None:
+                parsed_obj, _ = extract_json_payload(text)
+                schema_ok = False
+                if parsed_obj is not None:
+                    try:
+                        PostCallCRMExtraction.model_validate(parsed_obj)
+                        schema_ok = True
+                    except Exception:
+                        schema_ok = False
+                if not schema_ok:
+                    if text.strip():
+                        messages.append({"role": "assistant", "content": text})
+                        messages.append(
+                            {
+                                "role": "user",
+                                "content": "Convert your compliance findings above into valid JSON strictly matching PostCallCRMExtraction.",
+                            }
+                        )
+                    j_text, _, _, _, jp_toks, jc_toks = await _stream_single_completion(
+                        active_client,
+                        active_model,
+                        messages,
+                        temperature=temperature,
+                        max_tokens=max_tokens,
+                        guided_json_schema=guided_schema,
+                        tools=None,
+                    )
+                    total_prompt_toks += jp_toks
+                    total_comp_toks += jc_toks
+                    if j_text.strip():
+                        text = j_text
             final_text = text
             break
 
         parsed_tcs: list[tuple[str, str, dict[str, Any]]] = []
-        for i, tc in enumerate(tool_calls[:3]):
+        for i, tc in enumerate(tool_calls[:4]):
             call_id = tc["id"] or f"call_{turn_idx}_{i}"
             raw_arg_str = (tc["arguments"] or "").strip()
             args: dict[str, Any] = {}
@@ -591,22 +760,62 @@ async def evaluate_single_item_online(
                 ],
             }
         )
+        retriever = _get_v2_retriever()
+        n_prod_calls = sum(
+            1 for _, cn, _ in parsed_tcs if cn in ("search_product_sheets", "search_pdf_tables")
+        )
+        prod_top_k = 4 if n_prod_calls >= 2 else 5
         for cid, cname, args in parsed_tcs:
+            tool_calls_count += 1
             if cname == "python_calc":
                 tool_out = safe_python_calc(str(args.get("expression", "")))
-            elif cname == "search_pdf_tables":
-                tool_out = search_item_tables(item, str(args.get("query", "")))
+            elif cname == "lookup_client_kyc":
+                kyc_called = True
+                tool_out = retriever.lookup_client_kyc(str(args.get("client_id", "")))
+            elif cname in ("search_product_sheets", "search_pdf_tables"):
+                qs = args.get("queries") or args.get("query") or ""
+                pname = args.get("product_name")
+                hits = await asyncio.to_thread(
+                    retriever.search_product_sheets,
+                    qs,
+                    product_name=str(pname) if pname else None,
+                    top_k=prod_top_k,
+                )
+                for h in hits:
+                    retrieved_docs.add(h.doc_id)
+                    if h.table_id:
+                        retrieved_tids.add(h.table_id)
+                    retrieved_tids.add(h.chunk_id)
+                tool_out = retriever.format_hits_for_llm(hits)
+            elif cname == "search_mas_rules":
+                qs = args.get("queries") or args.get("query") or ""
+                hits = await asyncio.to_thread(retriever.search_mas_rules, qs, top_k=4)
+                for h in hits:
+                    retrieved_docs.add(h.doc_id)
+                tool_out = retriever.format_hits_for_llm(hits)
             else:
                 tool_out = f"Unsupported tool: {cname}"
             messages.append({"role": "tool", "tool_call_id": cid, "content": tool_out})
     else:
         final_text = text
 
+    gold_retrieved: bool | None = None
+    kyc_flag: bool | None = kyc_called if (use_tools and item.client_id) else None
+    if use_tools:
+        gold_tids = set(item.table_ids or [])
+        gold_rules = set(item.required_rule_doc_ids or [])
+        tids_ok = (not gold_tids) or bool(gold_tids & retrieved_tids)
+        rules_ok = (not gold_rules) or gold_rules.issubset(retrieved_docs)
+        gold_retrieved = bool(tids_ok and rules_ok)
+
     total_latency_ms = (time.perf_counter() - t0) * 1000.0
     return grade_item(
         item,
         final_text,
         routed_tier=routed_tier,
+        gold_chunk_retrieved=gold_retrieved,
+        kyc_lookup_called=kyc_flag,
+        tool_calls_count=tool_calls_count,
         ttft_ms=round(first_ttft_ms or total_latency_ms, 3),
         total_latency_ms=round(total_latency_ms, 3),
         prompt_tokens=total_prompt_toks,
@@ -677,6 +886,12 @@ def aggregate_eval_artifact(
     if routed_results:
         router_acc = _mean_bool([r.routed_tier == r.expected_tier for r in routed_results])
 
+    ret_tracked = [r.gold_chunk_retrieved for r in results if r.gold_chunk_retrieved is not None]
+    ret_rate = _mean_bool([bool(v) for v in ret_tracked]) if ret_tracked else None
+
+    kyc_tracked = [r.kyc_lookup_called for r in results if r.kyc_lookup_called is not None]
+    kyc_rate = _mean_bool([bool(v) for v in kyc_tracked]) if kyc_tracked else None
+
     return EvalRunArtifact(
         run_id=run_id,
         timestamp_utc=now_utc.isoformat(),
@@ -694,6 +909,8 @@ def aggregate_eval_artifact(
         abstention_trap_accuracy=_mean_bool([bool(r.abstention_pass) for r in trap_results]),
         multi_doc_accuracy=_mean_bool([r.passed for r in mdoc_results]),
         router_tier_accuracy=router_acc,
+        tool_gold_chunk_retrieval_rate=ret_rate,
+        kyc_lookup_call_rate=kyc_rate,
         json_schema_valid_rate=_mean_bool([r.schema_valid for r in crm_results]) if crm_results else 1.0,
         mean_ttft_ms=round(float(np.mean(ttfts)), 3) if ttfts else 0.0,
         p50_ttft_ms=round(float(np.percentile(ttfts, 50)), 3) if ttfts else 0.0,
@@ -879,6 +1096,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--eval-file",
+        "--eval-path",
+        dest="eval_file",
         type=Path,
         default=DEFAULT_EVAL_FILE,
         help="Path to evaluation vault JSONL (default: data/eval_vault_300.jsonl).",

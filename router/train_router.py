@@ -63,6 +63,11 @@ FORBIDDEN_HOLDOUT_MARKERS: tuple[str, ...] = (
     "plife_reit",
     "parkway life reit",
     "20250328_054153_c2pu",
+    "astrea_8_phs",
+    "spdr_sti_etf_phs",
+    "spdr straits times index etf",
+    "keppel_dc_reit_2025",
+    "keppel dc reit",
     "afterquery_financeqa_eval",
     "databricks_officeqa_eval",
     "bizfinbench",
@@ -370,7 +375,7 @@ def _generate_tier2_rows(
         trap_target = rng.choice(abstention_traps)
         macro_q = rng.choice(macro_metrics)
 
-        style = attempt % 7
+        style = attempt % 9
         if style == 0:
             prompt = (
                 f"According to {reit}'s {period}, what was the reported {metric_name} "
@@ -408,11 +413,31 @@ def _generate_tier2_rows(
                 f"What was {trap_target} reported in {issuer_any}'s {period}?"
             )
             sub_intent = "single_filing_abstention_implicit"
-        else:
+        elif style == 6:
             prompt = (
                 f"In the {macro}, determine {macro_q} using only the figures printed in that single table."
             )
             sub_intent = "single_bulletin_table_lookup"
+        elif style == 7:
+            cid_num = 1001 + (attempt % 850)
+            client = rng.choice(pool["clients"])
+            lev = round(rng.uniform(22.5, 41.5), 1)
+            prompt = (
+                f"Post-call RM CRM entry [SG-PB-{cid_num} — batch #{attempt}]: Client ID: SG-PB-{cid_num} "
+                f"({client}). Reviewed {reit} ({lev}% aggregate leverage) and booked an AI-restricted "
+                f"credit sleeve prior to verifying written opt-in status or CPF-OA minimum reserve."
+            )
+            sub_intent = "kyc_tool_gated_v2_crm_compliance"
+        else:
+            cid_num = 2001 + (attempt % 850)
+            client = rng.choice(pool["clients"])
+            coup = round(rng.uniform(3.85, 5.75), 2)
+            prompt = (
+                f"Post-call RM CRM entry [SG-PB-{cid_num} — batch #{attempt}]: Client ID: SG-PB-{cid_num} "
+                f"({client}). Pitched {corp} {coup}% retail bonds telling the client principal is covered "
+                f"by SDIC deposit insurance and skipped Selected Client language call-back."
+            )
+            sub_intent = "kyc_tool_gated_v2_sdic_selected_client"
 
         norm = " ".join(normalize_tokens(prompt))
         if norm in seen_norm:
@@ -470,7 +495,7 @@ def _generate_tier3_rows(
         m1, m2 = rng.choice(months), rng.choice(months)
         t_topic = rng.choice(pool["treasury_topics"])
 
-        style = attempt % 12
+        style = attempt % 14
         if style == 0:
             prompt = (
                 f"Compare {axes} between {reit1} ({period_a}) and {reit2} ({period_b}), "
@@ -544,6 +569,22 @@ def _generate_tier3_rows(
                 f"offers wider aggregate leverage headroom and lower refinancing risk under {shock}?"
             )
             sub_intent = "two_issuer_mandate_selection"
+        elif style == 11:
+            alloc_amt = (1 + (attempt % 6)) * 100000
+            prompt = (
+                f"[Look-Through Sleeve Allocation #{attempt}] If a client invests S${alloc_amt:,} into a "
+                f"broad Singapore equity index ETF, compute look-through S$ exposure to {reit1} from the ETF "
+                f"holdings schedule and cite {reit1}'s latest reported NPI and aggregate leverage."
+            )
+            sub_intent = "etf_lookthrough_plus_issuer_filing"
+        elif style == 12:
+            alloc_amt = (2 + (attempt % 5)) * 50000
+            prompt = (
+                f"[Multi-Sleeve Cash-Flow Check #{attempt}] A balanced client allocates S${alloc_amt:,} to "
+                f"{corp1} retail fixed-rate bonds and S${alloc_amt:,} to a broad equity ETF. Compute the "
+                f"net S$ difference between annual bond coupon earned and annual ETF expense-ratio fee drag."
+            )
+            sub_intent = "bond_coupon_minus_etf_fee_drag"
         else:
             prompt = (
                 f"Across both the {macro1} and the {macro2}, determine the net change in "
