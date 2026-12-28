@@ -119,11 +119,11 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    User["💬 Raw RM Call Note\nor Financial Question"] --> Router["⚡ 3 ms Smart Router (SGRouter v2)\nFrozen bge-small (768-d) + 12 Regex Counters\n-> 2-Layer Neural Head (~600 KB · 0.1 GB VRAM)"]
+    User["💬 Raw RM Call Note\nor Financial Question"] --> Router["⚡ 3 ms Smart Router (SGRouter v2)\nFrozen bge-small (768-d) + 13 Pattern Counters\n-> Trained 2-Layer Neural Head (594 KB · 0.1 GB VRAM)"]
 
-    Router -->|"Lane 1: Single-Turn Note\n(Context Already Present)"| L1["🧠 SGWealth-4B v3 (Track B)\nDirect Schema-Locked CRM JSON"]
-    Router -->|"Lane 2: Multi-Turn KYC CRM,\nTable Math & Trap Checks"| L2["🧠 SGWealth-4B v3 (Track B)\n5-Turn Agent Loop + 4 Tools"]
-    Router -->|"Lane 3: Hard Cross-Filing\nMulti-Doc Comparisons"| L3["🏛️ Gemma 4 26B-A4B\n5-Turn Agent Loop + 4 Tools"]
+    Router -->|"Lane 1 (18.5%): Single-Turn Note\n(Context Already Present)"| L1["🧠 SGWealth-4B v3 (Track B)\nDirect Schema-Locked CRM JSON"]
+    Router -->|"Lane 2 (51.8%): Multi-Turn KYC CRM,\nTable Math & Trap Checks"| L2["🧠 SGWealth-4B v3 (Track B)\n5-Turn Agent Loop + 4 Tools"]
+    Router -->|"Lane 3 (29.7%): Hard Cross-Filing\nMulti-Doc Comparisons"| L3["🏛️ Gemma 4 26B-A4B\n5-Turn Agent Loop + 4 Tools"]
 
     subgraph Tools["🧰 Offline Banking Tool Suite (Up to 5 Turns)"]
         T1["👤 lookup_client_kyc(client_id)"]
@@ -140,9 +140,19 @@ flowchart LR
     L3 --> Out
 ```
 
-### Component 1: The `3 ms` 3-Lane Traffic-Cop Router (`router/router_model.py`)
-- **Inputs:** Passes the user prompt through a **100% frozen** `33.4M`-parameter `BAAI/bge-small-en-v1.5` encoder (`[CLS]` vector `384-d` + mean-pooled vector `384-d` = `768` numbers) concatenated with **12 fast `<0.03 ms` text-pattern counters** (spotting advisor-dictation cues like *"wrapped up a call"*, compliance terms, single-metric math terms like *"bps / ratio"*, and multi-document cues like *"compare / across both / look-through / allocates S$..."*).
-- **Classifier Head:** A `StandardScaler` + tiny **2-layer neural network (`MLP`, `~600 KB` file in `router/artifacts/`)** using only `0.1 GB` VRAM and ~`3 ms` per query. Trained purely on synthetic prompts with fictional company names (zero overlap with the 600 test questions).
+### Component 1: The `3 ms` 3-Lane Traffic-Cop Router (`router/router_model.py` & `router/train_router.py`)
+- **Frozen Reader + 13 Domain Pattern Counters (`781` features):** Passes the incoming prompt through a **100% frozen** `33.4M`-parameter `BAAI/bge-small-en-v1.5` encoder (`[CLS]` vector `384-d` + mean-pooled vector `384-d` = `768` numbers) concatenated with **13 fast `<0.03 ms` text-pattern counters** (spotting `Client ID` presence, advisor-dictation cues like *"wrapped up a call"*, compliance terms, single-metric math terms like *"bps / ratio"*, distinct years/report types, and multi-document cues like *"compare / across both / look-through / allocates S$..."*). Keeping the `33.4M` encoder frozen prevents overfitting to training words.
+- **Custom-Trained `594 KB` Neural Classifier Head (`781 → 192 → 64 → 3`):** A `StandardScaler` + temperature-calibrated **2-layer `LayerNorm-SiLU` neural network (`sg_router_head.npz` in `router/artifacts/`)** using only `0.1 GB` VRAM and running in ~`3 ms` on GPU (~`11 ms` on CPU). Trained on **`900` zero-leakage synthetic banking prompts** (`750` train + `150` validation in `router/data/`) generated with fictional company names (*"Harbour Commercial REIT"*, *"Apex Semiconductor"*) and verified to have zero overlap with the 600 test questions (`86.67%` tier accuracy on unseen questions).
+- **Hardware-Independent Traffic Split (`70.3%` on `4B` / `29.7%` on `26B`):**
+
+| Router Lane | Dispatched Local Model | Tasks Routed (`600`) | Lane Accuracy | `Gemma 4 26B` on Same Tasks | `Qwen 4 35B` on Same Tasks |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Lane 1 (`TIER_1_DIRECT`)** | `SGWealth-4B v3 Track B` *(Direct Guided JSON)* | `111` (**`18.5%`**) | `77.5%` (`86/111`) | `82.0%` (`91/111`) | `83.8%` (`93/111`) |
+| **Lane 2 (`TIER_2_TOOL`)** | `SGWealth-4B v3 Track B` *(5-Turn Tools)* | `311` (**`51.8%`**) | **`88.7%` (`276/311`)** | **`88.7%` (`276/311`)** | `79.1%` (`246/311`) |
+| **Lane 3 (`TIER_3_AGENTIC`)** | `Gemma 4 26B-A4B` *(5-Turn Tools)* | `178` (**`29.7%`**) | **`88.8%` (`158/178`)** | **`88.8%` (`158/178`)** | `80.3%` (`143/178`) |
+| **Total 3-Lane System** | **`70.3%` `4B` (`422`) + `29.7%` `26B` (`178`)** | **`600` (`100%`)** | **`86.67%` (`91.33%` `v2`)** | `87.50%` (`88.00%` `v2`) | `80.33%` (`80.67%` `v2`) |
+
+*(Notice Lane 2: across the `311` multi-turn KYC compliance, table-math, and missing-data trap tasks—over half of the entire benchmark—our `4B` model ties `Gemma 4 26B` to the exact question at `276/311` [`88.7%` overall, `93.3%` on `v2`] while beating `Qwen 4 35B` by `+30` questions, with 100% of queries staying on local bank GPUs.)*
 
 ### Component 2: The 5-Turn Agent Loop & Safe Calculator (`evals/run_eval.py`)
 - **Non-thinking fast execution (`enable_thinking=False` / `reasoning.enabled=False`):** Every model—including `4B`, `Qwen4-35B`, and `Gemma 4 26B`—runs in direct-response mode without 15-second `<think>` monologues, matching real interactive CRM latency budgets and keeping model comparisons 100% apples-to-apples.

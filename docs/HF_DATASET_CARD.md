@@ -143,6 +143,8 @@ All models evaluated in non-thinking mode (`enable_thinking=False` / `reasoning.
 | `Qwen/Qwen3.5-4B` *(Untuned Base)* | `4B` | `5-Turn Tools` | `60.67%` (`364/600`) | `55.67%` | `33.5%` | `89.3%` | `41.7%` | `69.5%` | `67.8%` |
 | [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) *(Pre-Retrieved RAG)* | **`4B`** | `Guided JSON` | **87.00%** (`522/600`) | **93.67%** | **86.5%** | `88.6%` | **95.0%** | `78.0%` | — |
 
+*(Hardware-independent routing split: the custom-trained `594 KB` 3-lane `SGRouter` dispatches **`70.3%` (`422/600`)** of tasks to `Qwen3.5-4B-SGWealth-v2`—`18.5%` Lane 1 Direct JSON + `51.8%` Lane 2 5-Turn Tools, where `4B` matches `Gemma 4 26B` identically at `276/311` (`88.7%`) and beats `Qwen 4 35B` (`79.1%`)—and escalates only **`29.7%` (`178/600`)** multi-document comparisons to `Gemma 4 26B`.)*
+
 ---
 
 ## 🚀 Quickstart

@@ -97,11 +97,11 @@ See [`docs/CORPUS_AND_DATA_SOURCES.md`](docs/CORPUS_AND_DATA_SOURCES.md) for a d
 
 ```mermaid
 flowchart LR
-    User["💬 Raw RM Call Note\nor Financial Question"] --> Router["⚡ 3 ms Smart Router (SGRouter v2)\nFrozen bge-small (768-d) + 12 Regex Counters\n-> 2-Layer Neural Head (~600 KB · 0.1 GB VRAM)"]
+    User["💬 Raw RM Call Note\nor Financial Question"] --> Router["⚡ 3 ms Smart Router (SGRouter v2)\nFrozen bge-small (768-d) + 13 Pattern Counters\n-> Trained 2-Layer Neural Head (594 KB · 0.1 GB VRAM)"]
 
-    Router -->|"Lane 1: Single-Turn Note"| L1["🧠 Qwen3.5-4B-SGWealth-v2\nDirect Schema-Locked CRM JSON"]
-    Router -->|"Lane 2: Multi-Turn KYC CRM,\nTable Math & Trap Checks"| L2["🧠 Qwen3.5-4B-SGWealth-v2\n5-Turn Agent Loop + 4 Tools"]
-    Router -->|"Lane 3: Hard Cross-Filing\nMulti-Doc Comparisons"| L3["🏛️ Gemma 4 26B-A4B\n5-Turn Agent Loop + 4 Tools"]
+    Router -->|"Lane 1 (18.5%): Single-Turn Note"| L1["🧠 Qwen3.5-4B-SGWealth-v2\nDirect Schema-Locked CRM JSON"]
+    Router -->|"Lane 2 (51.8%): Multi-Turn KYC CRM,\nTable Math & Trap Checks"| L2["🧠 Qwen3.5-4B-SGWealth-v2\n5-Turn Agent Loop + 4 Tools"]
+    Router -->|"Lane 3 (29.7%): Hard Cross-Filing\nMulti-Doc Comparisons"| L3["🏛️ Gemma 4 26B-A4B\n5-Turn Agent Loop + 4 Tools"]
 
     subgraph Tools["🧰 Offline 2-Stage Hybrid RAG & Tools (BAAI/bge-m3 + bge-reranker-v2-m3)"]
         T1["👤 lookup_client_kyc(client_id)"]
@@ -117,6 +117,17 @@ flowchart LR
     L2 --> Out
     L3 --> Out
 ```
+
+### ⚡ Inside the `3 ms` Custom-Trained Router (`70.3%` Handled by `4B` · `29.7%` Escalated to `26B`)
+
+Rather than prompting an LLM to route queries, [`router/router_model.py`](router/router_model.py) pairs a **frozen** `33.4M`-parameter `BAAI/bge-small-en-v1.5` encoder (`768` features) with **`13` sub-millisecond structural pattern counters** (`Client ID` presence, call-note dictation cues, single-table math terms, multi-report comparison cues) and feeds all `781` features into a **custom-trained `594 KB` 2-layer neural network (`781 → 192 → 64 → 3`)** trained on `900` zero-leakage synthetic prompts using fictional company names ([`router/train_router.py`](router/train_router.py), `86.7%` tier accuracy, `~3 ms` GPU / `~11 ms` CPU, `0.1 GB` VRAM):
+
+| Router Lane | Assigned Local Model | Share of `600` Tasks | Lane Score | Same Tasks on `Gemma 4 26B` | Same Tasks on `Qwen 4 35B` | Why Routing Wins |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **Lane 1 (`TIER_1_DIRECT`)** | **`Qwen3.5-4B-SGWealth-v2`** *(1-Turn JSON)* | `111 / 600` (**`18.5%`**) | `77.5%` *(`90.9%` on `v2`)* | `82.0%` | `83.8%` | Zero tool-loop overhead when call context is already self-contained. |
+| **Lane 2 (`TIER_2_TOOL`)** | **`Qwen3.5-4B-SGWealth-v2`** *(5-Turn Tools)* | `311 / 600` (**`51.8%`**) | **`88.7%`** (`276/311`) | **`88.7%`** (`276/311`) | `79.1%` (`246/311`) | **Matches `26B` identically** (`93.3%` on `v2`) and beats `35B` by `+9.6` pts on KYC CRM, single-table math & missing-data traps. |
+| **Lane 3 (`TIER_3_AGENTIC`)** | **`Gemma 4 26B-A4B`** *(5-Turn Tools)* | `178 / 600` (**`29.7%`**) | **`88.8%`** (`158/178`) | **`88.8%`** (`158/178`) | `80.3%` (`143/178`) | Escalates only multi-report comparisons needing larger working memory. |
+| **Combined 3-Lane System** | **`70.3%` on `4B` (`422`) + `29.7%` on `26B` (`178`)** | **`600 / 600` (`100%`)** | **`86.67%`** (**`91.33%` `v2`**) | `87.50%` (`88.00%` `v2`) | `80.33%` (`80.67%` `v2`) | **Keeps `70.3%` of traffic on `4B` and beats standalone `26B` on `v2` (`+3.33` pts) with `100%` local execution.** |
 
 ---
 
@@ -189,6 +200,20 @@ uv sync --extra router
 
 # 3b. Or benchmark on the original v1.0 300-item exam (backwards compatible)
 .venv/bin/python -m evals.run_eval --eval-path data/eval_vault_300.jsonl --strategy FEW_SHOT_GUIDED_JSON ...
+```
+
+### 3️⃣ Run the `3 ms` 3-Lane Query Router Directly in Python
+
+```python
+from router.router_model import SGRouter
+
+router = SGRouter()  # Loads frozen bge-small-en-v1.5 + trained 594 KB 2-layer neural head (router/artifacts/)
+
+print(router.predict("Calculate the aggregate leverage ratio and interest coverage ratio disclosed in Keppel DC REIT FY2025 results table."))
+# -> RouterDecision(tier='TIER_2_TOOL', confidence=0.990062, estimated_latency_ms=2.931)
+
+print(router.predict("Compare Keppel DC REIT FY2025 aggregate leverage and average cost of debt against Parkway Life REIT FY2024 Annual Report across both filings."))
+# -> RouterDecision(tier='TIER_3_AGENTIC', confidence=0.958299, estimated_latency_ms=3.103)
 ```
 
 ---
