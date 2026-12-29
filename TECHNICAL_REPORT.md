@@ -14,7 +14,7 @@
 5. [System Architecture: The `3 ms` Router, 5-Turn Agent Loop & Python Grader](#5-system-architecture-the-3-ms-router-5-turn-agent-loop--python-grader)
 6. [Training Details: Multi-Turn Unrolling, Parallel `H100` A/B Test & Exact Settings](#6-training-details-multi-turn-unrolling-parallel-h100-ab-test--exact-settings)
 7. [Full `600`-Question Results & Error Analysis](#7-full-600-question-results--error-analysis)
-8. [Limitations & Why We Stopped Training Here](#8-limitations--why-we-stopped-training-here)
+8. [Limitations](#8-limitations)
 
 ---
 
@@ -250,11 +250,15 @@ Look at what that table tells us:
 
 ---
 
-## 8. Limitations & Why We Stopped Training Here
+## 8. Limitations
 
-1. **Stopping at the point of diminishing returns:**  
-   Pushing `4B` from `60.67%` → `74.67%` (`+14.0%`) → `82.17%` (`+7.5%`) already beat our `35B` teacher and maxed out `v2` retrieval (`100%`) and `v2` trap safety (`100%`). Fighting for another `+2%` on long 5-table essays risks overfitting to our benchmark's wording, whereas a `3 ms` router escalating ~20% of multi-doc essays to `26B` solves the problem cleanly in production (`91.33%` on `v2`).
-2. **Text post-call notes rather than raw live phone audio (`ASR`):**  
-   `v2.0` tests messy Singlish, Mandarin, and shorthand notes, but starts from text transcripts rather than live audio streams.
-3. **Point-in-time regulatory rules (late 2026):**  
-   Because statutory rules are retrieved live from `search_mas_rules` rather than memorized solely in weights, future MAS/CPF threshold updates only require updating the local rulebook folder.
+1. **Typed post-call notes, not phone recordings:**  
+   `SGWealthBench v2.0` checks the written summary an advisor types after a call (including Singlish, Mandarin phrases, and shorthand). If an advisor makes a banned promise out loud on the phone and leaves it out of their written note, a text-only check cannot catch it.
+2. **Digital text and tables only (no chart images or scanned pages):**  
+   The PDF parser reads selectable digital text and tables. It does not read numbers drawn inside chart pictures or scanned paper forms.
+3. **Synthetic advisor notes and customer profiles:**  
+   Real bank client notes cannot be shared publicly under Singapore banking privacy laws, so the `200` call notes and `50` customer profiles are synthetic test cases paired with real public rulebooks and product filings.
+4. **`4B` ceiling on multi-report comparisons (`69.5%` vs. `26B`'s `88.0%`):**  
+   Pushing `4B` to `82.17%` beat the `35B` model overall and reached `100%` right-chunk search and `100%` missing-data refusal on the `v2` slice, while comparing 3 to 5 tables across separate annual reports in one answer remains difficult for a `4B` model on its own. Training `4B` longer risks memorizing test phrasing rather than fixing that size limit, which is why the optional `3 ms` router hands multi-report questions to `Gemma 4 26B` (`91.33%` on `v2`).
+5. **Late-2026 rulebook snapshot and 8 product groups:**  
+   The document library reflects 9 public Singapore rulebooks and 13 product disclosures as of late 2026 (government and retail bonds, T-bills, deposits, retirement schemes, unit trusts, and property trusts), and does not cover custom private-bank contracts.

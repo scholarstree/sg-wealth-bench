@@ -218,6 +218,16 @@ print(router.predict("Compare Keppel DC REIT FY2025 aggregate leverage and avera
 
 ---
 
+## ⚠️ Limitations
+
+- **Typed post-call notes, not phone recordings:** The benchmark checks the written summary an advisor types after a call. If an advisor makes a promise out loud on the phone and leaves it out of their written note, a text-only check cannot catch it.
+- **Digital text and tables only (no chart images or scanned pages):** The PDF parser reads selectable digital text and tables. It does not read numbers drawn inside chart pictures or scanned paper forms.
+- **Synthetic advisor notes and customer profiles:** Real bank client notes cannot be shared publicly under Singapore banking privacy laws, so the `200` call notes and `50` customer profiles are synthetic test cases paired with real public rulebooks and product filings.
+- **`4B` ceiling on multi-report comparisons (`69.5%` vs. `26B`'s `88.0%`):** Comparing 3 to 5 tables across separate annual reports in one answer remains difficult for a `4B` model on its own, which is why the optional `3 ms` router hands multi-report questions to `Gemma 4 26B`.
+- **Late-2026 rulebook snapshot and 8 product groups:** The document library reflects 9 public Singapore rulebooks and 13 product disclosures as of late 2026 (government and retail bonds, T-bills, deposits, retirement schemes, unit trusts, and property trusts), and does not cover custom private-bank contracts.
+
+---
+
 ## 🗂️ Project Map & Licensing
 
 - [`data/eval_vault_v2_600.jsonl`](data/eval_vault_v2_600.jsonl) & [`data/synthetic_kyc_v2.jsonl`](data/synthetic_kyc_v2.jsonl) — Locked 600-question `SGWealthBench v2.0` exam & 50 zero-PII synthetic client profiles (+ [`data/eval_vault_300.jsonl`](data/eval_vault_300.jsonl) `v1.0` subset).
