@@ -25,21 +25,21 @@ APACHE_LICENSE = REPO_ROOT / "LICENSE"
 
 def _build_lora_readme(*, is_selfplay: bool) -> str:
     if not is_selfplay:
-        title = "Qwen3.5-4B-SGWealth-v2-LoRA (`163 MiB` `r=32` Adapter)"
+        title = "Qwen3.5-4B-SGWealth-v2-LoRA (`163 MiB` `r=32` SFT + DPO Adapter)"
         subtitle = (
             "Native `BF16` `LoRA` (`r=32, alpha=64`) adapter for [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B) "
-            "trained via 2-stage multi-turn SFT (`2,493` unrolled assistant steps) + Stage-2 Live Practice DPO "
+            "trained via 2-stage multi-turn SFT (`2,493` unrolled assistant steps, including graded `35B` examples) + Stage-2 Live Practice DPO "
             "(`1,800` graded tool runs, `312` preference pairs) — scoring **`82.17%`** in 5-Turn Tool Mode and **`87.00%`** in Guided JSON Mode "
             "across [`SGWealthBench v2.0`](https://huggingface.co/datasets/mundasuto/SGWealthBench) (`600` questions), "
-            "outperforming `Qwen 4 35B-A3B` (`80.33%` / `86.17%`)."
+            "outperforming `Qwen 4 35B-A3B` (`35B` total / `3B` active MoE: `80.33%` / `86.17%`)."
         )
         repo_slug = "mundasuto/Qwen3.5-4B-SGWealth-v2-LoRA"
         lora_alias = "sgwealth_v2"
     else:
-        title = "Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA (`163 MiB` Zero-Teacher Adapter)"
+        title = "Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA (`163 MiB` No-Teacher SFT + DPO Adapter)"
         subtitle = (
-            "`100%` Zero-Teacher Self-Play `LoRA` (`r=32, alpha=64`) adapter for [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B) "
-            "trained strictly without external teacher outputs (`2,421` unrolled steps + `1,800` graded `vLLM` practice runs) — "
+            "`100%` Teacher-Free `SFT + DPO` `LoRA` (`r=32, alpha=64`) adapter for [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B) "
+            "trained strictly without external teacher outputs (`2,421` unrolled SFT steps + `160`-pair DPO pass) — "
             "lifting untuned `Qwen3.5-4B` from `60.67%` to **`78.67%`** (`+18.0` points, **`86.67%`** on the `v2` 300-item slice, **`95.0%`** trap abstention) "
             "on [`SGWealthBench v2.0`](https://huggingface.co/datasets/mundasuto/SGWealthBench)."
         )
@@ -117,9 +117,9 @@ tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-4B")
 | Model / Track | Size | Full `600` (`5-Turn Tools`) | New `v2` (`300`) | 🛡️ MAS CRM | 🔢 Exact Table | 🚫 Trap Safety | 🔎 Gold Chunk Hit |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `Qwen/Qwen3.5-4B` *(Untuned)* | `4B` | `60.67%` | `55.67%` | `33.5%` | `89.3%` | `41.7%` | `67.8%` |
-| [`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) *(Track A · Zero-Teacher)* | `4B` | **78.67%** | **86.67%** | `72.5%` | `90.0%` | **95.0%** | `93.8%` |
-| [`Qwen3.5-4B-SGWealth-v2-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-LoRA) *(Track B · Main v2)* | `4B` | **82.17%** | **86.67%** | **84.5%** | `92.1%` | `93.3%` | **96.0%** |
-| `Qwen 4 35B-A3B` *(OpenRouter · 2560 tok)* | `35B` | `80.33%` | `80.67%` | `79.5%` | `89.3%` | `56.7%` | `89.2%` |
+| [`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) *(Track A · SFT + DPO, no teacher model)* | `4B` | **78.67%** | **86.67%** | `72.5%` | `90.0%` | **95.0%** | `93.8%` |
+| [`Qwen3.5-4B-SGWealth-v2-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-LoRA) *(Track B · SFT + DPO, graded 35B examples)* | `4B` | **82.17%** | **86.67%** | **84.5%** | `92.1%` | `93.3%` | **96.0%** |
+| `Qwen 4 35B-A3B` *(35B total / 3B active MoE · OpenRouter)* | `35B` | `80.33%` | `80.67%` | `79.5%` | `89.3%` | `56.7%` | `89.2%` |
 
 ## 📜 License
 Apache-2.0. Independent open research release; not affiliated with MAS, ABS, SDIC, CPF Board, SGX, or any financial institution.

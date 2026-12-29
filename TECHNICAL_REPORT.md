@@ -22,7 +22,7 @@
 
 Right after a private-banking advisor (**Relationship Manager**, or **RM**) in Singapore finishes a client phone call, they must log a written summary into the bank's customer database (**CRM**) and verify exact product figures, fees, and customer-eligibility rules across long PDFs.
 
-- **Why banks cannot call external cloud APIs:** Singapore's banking secrecy law (**Banking Act Section 47**) prohibits sending private client call notes to external cloud servers. Everything must run locally on bank-controlled GPUs.
+- **Why banks cannot call public third-party LLM APIs:** Under Singapore's **Banking Act Section 47** and **MAS Notice 658** outsourcing rules, unredacted customer wealth notes cannot be sent to public third-party model APIs. Banks must self-host open weights on-premises or inside isolated private-cloud VPCs.
 - **Why off-the-shelf small models fail (`60.67%` score):** Out of the box, an untuned `4-billion-parameter` (`4B`) model (`Qwen/Qwen3.5-4B`) breaks required JSON formatting `40%` of the time, misses Singapore compliance violations `66.5%` of the time, and **invents fake numbers `58.3%` of the time** when a PDF does not disclose a figure.
 - **What `v1.0` lacked:** In `SGWealthBench v1.0` (`300` questions), we pasted the right PDF pages directly into the prompt and only tested two real-estate trusts (`REITs`). In a real bank, nobody pre-attaches the right page for you—the model only sees *"Just wrapped up a call with Client `SG-WM-4012` about Astrea 8 bonds..."* and must **look up the client's profile, search a library of product brochures, and pull the matching Singapore laws on its own**.
 
@@ -152,7 +152,7 @@ flowchart LR
 | **Lane 3 (`TIER_3_AGENTIC`)** | `Gemma 4 26B-A4B` *(5-Turn Tools)* | `178` (**`29.7%`**) | **`88.8%` (`158/178`)** | **`88.8%` (`158/178`)** | `80.3%` (`143/178`) |
 | **Total 3-Lane System** | **`70.3%` `4B` (`422`) + `29.7%` `26B` (`178`)** | **`600` (`100%`)** | **`86.67%` (`91.33%` `v2`)** | `87.50%` (`88.00%` `v2`) | `80.33%` (`80.67%` `v2`) |
 
-*(Notice Lane 2: across the `311` multi-turn KYC compliance, table-math, and missing-data trap tasks—over half of the entire benchmark—our `4B` model ties `Gemma 4 26B` to the exact question at `276/311` [`88.7%` overall, `93.3%` on `v2`] while beating `Qwen 4 35B` by `+30` questions, with 100% of queries staying on local bank GPUs.)*
+*(Notice Lane 2: across the `311` multi-turn KYC compliance, table-math, and missing-data trap tasks—over half of the entire benchmark—our `4B` model matches `Gemma 4 26B`'s exact score at `276/311` [`88.7%` overall, `93.3%` on `v2`] while beating `Qwen 4 35B` by `+30` questions, with 100% self-hosted execution.)*
 
 ### Component 2: The 5-Turn Agent Loop & Safe Calculator (`evals/run_eval.py`)
 - **Non-thinking fast execution (`enable_thinking=False` / `reasoning.enabled=False`):** Every model—including `4B`, `Qwen4-35B`, and `Gemma 4 26B`—runs in direct-response mode without 15-second `<think>` monologues, matching real interactive CRM latency budgets and keeping model comparisons 100% apples-to-apples.
@@ -217,10 +217,10 @@ After Stage-1 `SFT`, we built a **360-task zero-leakage practice environment** (
 | `Qwen/Qwen3.5-4B` *(Untuned)* | `4B` | `TOOL_USE` | `60.67%` (`364/600`) | `65.67%` | `55.67%` | `33.5%` | `60.0%` | `89.3%` | `41.7%` | `69.5%` | `67.8%` |
 | `SGWealth-4B v1` *(1-turn `v1`)* | `4B` | `TOOL_USE` | `48.00%` (`288/600`) | `75.67%` | `20.33%` | `33.0%` | `100.0%` | `75.0%` | `75.0%` | `36.0%` | `51.8%` |
 | `SGWealth-4B v2` *(4-bit `r=16`)* | `4B` | `TOOL_USE` | `74.67%` (`448/600`) | `72.00%` | `77.33%` | `69.5%` | `100.0%` | **92.9%** | `88.3%` | `62.5%` | `91.6%` |
-| **`SGWealth-4B v3 Track A` *(Zero-Teacher)*** | **`4B`** | `TOOL_USE` | **`78.67%` (`472/600`)** | `70.67%` | **`86.67%`** | `72.5%` | **`100.0%`** | `90.0%` | **`95.0%`** | `71.0%` | `93.8%` |
-| **`SGWealth-4B v3 Track B` *(Qwen4 + Practice DPO)*** | **`4B`** | `TOOL_USE` | **`82.17%` (`493/600`)** | **`77.67%`** | **`86.67%`** | **`84.5%`** | **`100.0%`** | `92.1%` | `93.3%` | `69.5%` | **`96.0%`** |
-| `Qwen 4 35B-A3B` *(OpenRouter · 2560 tok)* | `35B` | `TOOL_USE` | `80.33%` (`482/600`) | `80.00%` | `80.67%` | `79.5%` | `100.0%` | `89.3%` | `56.7%` | `77.5%` | `89.2%` |
-| `Google Gemma 4 26B-A4B` *(Untouched Rival)* | `26B` | `TOOL_USE` | **`87.50%` (`525/600`)** | **`87.00%`** | `88.00%` | `86.0%` | `100.0%` | `92.1%` | `66.7%` | **`88.0%`** | `85.4%` |
+| **`SGWealth-4B v3 Track A` *(SFT + DPO, no teacher model)*** | **`4B`** | `TOOL_USE` | **`78.67%` (`472/600`)** | `70.67%` | **`86.67%`** | `72.5%` | **`100.0%`** | `90.0%` | **`95.0%`** | `71.0%` | `93.8%` |
+| **`SGWealth-4B v3 Track B` *(SFT + DPO, graded 35B examples)*** | **`4B`** | `TOOL_USE` | **`82.17%` (`493/600`)** | **`77.67%`** | **`86.67%`** | **`84.5%`** | **`100.0%`** | `92.1%` | `93.3%` | `69.5%` | **`96.0%`** |
+| `Qwen 4 35B-A3B` *(35B/A3B MoE · OpenRouter)* | `35B` | `TOOL_USE` | `80.33%` (`482/600`) | `80.00%` | `80.67%` | `79.5%` | `100.0%` | `89.3%` | `56.7%` | `77.5%` | `89.2%` |
+| `Google Gemma 4 26B-A4B` *(26B/A4B MoE · 4-bit AWQ)* | `26B` | `TOOL_USE` | **`87.50%` (`525/600`)** | **`87.00%`** | `88.00%` | `86.0%` | `100.0%` | `92.1%` | `66.7%` | **`88.0%`** | `85.4%` |
 | **`3-Lane Smart-Routed v3 System`** | **`4B`+`26B`** | `ROUTED` | **`86.67%` (`520/600`)** | `82.00%` | **`91.33%`** | `84.0%` | **`100.0%`** | `90.7%` | `91.7%` | `84.5%` | `93.4%` |
 | **`SGWealth-4B v3 Track B`** *(Pre-Retrieved)* | **`4B`** | `GUIDED_JSON` | **`87.00%` (`522/600`)** | `80.33%` | **`93.67%`** | **`86.5%`** | **`100.0%`** | `88.6%` | **`95.0%`** | `78.0%` | — |
 

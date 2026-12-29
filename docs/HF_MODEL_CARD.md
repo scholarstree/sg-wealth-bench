@@ -26,7 +26,7 @@ tags:
 
 # 🤗 Qwen3.5-4B-SGWealth-v2
 
-**A 4B multi-turn Singapore wealth-compliance & financial RAG agent fine-tuned from [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B) via Native `BF16` `LoRA (r=32)` SFT + Stage-2 Live Practice DPO (`1,800` graded tool runs) — scoring `82.17%` in 5-Turn Agentic Tool Mode and `87.00%` in Guided JSON Mode across [`SGWealthBench v2.0`](https://huggingface.co/datasets/mundasuto/SGWealthBench) (`600` questions), outperforming `9×`-larger `Qwen 4 35B-A3B` (`80.33%` / `86.17%`).**
+**A 4B multi-turn Singapore wealth-compliance & financial RAG agent fine-tuned from [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B) via Native `BF16` `LoRA (r=32)` SFT + Stage-2 Live Practice DPO (`1,800` graded tool runs, `312` pairs) — scoring `82.17%` in 5-Turn Agentic Tool Mode and `87.00%` in Guided JSON Mode across [`SGWealthBench v2.0`](https://huggingface.co/datasets/mundasuto/SGWealthBench) (`600` questions), outperforming `Qwen 4 35B-A3B` (`35B` total / `3B` active MoE: `80.33%` / `86.17%`).**
 
 <p align="center" style="line-height: 1.8;">
   <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2"><img alt="Main Model BF16" src="https://img.shields.io/badge/%F0%9F%A4%97%20Full%20BF16-Qwen3.5--4B--SGWealth--v2-1A73E8?style=flat-square"></a>
@@ -61,7 +61,7 @@ tags:
 | 🧩 **`LoRA` Adapter (`r=32`)** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-LoRA) | `163 MiB` | Multi-LoRA `vLLM` (`--max-lora-rank 32`) & `PEFT` |
 | ⚡ **`4-Bit AWQ` (`W4A16`)** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-AWQ-4bit`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-AWQ-4bit) | `3.55 GiB` | Low-VRAM 4-bit GPU serving (`vLLM` Marlin) |
 | 💻 **`GGUF` (`Q8_0` & `Q4_K_M`)** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-GGUF`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-GGUF) | `4.2 GiB` / `2.5 GiB` | `Ollama`, `LM Studio`, `llama.cpp` (MacBook / CPU / GPU) |
-| 🔬 **Zero-Teacher Self-Play `LoRA`** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) | `163 MiB` | `100%` teacher-free baseline (`78.67%` `TOOL_USE`) |
+| 🔬 **No-Teacher `SFT + DPO` `LoRA`** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) | `163 MiB` | `100%` teacher-free `SFT + DPO` baseline (`78.67%` `TOOL_USE`) |
 
 ---
 
@@ -73,10 +73,10 @@ Evaluated across all `600` questions of [`SGWealthBench v2.0`](https://huggingfa
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `Qwen/Qwen3.5-4B` *(Untuned Base)* | `4B` | `5-Turn Tools` | `60.67%` (`364/600`) | `55.67%` | `33.5%` | `89.3%` | `41.7%` | `69.5%` | `67.8%` |
 | `Qwen3.5-4B-SGWealth v1` *(1-turn `v1.0`)* | `4B` | `5-Turn Tools` | `48.00%` (`288/600`) | `20.33%` | `33.0%` | `75.0%` | `75.0%` | `36.0%` | `51.8%` |
-| [**`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) *(Zero-Teacher)* | **`4B`** | `5-Turn Tools` | **78.67%** (`472/600`) | **86.67%** | `72.5%` | `90.0%` | **95.0%** | `71.0%` | `93.8%` |
-| [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) *(Main v2 · Ours)* | **`4B`** | `5-Turn Tools` | **82.17%** (`493/600`) | **86.67%** | **84.5%** | `92.1%` | `93.3%` | `69.5%` | **96.0%** |
-| `Qwen 4 35B-A3B` *(OpenRouter · 2560 tok)* | `35B` | `5-Turn Tools` | `80.33%` (`482/600`) | `80.67%` | `79.5%` | `89.3%` | `56.7%` | `77.5%` | `89.2%` |
-| `Google Gemma 4 26B-A4B` *(Untouched Rival)* | `26B` | `5-Turn Tools` | **87.50%** (`525/600`) | `88.00%` | `86.0%` | `92.1%` | `66.7%` | **88.0%** | `85.4%` |
+| [**`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) *(Track A · SFT + DPO, no teacher model)* | **`4B`** | `5-Turn Tools` | **78.67%** (`472/600`) | **86.67%** | `72.5%` | `90.0%` | **95.0%** | `71.0%` | `93.8%` |
+| [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) *(Track B · SFT + DPO, graded 35B examples)* | **`4B`** | `5-Turn Tools` | **82.17%** (`493/600`) | **86.67%** | **84.5%** | `92.1%` | `93.3%` | `69.5%` | **96.0%** |
+| `Qwen 4 35B-A3B` *(35B total / 3B active MoE · OpenRouter)* | `35B` | `5-Turn Tools` | `80.33%` (`482/600`) | `80.67%` | `79.5%` | `89.3%` | `56.7%` | `77.5%` | `89.2%` |
+| `Google Gemma 4 26B-A4B` *(26B total / 4B active MoE · 4-bit AWQ)* | `26B` | `5-Turn Tools` | **87.50%** (`525/600`) | `88.00%` | `86.0%` | `92.1%` | `66.7%` | **88.0%** | `85.4%` |
 | **3-Lane Smart-Routed System** *(`3 ms` Router + `4B v2` + `26B`)* | `4B+26B` | `Routed` | **86.67%** (`520/600`) | **91.33%** | `84.0%` | `90.7%` | `91.7%` | `84.5%` | `93.4%` |
 | [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) *(Pre-Retrieved RAG)* | **`4B`** | `Guided JSON` | **87.00%** (`522/600`) | **93.67%** | **86.5%** | `88.6%` | **95.0%** | `78.0%` | — |
 

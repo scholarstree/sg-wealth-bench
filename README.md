@@ -39,8 +39,8 @@
 
 ## 🔥 Key Highlights in `v2.0`
 
-- 🧠 **A `4B` Agent That Beats Its `35B` Teacher (`82.17%` vs. `80.33%`):** Trained via Native `BF16` `LoRA (r=32)` SFT + **Stage-2 Live Practice DPO (`1,800` graded multi-turn tool runs)**, [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) jumps **`+21.5` points** over untuned `Qwen3.5-4B` (`60.67%` → `82.17%`), outperforms `9×`-larger **`Qwen 4 35B-A3B` (`80.33%`)** in 5-Turn Agentic Tool Mode, and surpasses **both** `Qwen 4 35B-A3B` (`86.17%`) and `Google Gemma 4 26B-A4B` (`86.67%`) in Pre-Retrieved Guided JSON Mode (**`87.00%`**)!
-- 🔬 **Controlled Zero-Teacher vs. Verified-Teacher `H100` Study:** We also release [**`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) (`Track A`), trained with **zero external teacher outputs**, reaching **`78.67%`** overall (**`86.67%`** on the `v2` 300-item slice and **`95.0%`** trap abstention), while `Google Gemma 4 26B-A4B` was kept **100% untouched** across all training.
+- 🧠 **A `4B` Agent That Outperforms `Qwen 4 35B-A3B` (`82.17%` vs. `80.33%`):** Trained via Native `BF16` `LoRA (r=32)` SFT + **Stage-2 Live Practice DPO (`1,800` graded multi-turn tool runs, `312` pairs)**, [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) jumps **`+21.5` points** over untuned `Qwen3.5-4B` (`60.67%` → `82.17%`), edges past **`Qwen 4 35B-A3B` (`35B` total / `3B` active MoE: `80.33%`)** in 5-Turn Agentic Tool Mode, and surpasses **both** `Qwen 4 35B-A3B` (`86.17%`) and `Google Gemma 4 26B-A4B` (`86.67%`) in Pre-Retrieved Guided JSON Mode (**`87.00%`**)!
+- 🔬 **Controlled No-Teacher vs. Graded-Teacher `SFT + DPO` `H100` Study:** We also release [**`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) (`Track A · SFT + DPO, no teacher model`), trained with **zero external teacher outputs**, reaching **`78.67%`** overall (**`86.67%`** on the `v2` 300-item slice and **`95.0%`** trap abstention), while `Google Gemma 4 26B-A4B` was kept **100% untouched** across all training.
 - 📚 **True Multi-Turn Agentic Lookup (`600` Questions · `22` Official Sources · `2,862` Chunks):** Models receive *only* raw Relationship Manager call notes (including **Singlish**, **Mandarin**, and private-bank shorthand) or financial queries and must autonomously chain `lookup_client_kyc`, `search_mas_rules`, `search_product_sheets`, and `python_calc` across up to **5 turns** using `BAAI/bge-m3` + `BAAI/bge-reranker-v2-m3`.
 - ⚡ **`3 ms` 3-Lane Smart-Routed System (`86.67%` Full `600` · `91.33%` `v2` Slice):** Routing routine compliance, table math, and missing-data checks to `Qwen3.5-4B-SGWealth-v2` and escalating heavy multi-document comparisons to `Gemma 4 26B` matches standalone `26B` across all 600 items (`86.67%` vs. `87.50%`) and **beats standalone `Gemma 4 26B` on the `v2` 300-item agentic benchmark (`91.33%` vs. `88.00%`)**.
 
@@ -48,7 +48,7 @@
 
 ## 💡 What Problem Does `SGWealthBench` Solve?
 
-Right after a private-banking Relationship Manager (RM) finishes a client call in Singapore, two high-risk tasks happen under strict **Singapore Banking Act Section 47** data-privacy rules (zero client notes sent to public cloud APIs):
+Right after a private-banking Relationship Manager (RM) finishes a client call in Singapore, two high-risk tasks happen under **Singapore Banking Act Section 47** and **MAS Notice 658** outsourcing controls (no unredacted client notes sent to public third-party LLM APIs; weights must be self-hosted on-prem or inside isolated private-cloud VPCs):
 
 1. 🛡️ **Logging a compliant post-call summary & verifying client KYC eligibility:**  
    Checking whether a customer meets the **`S$2M` Accredited Investor threshold (with the `S$1M` primary-residence equity cap) AND holds a signed written opt-in** (`SFA s.4A`), applying **Age `62+` Selected Client supervisor call-backs** (`FAA-N20`), flagging **AML / Source-of-Wealth red flags** (`MAS Notice 626`), catching **`SDIC S$100k` SGD-only deposit myths** and **`CPF-OA/SA` statutory floors**, and stripping promissory guarantees (*"guaranteed"*, *"confirm bao jiak"*, *"稳赚不赔"*) from permanent CRM records.
@@ -125,7 +125,7 @@ Rather than prompting an LLM to route queries, [`router/router_model.py`](router
 | Router Lane | Assigned Local Model | Share of `600` Tasks | Lane Score | Same Tasks on `Gemma 4 26B` | Same Tasks on `Qwen 4 35B` | Why Routing Wins |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Lane 1 (`TIER_1_DIRECT`)** | **`Qwen3.5-4B-SGWealth-v2`** *(1-Turn JSON)* | `111 / 600` (**`18.5%`**) | `77.5%` *(`90.9%` on `v2`)* | `82.0%` | `83.8%` | Zero tool-loop overhead when call context is already self-contained. |
-| **Lane 2 (`TIER_2_TOOL`)** | **`Qwen3.5-4B-SGWealth-v2`** *(5-Turn Tools)* | `311 / 600` (**`51.8%`**) | **`88.7%`** (`276/311`) | **`88.7%`** (`276/311`) | `79.1%` (`246/311`) | **Matches `26B` identically** (`93.3%` on `v2`) and beats `35B` by `+9.6` pts on KYC CRM, single-table math & missing-data traps. |
+| **Lane 2 (`TIER_2_TOOL`)** | **`Qwen3.5-4B-SGWealth-v2`** *(5-Turn Tools)* | `311 / 600` (**`51.8%`**) | **`88.7%`** (`276/311`) | **`88.7%`** (`276/311`) | `79.1%` (`246/311`) | **Matches `26B`'s exact score** (`93.3%` on `v2`) and beats `35B` by `+9.6` pts on KYC CRM, single-table math & missing-data traps. |
 | **Lane 3 (`TIER_3_AGENTIC`)** | **`Gemma 4 26B-A4B`** *(5-Turn Tools)* | `178 / 600` (**`29.7%`**) | **`88.8%`** (`158/178`) | **`88.8%`** (`158/178`) | `80.3%` (`143/178`) | Escalates only multi-report comparisons needing larger working memory. |
 | **Combined 3-Lane System** | **`70.3%` on `4B` (`422`) + `29.7%` on `26B` (`178`)** | **`600 / 600` (`100%`)** | **`86.67%`** (**`91.33%` `v2`**) | `87.50%` (`88.00%` `v2`) | `80.33%` (`80.67%` `v2`) | **Keeps `70.3%` of traffic on `4B` and beats standalone `26B` on `v2` (`+3.33` pts) with `100%` local execution.** |
 
@@ -137,11 +137,11 @@ All models evaluated in non-thinking mode (`enable_thinking=False` / `reasoning.
 
 | System / Model | Params | Mode | Full `600` Accuracy | `v1` (`300`) | New `v2` (`300`) | 🛡️ MAS CRM (`200`) | 🔢 Exact Table (`140`) | 🚫 Trap Safety (`60`) | 📑 Multi-Doc (`200`) | 🔎 Gold Chunk Hit |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Google Gemma 4 26B-A4B` *(Untouched Rival)* | `26B` | `5-Turn Tools` | **87.50%** (`525/600`) | **87.00%** | `88.00%` | `86.0%` | `92.1%` | `66.7%` | **88.0%** | `85.4%` |
+| `Google Gemma 4 26B-A4B` *(26B total / 4B active MoE · 4-bit AWQ)* | `26B` | `5-Turn Tools` | **87.50%** (`525/600`) | **87.00%** | `88.00%` | `86.0%` | `92.1%` | `66.7%` | **88.0%** | `85.4%` |
 | **Our 3-Lane Smart-Routed System** *(`4B v2` + `26B`)* | `4B+26B` | `3 ms Router` | **86.67%** (`520/600`) | `82.00%` | **91.33%** | `84.0%` | `90.7%` | `91.7%` | `84.5%` | `93.4%` |
-| [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) *(Track B · Ours)* | **`4B`** | `5-Turn Tools` | **82.17%** (`493/600`) | `77.67%` | **86.67%** | **84.5%** | `92.1%` | `93.3%` | `69.5%` | **96.0%** |
-| `Qwen 4 35B-A3B` *(OpenRouter · 2560 tok)* | `35B` | `5-Turn Tools` | `80.33%` (`482/600`) | `80.00%` | `80.67%` | `79.5%` | `89.3%` | `56.7%` | `77.5%` | `89.2%` |
-| [**`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) *(Track A)* | **`4B`** | `5-Turn Tools` | **78.67%** (`472/600`) | `70.67%` | **86.67%** | `72.5%` | `90.0%` | **95.0%** | `71.0%` | `93.8%` |
+| [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) *(Track B · SFT + DPO, graded 35B examples)* | **`4B`** | `5-Turn Tools` | **82.17%** (`493/600`) | `77.67%` | **86.67%** | **84.5%** | `92.1%` | `93.3%` | `69.5%` | **96.0%** |
+| `Qwen 4 35B-A3B` *(35B total / 3B active MoE · OpenRouter)* | `35B` | `5-Turn Tools` | `80.33%` (`482/600`) | `80.00%` | `80.67%` | `79.5%` | `89.3%` | `56.7%` | `77.5%` | `89.2%` |
+| [**`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) *(Track A · SFT + DPO, no teacher model)* | **`4B`** | `5-Turn Tools` | **78.67%** (`472/600`) | `70.67%` | **86.67%** | `72.5%` | `90.0%` | **95.0%** | `71.0%` | `93.8%` |
 | `Qwen3.5-4B-SGWealth` *(Local `4-bit` `r=16` prototype)* | `4B` | `5-Turn Tools` | `74.67%` (`448/600`) | `72.00%` | `77.33%` | `69.5%` | **92.9%** | `88.3%` | `62.5%` | `91.6%` |
 | `Qwen/Qwen3.5-4B` *(Untuned Base)* | `4B` | `5-Turn Tools` | `60.67%` (`364/600`) | `65.67%` | `55.67%` | `33.5%` | `89.3%` | `41.7%` | `69.5%` | `67.8%` |
 | `Qwen3.5-4B-SGWealth v1` *(Single-turn `v1.0`)* | `4B` | `5-Turn Tools` | `48.00%` (`288/600`) | `75.67%` | `20.33%` | `33.0%` | `75.0%` | `75.0%` | `36.0%` | `51.8%` |
