@@ -123,7 +123,7 @@ Because `SGWealthBench` is grounded in Singapore banking regulations and Singapo
 | 🎯 **`benchmark`** *(Default)* | **`600`** | `EVAL_ONLY` | **Full `SGWealthBench v2.0` Exam** (`300` `v1.0` items + `300` `v2.0` multi-turn RAG & KYC items). Zero document/client overlap with training splits. |
 | 👤 **`synthetic_kyc_v2`** | **`50`** | `EVAL_ONLY` | **Synthetic Zero-PII CRM Client Profiles** (`SG-WM-4001` to `SG-WM-4050`: `10` compliance archetypes × `5` age/balance variants) queried via `lookup_client_kyc`. |
 | 🧠 **`sft_alignment`** | **`1,460`** | `TRAIN_ALLOWED` | **Stage-1 Multi-Turn SFT Split (with graded `35B` examples)** (`1,410` train + `50` val conversations, paired with `dpo_preferences` for [`Qwen3.5-4B-SGWealth-v2`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2), `Track B`). |
-| 🔬 **`sft_selfplay`** | **`1,410`** | `TRAIN_ALLOWED` | **Stage-1 Multi-Turn SFT Split (no teacher model)** (`1,410` teacher-free conversations, paired with `160` fixed trap-refusal `DPO` pairs for [`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA), `Track A`). |
+| 🔬 **`sft_selfplay`** | **`1,410`** | `TRAIN_ALLOWED` | **Stage-1 Multi-Turn SFT Split (no teacher model)** (`1,410` teacher-free conversations, paired with `160` fixed trap-refusal `DPO` pairs for [`Qwen3.5-4B-SGWealth-v2-NoTeacher-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-NoTeacher-LoRA), `Track A`). |
 | ⚖️ **`dpo_preferences`** | **`312`** | `TRAIN_ALLOWED` | **Stage-2 DPO Preference Pairs** (`152` live tool-practice diverging pairs + `160` trap-refusal retention pairs). |
 | 🏛️ **`v1_benchmark`** | **`300`** | `EVAL_ONLY` | Original `SGWealthBench v1.0` 300-question benchmark (+ `v1_sft_alignment` & `v1_dpo_preferences` preserved for `v1.0` reproducibility). |
 
@@ -139,7 +139,7 @@ All models evaluated in non-thinking mode (`enable_thinking=False` / `reasoning.
 | **3-Lane Smart-Routed System** *(`3 ms` Router + `4B v2` + `26B`)* | `4B+26B` | `Routed` | **86.67%** (`520/600`) | **91.33%** | `84.0%` | `90.7%` | `91.7%` | `84.5%` | `93.4%` |
 | [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) *(Track B · SFT + DPO, graded 35B examples)* | **`4B`** | `5-Turn Tools` | **82.17%** (`493/600`) | **86.67%** | **84.5%** | `92.1%` | `93.3%` | `69.5%` | **96.0%** |
 | `Qwen 4 35B-A3B` *(35B total / 3B active MoE · OpenRouter)* | `35B` | `5-Turn Tools` | `80.33%` (`482/600`) | `80.67%` | `79.5%` | `89.3%` | `56.7%` | `77.5%` | `89.2%` |
-| [**`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) *(Track A · SFT + DPO, no teacher model)* | **`4B`** | `5-Turn Tools` | **78.67%** (`472/600`) | **86.67%** | `72.5%` | `90.0%` | **95.0%** | `71.0%` | `93.8%` |
+| [**`Qwen3.5-4B-SGWealth-v2-NoTeacher-LoRA`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-NoTeacher-LoRA) *(Track A · SFT + DPO, no teacher model)* | **`4B`** | `5-Turn Tools` | **78.67%** (`472/600`) | **86.67%** | `72.5%` | `90.0%` | **95.0%** | `71.0%` | `93.8%` |
 | `Qwen/Qwen3.5-4B` *(Untuned Base)* | `4B` | `5-Turn Tools` | `60.67%` (`364/600`) | `55.67%` | `33.5%` | `89.3%` | `41.7%` | `69.5%` | `67.8%` |
 | [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) *(Pre-Retrieved RAG)* | **`4B`** | `Guided JSON` | **87.00%** (`522/600`) | **93.67%** | **86.5%** | `88.6%` | **95.0%** | `78.0%` | — |
 

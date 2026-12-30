@@ -192,10 +192,10 @@ After Stage-1 `SFT`, we built a **360-task zero-leakage practice environment** (
 
 ### Exact Training Hyperparameters (Pod A vs. Pod B on Runpod `NVIDIA H100 80GB HBM3`)
 
-| Setting | Track A (`SGWealth-4B v3 Self-Play`) | Track B (`SGWealth-4B v3 Qwen4-Distill + Practice DPO`) | Why This Setting Was Chosen |
+| Setting | Track A (`SGWealth-4B v3 No-Teacher SFT + DPO`) | Track B (`SGWealth-4B v3 Qwen4-Distill + Practice DPO`) | Why This Setting Was Chosen |
 | :--- | :---: | :---: | :--- |
 | **Base Model & Mode** | `Qwen/Qwen3.5-4B` (`Native BF16`, `thinking=False`) | `Qwen/Qwen3.5-4B` (`Native BF16`, `thinking=False`) | Full 16-bit base weights on `80 GB H100` avoid 4-bit quantization noise and train ~3× faster. |
-| **Teacher Data Used** | **`0` teacher rows** (100% Python-synthesized + `v1`/`v2` rows) | **`232` verifier-passed `qwen/qwen4-35b-a3b` trajectories** (`0` `Gemma 4 26B` rows!) | Tests pure self-play vs. same-family Apache-2.0 teacher diversity without touching rival `Gemma 4 26B`. |
+| **Teacher Data Used** | **`0` teacher rows** (100% Python-synthesized + `v1`/`v2` rows) | **`232` verifier-passed `qwen/qwen4-35b-a3b` trajectories** (`0` `Gemma 4 26B` rows!) | Tests no-teacher SFT + DPO vs. same-family Apache-2.0 teacher diversity without touching rival `Gemma 4 26B`. |
 | **`LoRA` Adapter Size** | `r = 32`, `alpha = 64`, `dropout = 0.05` (`42.47M` params, `163 MB`) | `r = 32`, `alpha = 64`, `dropout = 0.05` (`42.47M` params, `163 MB`) | `2×` capacity over `v2` (`r=16`) to hold both `v1` and `v2` multi-turn skills (`0.93%` of `4.58B` params). |
 | **Stage-1 `SFT` Settings** | `2,421` unrolled steps · `1.25` epochs · `lr = 1.5e-4` (cosine) · batch `4×2=8` · `max_len = 6144` | `2,493` unrolled steps · `1.25` epochs · `lr = 1.5e-4` (cosine) · batch `4×2=8` · `max_len = 6144` | `1.25` epochs prevents overfitting; `max_len = 6144` fits multi-table tool conversations without truncation. |
 | **Stage-1 `SFT` Outcome** | `train_loss = 0.0946` · `val_loss = 0.0038` · `26.0 min` · `22.2 GB` peak VRAM | `train_loss = 0.1536` · `val_loss = 0.0055` · `28.5 min` · `22.8 GB` peak VRAM | Track B's slightly higher loss reflects richer, less repetitive natural-language phrasing. |

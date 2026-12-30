@@ -33,7 +33,7 @@ tags:
   <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-AWQ-4bit"><img alt="4-Bit AWQ" src="https://img.shields.io/badge/%E2%9A%A1%204--Bit%20GPU-AWQ-00A896?style=flat-square"></a>
   <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-GGUF"><img alt="GGUF Ollama" src="https://img.shields.io/badge/%F0%9F%92%BB%20Ollama%20%2F%20Mac-GGUF-0F172A?style=flat-square"></a>
   <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-LoRA"><img alt="LoRA Adapter" src="https://img.shields.io/badge/%F0%9F%A7%A9%20Adapter-LoRA%20(163%20MB)-6366F1?style=flat-square"></a>
-  <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA"><img alt="SelfPlay LoRA" src="https://img.shields.io/badge/%F0%9F%94%AC%20Zero--Teacher-SelfPlay%20LoRA-475569?style=flat-square"></a>
+  <a href="https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-NoTeacher-LoRA"><img alt="NoTeacher LoRA" src="https://img.shields.io/badge/%F0%9F%94%AC%20No--Teacher-SFT%20%2B%20DPO%20LoRA-475569?style=flat-square"></a>
   <a href="https://huggingface.co/datasets/mundasuto/SGWealthBench"><img alt="SGWealthBench" src="https://img.shields.io/badge/%F0%9F%8F%A6%20Benchmark-SGWealthBench%20v2.0-059669?style=flat-square"></a>
 </p>
 
@@ -61,7 +61,7 @@ tags:
 | 🧩 **`LoRA` Adapter (`r=32`)** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-LoRA) | `163 MiB` | Multi-LoRA `vLLM` (`--max-lora-rank 32`) & `PEFT` |
 | ⚡ **`4-Bit AWQ` (`W4A16`)** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-AWQ-4bit`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-AWQ-4bit) | `3.55 GiB` | Low-VRAM 4-bit GPU serving (`vLLM` Marlin) |
 | 💻 **`GGUF` (`Q8_0` & `Q4_K_M`)** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-GGUF`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-GGUF) | `4.2 GiB` / `2.5 GiB` | `Ollama`, `LM Studio`, `llama.cpp` (MacBook / CPU / GPU) |
-| 🔬 **No-Teacher `SFT + DPO` `LoRA`** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) | `163 MiB` | `100%` teacher-free `SFT + DPO` baseline (`78.67%` `TOOL_USE`) |
+| 🔬 **No-Teacher `SFT + DPO` `LoRA`** | [`mundasuto/Qwen3.5-4B-SGWealth-v2-NoTeacher-LoRA`](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-NoTeacher-LoRA) | `163 MiB` | `100%` teacher-free `SFT + DPO` baseline (`78.67%` `TOOL_USE`) |
 
 ---
 
@@ -73,7 +73,7 @@ Evaluated across all `600` questions of [`SGWealthBench v2.0`](https://huggingfa
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `Qwen/Qwen3.5-4B` *(Untuned Base)* | `4B` | `5-Turn Tools` | `60.67%` (`364/600`) | `55.67%` | `33.5%` | `89.3%` | `41.7%` | `69.5%` | `67.8%` |
 | `Qwen3.5-4B-SGWealth v1` *(1-turn `v1.0`)* | `4B` | `5-Turn Tools` | `48.00%` (`288/600`) | `20.33%` | `33.0%` | `75.0%` | `75.0%` | `36.0%` | `51.8%` |
-| [**`Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-SelfPlay-LoRA) *(Track A · SFT + DPO, no teacher model)* | **`4B`** | `5-Turn Tools` | **78.67%** (`472/600`) | **86.67%** | `72.5%` | `90.0%` | **95.0%** | `71.0%` | `93.8%` |
+| [**`Qwen3.5-4B-SGWealth-v2-NoTeacher-LoRA`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2-NoTeacher-LoRA) *(Track A · SFT + DPO, no teacher model)* | **`4B`** | `5-Turn Tools` | **78.67%** (`472/600`) | **86.67%** | `72.5%` | `90.0%` | **95.0%** | `71.0%` | `93.8%` |
 | [**`Qwen3.5-4B-SGWealth-v2`**](https://huggingface.co/mundasuto/Qwen3.5-4B-SGWealth-v2) *(Track B · SFT + DPO, graded 35B examples)* | **`4B`** | `5-Turn Tools` | **82.17%** (`493/600`) | **86.67%** | **84.5%** | `92.1%` | `93.3%` | `69.5%` | **96.0%** |
 | `Qwen 4 35B-A3B` *(35B total / 3B active MoE · OpenRouter)* | `35B` | `5-Turn Tools` | `80.33%` (`482/600`) | `80.67%` | `79.5%` | `89.3%` | `56.7%` | `77.5%` | `89.2%` |
 | `Google Gemma 4 26B-A4B` *(26B total / 4B active MoE · 4-bit AWQ)* | `26B` | `5-Turn Tools` | **87.50%** (`525/600`) | `88.00%` | `86.0%` | `92.1%` | `66.7%` | **88.0%** | `85.4%` |
